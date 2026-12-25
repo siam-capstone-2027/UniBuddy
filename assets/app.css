@@ -215,3 +215,16 @@ button,.btn,input,select,textarea{min-height:46px}
 /* Small phones */
 @media(max-width:380px){.hero h1{font-size:30px!important}.stats{grid-template-columns:1fr!important}.brand small{display:none}.topbar .btn{padding-inline:10px}}
 @media(orientation:landscape) and (max-height:500px){.mobile-nav{grid-template-columns:repeat(8,1fr)!important}.content{padding-bottom:92px!important}.hero{padding:22px!important}}
+
+/* Build 12 premium identity and icon home animation */
+.brand-home{display:inline-flex;align-items:center;gap:12px;text-decoration:none;color:inherit;border-radius:18px;padding:4px}
+.brand-home .brand-mark img{width:48px;height:48px;border-radius:15px;box-shadow:0 10px 24px rgba(18,59,92,.28)}
+.brand-home:hover .brand-mark img{transform:translateY(-1px)}
+.brand-home:active .brand-mark img,.brand-home.icon-pop .brand-mark img{animation:ubIconPop .52s cubic-bezier(.2,1.6,.35,1)}
+@keyframes ubIconPop{0%{transform:scale(1) rotate(0)}35%{transform:scale(.88) rotate(-5deg)}65%{transform:scale(1.12) rotate(4deg)}100%{transform:scale(1) rotate(0)}}
+.click-pulse{animation:ubClickPulse .34s ease-out}
+@keyframes ubClickPulse{0%{transform:scale(1)}45%{transform:scale(.97)}100%{transform:scale(1)}}
+.hero{background:linear-gradient(135deg,#0B1F4D,#123B5C 58%,#0F766E)!important}
+.btn.primary{background:linear-gradient(135deg,#0F766E,#123B5C)!important;color:#fff!important}
+.nav a.active{background:linear-gradient(135deg,#123B5C,#0F766E)!important;color:#fff!important}
+@media(prefers-reduced-motion:reduce){.brand-home.icon-pop .brand-mark img,.click-pulse{animation:none!important}}

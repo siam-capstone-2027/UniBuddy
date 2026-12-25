@@ -92,3 +92,17 @@ document.querySelectorAll('.topbar').forEach(bar=>{if(!bar.querySelector('[data-
 const page=document.body.dataset.page;
 document.querySelectorAll('[data-nav]').forEach(a=>{const active=a.dataset.nav===page;a.classList.toggle('active',active);if(active)a.setAttribute('aria-current','page')});
 })();
+
+// Premium icon home animation and precise press feedback
+document.addEventListener('click',e=>{
+ const home=e.target.closest('.brand-home');
+ if(home){home.classList.remove('icon-pop');void home.offsetWidth;home.classList.add('icon-pop');}
+ const press=e.target.closest('button,a.btn,.nav a,.mobile-nav a,.card.hover');
+ if(press){press.classList.remove('click-pulse');void press.offsetWidth;press.classList.add('click-pulse');setTimeout(()=>press.classList.remove('click-pulse'),380);}
+});
+document.addEventListener('keydown',e=>{
+ if(e.key==='Enter'||e.key===' '){
+  const home=document.activeElement?.closest?.('.brand-home');
+  if(home){home.classList.remove('icon-pop');void home.offsetWidth;home.classList.add('icon-pop');}
+ }
+});
