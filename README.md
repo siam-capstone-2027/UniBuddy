@@ -36,3 +36,6 @@ Scratch Build 9 adds final Version 1 AIUB EEE pre-launch checklist and explicit 
 
 
 Anchor Build 16 rebuilds whole platform from uploaded reference theme, structure, design and format so every page matches anchor and each other. Sticky footer, animated wordmark, visual effects, carousels and Islamic visual rule retained.
+
+
+Anchor Build 17 precisely matches all pages to zip design, removes empty buttons, responsive hero and grid.

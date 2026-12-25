@@ -116,3 +116,12 @@ html,body{min-height:100%;overflow-x:hidden}body{display:flex;flex-direction:col
 .carousel{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:8px 2px 18px;scrollbar-width:none}.carousel::-webkit-scrollbar{display:none}.carousel>*{min-width:min(82vw,340px);scroll-snap-align:start}
 a,button,.card,.post,.tab,.icon{transition:transform .22s ease,box-shadow .22s ease,background .22s ease,color .22s ease}a:hover,button:hover{transform:translateY(-2px)}a:active,button:active{transform:scale(.96)}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* Build 17 precise anchor match */
+.header,.topbar{border-radius:0 0 28px 28px;margin:0 auto 10px;max-width:1240px;padding:14px clamp(14px,3vw,30px)}
+.hero{padding:clamp(24px,5vw,58px);background:linear-gradient(135deg,rgba(255,255,255,.96),rgba(238,242,255,.92));overflow:hidden}
+.hero h1{max-width:720px}.btn.primary{background:#5546d8!important;color:#fff!important;border-color:#5546d8!important}
+.btn:empty{display:none!important}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.card{padding:clamp(18px,3vw,30px)}
+@media(max-width:760px){.hero{padding:24px 20px}.grid{grid-template-columns:1fr}.header,.topbar{border-radius:0 0 22px 22px}.brand-word{font-size:23px}}
