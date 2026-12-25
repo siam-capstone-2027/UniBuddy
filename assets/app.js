@@ -64,10 +64,12 @@ if($('courseGrid')){
 }
 if($('courseTitle')){
  const params=new URLSearchParams(location.search);
- const course=allCourses.find(c=>c.code===params.get('code')&&c.title===params.get('title'))||allCourses.find(c=>c.code==='EEE 4209');
+ let course=allCourses.find(c=>c.code===params.get('code')&&c.title===params.get('title'));
+ if(!course&&window.UNIBUDDY_CATALOGUE){const progs=[];window.UNIBUDDY_CATALOGUE.faculties.forEach(f=>f.programs.forEach(p=>progs.push({...p,faculty:f.faculty})));const prog=progs.find(p=>p.id===params.get('program'));if(prog){for(const s of prog.semesters||[]){const found=(s.courses||[]).find(c=>c.code===params.get('code')&&c.title===params.get('title'));if(found){course={...found,semester:s.number||'Core',kind:prog.name,prerequisite:found.prerequisite||'Not stated'};break}}if(!course){const found=(prog.electives||[]).find(c=>c.code===params.get('code')&&c.title===params.get('title'));if(found)course={...found,semester:'Elective',kind:prog.name,prerequisite:found.prerequisite||'Not stated'}}}}
+ course=course||allCourses.find(c=>c.code==='EEE 4209');
  let assessment='Mid';
  const uploads=store.get('unibuddyUploadsV3',[]);
- $('courseMeta').textContent=`${course.code} · ${course.semester==='Elective'?'EEE elective':'Semester '+course.semester} · ${course.credits} credits`;
+ $('courseMeta').textContent=`${course.code} · ${course.semester==='Elective'?'Elective or pathway':course.semester==='Core'?'Core course':'Semester '+course.semester} · ${course.credits??'—'} credits${course.kind?' · '+course.kind:''}`;
  $('courseTitle').textContent=course.title;
  $('coursePrereq').textContent=`Prerequisite: ${course.prerequisite}${course.verify?' · Code needs department confirmation.':''}`;
  $('courseUploadLink').href=`upload.html?code=${encodeURIComponent(course.code)}&title=${encodeURIComponent(course.title)}`;
