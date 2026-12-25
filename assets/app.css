@@ -228,3 +228,33 @@ button,.btn,input,select,textarea{min-height:46px}
 .btn.primary{background:linear-gradient(135deg,#0F766E,#123B5C)!important;color:#fff!important}
 .nav a.active{background:linear-gradient(135deg,#123B5C,#0F766E)!important;color:#fff!important}
 @media(prefers-reduced-motion:reduce){.brand-home.icon-pop .brand-mark img,.click-pulse{animation:none!important}}
+
+/* Build 13 refreshing colour and gentle motion */
+body{background:linear-gradient(180deg,#EAF7F3 0,#EEF3F8 340px,#F7F3EA 100%)!important}
+body.dark{background:linear-gradient(180deg,#0B1F2A 0,#0B1220 420px,#171126 100%)!important}
+.hero{position:relative;overflow:hidden;background:linear-gradient(120deg,#0B1F4D,#123B5C 42%,#0F766E 78%,#2A9D8F)!important}
+.hero:before{content:"";position:absolute;width:420px;height:420px;border-radius:50%;right:-150px;top:-210px;background:radial-gradient(circle,rgba(244,185,66,.72),rgba(255,107,94,.22) 55%,transparent 72%);animation:ubFloat 9s ease-in-out infinite alternate;pointer-events:none}
+.hero:after{content:"";display:block!important;position:absolute;width:300px;height:300px;border-radius:50%;left:-130px;bottom:-190px;background:radial-gradient(circle,rgba(94,234,212,.5),transparent 70%);animation:ubFloat 11s ease-in-out infinite alternate-reverse;pointer-events:none}
+.hero>*{position:relative;z-index:1}
+@keyframes ubFloat{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(-24px,20px,0) scale(1.06)}}
+.content>.section,.content>.hero{animation:ubFadeUp .55s ease-out both}
+.content>.section:nth-of-type(2){animation-delay:.06s}.content>.section:nth-of-type(3){animation-delay:.12s}.content>.section:nth-of-type(4){animation-delay:.18s}
+@keyframes ubFadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+.card{border-radius:24px!important}
+.grid.cards>.card:nth-child(4n+1),.personal-strip>.card:nth-child(1){background:linear-gradient(180deg,#FFFFFF,#ECFDF5)!important}
+.grid.cards>.card:nth-child(4n+2),.personal-strip>.card:nth-child(2){background:linear-gradient(180deg,#FFFFFF,#EFF6FF)!important}
+.grid.cards>.card:nth-child(4n+3),.personal-strip>.card:nth-child(3){background:linear-gradient(180deg,#FFFFFF,#FFF7ED)!important}
+.grid.cards>.card:nth-child(4n+4){background:linear-gradient(180deg,#FFFFFF,#F5F3FF)!important}
+body.dark .grid.cards>.card,body.dark .personal-strip>.card{background:#162033!important}
+.quick .icon,.nav .icon{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:12px;background:#CCFBF1;color:#134E4A}
+.nav a:nth-child(4n+2) .icon{background:#DBEAFE;color:#1E3A8A}.nav a:nth-child(4n+3) .icon{background:#FDE68A;color:#713F12}.nav a:nth-child(4n+4) .icon{background:#FCE7F3;color:#831843}
+body.dark .nav .icon{background:#134E4A;color:#CCFBF1}
+.eyebrow{color:#C2410C!important}.hero .eyebrow{color:#FDE68A!important}
+.section-head h2{letter-spacing:-.025em}
+.stat:nth-child(1){background:rgba(20,184,166,.24)!important}.stat:nth-child(2){background:rgba(59,130,246,.24)!important}.stat:nth-child(3){background:rgba(244,185,66,.28)!important}.stat:nth-child(4){background:rgba(255,107,94,.24)!important}
+.avatar{background:linear-gradient(135deg,#FF6B5E,#F4B942)!important;color:#3B1608!important}
+.post{border-left:6px solid #14B8A6!important}.post:nth-child(3n+2){border-left-color:#F4B942!important}.post:nth-child(3n+3){border-left-color:#8B7CF6!important}
+.chips button:nth-child(2){background:#DBEAFE!important}.chips button:nth-child(3){background:#FDE68A!important}.chips button:nth-child(4){background:#FCE7F3!important}.chips button:nth-child(5){background:#CCFBF1!important}
+body.dark .chips button{background:#1E293B!important;color:#fff!important}
+@media(hover:hover){.card.hover{transition:transform .22s ease,box-shadow .22s ease!important}.card.hover:hover{transform:translateY(-4px)!important;box-shadow:0 18px 38px rgba(18,59,92,.16)!important}.btn{transition:transform .18s ease,box-shadow .18s ease!important}.btn:hover{transform:translateY(-2px)}}
+@media(prefers-reduced-motion:reduce){.hero:before,.hero:after,.content>.section,.content>.hero{animation:none!important}}
