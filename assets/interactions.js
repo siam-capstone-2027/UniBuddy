@@ -106,3 +106,18 @@ document.addEventListener('keydown',e=>{
   if(home){home.classList.remove('icon-pop');void home.offsetWidth;home.classList.add('icon-pop');}
  }
 });
+
+// Drawer toggle: same button opens and closes
+(function(){
+ const drawer=document.querySelector('.ub-drawer');const backdrop=document.querySelector('.drawer-backdrop');
+ if(!drawer||!backdrop)return;
+ const setOpen=open=>{
+  drawer.classList.toggle('open',open);drawer.setAttribute('aria-hidden',String(!open));backdrop.hidden=!open;
+  document.querySelectorAll('.menu-toggle').forEach(b=>{b.setAttribute('aria-expanded',String(open));b.setAttribute('aria-label',open?'Close menu':'Open menu')});
+  document.body.style.overflow=open?'hidden':'';
+ };
+ document.querySelectorAll('.menu-toggle').forEach(b=>b.addEventListener('click',()=>setOpen(!drawer.classList.contains('open'))));
+ document.querySelector('.drawer-close')?.addEventListener('click',()=>setOpen(false));
+ backdrop.addEventListener('click',()=>setOpen(false));
+ document.addEventListener('keydown',e=>{if(e.key==='Escape')setOpen(false)});
+})();
