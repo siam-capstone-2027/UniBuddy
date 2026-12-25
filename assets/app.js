@@ -13,3 +13,14 @@ $$('.tab').forEach(t=>t.addEventListener('click',()=>{$$('.tab').forEach(x=>x.cl
 $('#globalSearch')?.addEventListener('keydown',e=>{if(e.key==='Enter')location.href='search.html?q='+encodeURIComponent(e.target.value)});
 $('#aiAsk')?.addEventListener('click',()=>{const q=$('#aiInput').value.trim();if(!q)return toast('Ask a course question first');$('#aiAnswer').innerHTML='<p class="typing"><span></span><span></span><span></span></p>';setTimeout(()=>{$('#aiAnswer').innerHTML='<p><strong>UniBuddy AI</strong></p><p>Based on your university documents, start with the exact course, Mid or Final section and topic. I will cite the document title and page number when a verified source is available.</p><p class="badge">Read-only · Same university only · Cited</p>'},700)});
 $$('[data-toast]').forEach(b=>b.addEventListener('click',()=>toast(b.dataset.toast)));
+
+// Functional preview endurance: persistent local interactions
+const store={get(k,d){try{return JSON.parse(localStorage[k])??d}catch{return d}},set(k,v){localStorage[k]=JSON.stringify(v)}};
+$$('[data-join]').forEach(b=>{const k='join:'+b.dataset.join;if(store.get(k,false)){b.textContent='Joined';b.disabled=true}b.addEventListener('click',()=>{store.set(k,true);b.textContent='Joined';b.disabled=true;toast('Joined successfully')})});
+$$('[data-save]').forEach(b=>b.addEventListener('click',()=>{const saved=store.get('ubSaved',[]);if(!saved.includes(b.dataset.save))saved.push(b.dataset.save);store.set('ubSaved',saved);toast('Saved to your library')}));
+const composer=$('#composerText'),publish=$('#publishPost'),feed=$('#feed');
+if(composer&&publish&&feed){publish.addEventListener('click',()=>{const text=composer.value.trim();if(!text)return toast('Write something first');const post=document.createElement('article');post.className='card';post.innerHTML='<span class="badge">You · AIUB</span><h3></h3><p class="actions"><span class="heart">♡</span><span>💬</span><span>↗</span></p>';post.querySelector('h3').textContent=text;feed.prepend(post);composer.value='';toast('Post published in preview')})}
+const commentInput=$('#commentInput'),commentBtn=$('#commentBtn'),comments=$('#comments');
+if(commentInput&&commentBtn&&comments){commentBtn.addEventListener('click',()=>{const text=commentInput.value.trim();if(!text)return toast('Write a comment first');const p=document.createElement('p');p.innerHTML='<strong>You:</strong> ';p.append(text);comments.append(p);commentInput.value='';toast('Comment posted')})}
+const fileInput=$('#fileInput'),fileList=$('#fileList');
+if(fileInput&&fileList){fileInput.addEventListener('change',()=>{fileList.innerHTML=[...fileInput.files].map(f=>`<p>📄 ${f.name} · ${(f.size/1024).toFixed(1)} KB</p>`).join('')||'<p class="muted">No files selected</p>'})}

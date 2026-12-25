@@ -64,3 +64,11 @@ header{box-shadow:var(--shadow);border-radius:26px}
 .bottom-nav{box-shadow:var(--shadow)}
 .ai-fab{border:3px solid color-mix(in srgb,var(--card) 85%,transparent)}
 .btn,.tab,.icon,.logo{box-shadow:0 8px 22px rgba(15,23,42,.06)}
+
+/* Scratch Build 3 premium header icon and production UI endurance */
+.logo{padding:0;overflow:hidden;background:transparent;border:0;box-shadow:0 14px 30px rgba(15,118,110,.30)}
+.logo img{width:100%;height:100%;display:block;transition:transform .35s cubic-bezier(.2,1.4,.4,1)}
+.logo:hover img{transform:rotate(-5deg) scale(1.06)}.logo:active img{transform:scale(.88) rotate(5deg)}
+:focus-visible{outline:3px solid color-mix(in srgb,var(--aqua) 70%,white);outline-offset:3px}
+.card,.btn,.tab,.icon,.drawer a,.bottom-nav a{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+@media(max-width:380px){.search{padding-inline:10px}.icon,.logo{width:40px;height:40px;flex-basis:40px}header{gap:6px;padding:8px}}
