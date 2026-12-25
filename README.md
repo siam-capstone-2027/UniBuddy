@@ -36,3 +36,6 @@ Scratch Build 9 adds final Version 1 AIUB EEE pre-launch checklist and explicit 
 
 
 Anchor Build 11: sticky footer on every page, all pages matched to anchor style, animated UniBuddy header wordmark, richer transitions and updated brand identity.
+
+
+Anchor Build 12 adds relevant carousels with snap scrolling and dots, plus visual effects requirement.
