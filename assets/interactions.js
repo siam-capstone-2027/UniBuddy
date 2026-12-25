@@ -87,7 +87,6 @@ document.addEventListener('click',async e=>{
 document.querySelectorAll('.thread').forEach(t=>{t.tabIndex=0;t.setAttribute('role','button');const open=()=>{document.querySelectorAll('.thread').forEach(x=>x.classList.remove('active'));t.classList.add('active');const name=t.querySelector('strong')?.textContent||'Conversation';const head=document.querySelector('[data-thread-title]')||document.querySelector('.chat-head strong');if(head)head.textContent=name;const box=document.getElementById('messages');if(box)box.innerHTML=`<div class="msg">Welcome to ${name}. Messages in this pilot stay in your browser until backend connection.</div>`;toast('Conversation opened: '+name)};t.onclick=open;t.onkeydown=e=>{if(e.key==='Enter'||e.key===' ')open()}});
 document.querySelectorAll('.notice').forEach(n=>{n.tabIndex=0;n.onclick=()=>{n.classList.remove('unread');toast('Notification marked read.')}});
 // Shortcut button in top bars
-document.querySelectorAll('.topbar').forEach(bar=>{if(!bar.querySelector('[data-shortcuts]')){const b=document.createElement('button');b.className='icon-btn';b.dataset.shortcuts='1';b.title='Keyboard shortcuts (?)';b.setAttribute('aria-label','Keyboard shortcuts');b.textContent='⌘';b.onclick=()=>location.href='shortcuts.html';bar.appendChild(b)}});
 // Active mobile nav and precise aria
 const page=document.body.dataset.page;
 document.querySelectorAll('[data-nav]').forEach(a=>{const active=a.dataset.nav===page;a.classList.toggle('active',active);if(active)a.setAttribute('aria-current','page')});

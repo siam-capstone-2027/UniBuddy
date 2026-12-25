@@ -467,3 +467,10 @@ body.dark .mobile-nav{background:#1F2C34!important;border-top-color:#2A3942!impo
  .stats{grid-template-columns:1fr 1fr!important}.stat{min-height:96px!important}
  .quick-grid{grid-template-columns:1fr 1fr!important;gap:10px!important}
 }
+
+/* Build 24 one menu button and true side drawer */
+.ub-drawer{position:fixed!important;top:0!important;left:0!important;height:100dvh!important;width:min(82vw,320px)!important;max-width:320px!important;transform:translateX(-105%)!important;transition:transform .25s ease!important;z-index:120!important;overflow-y:auto!important;border-radius:0 28px 28px 0!important}
+.ub-drawer.open{transform:translateX(0)!important}
+.drawer-backdrop{position:fixed!important;inset:0!important;background:rgba(15,23,42,.42)!important;z-index:110!important}
+.menu-toggle[aria-expanded="true"]{background:#D9FDD3!important;color:#075E54!important}
+@media(min-width:1024px){.ub-drawer{width:340px!important;max-width:340px!important}}
