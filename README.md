@@ -45,3 +45,6 @@ Anchor Build 13 starts backend integration guardrails and Phase 1 config. Real c
 
 
 Anchor Build 14 adds launch test checklist and fixes phone menu, tablet sidebar, overflow and placeholder visibility.
+
+
+Anchor Build 15 aligns all pages with previous anchor update: unified typography, spacing, cards, header, footer and controls.
