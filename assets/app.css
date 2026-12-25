@@ -72,3 +72,13 @@ header{box-shadow:var(--shadow);border-radius:26px}
 :focus-visible{outline:3px solid color-mix(in srgb,var(--aqua) 70%,white);outline-offset:3px}
 .card,.btn,.tab,.icon,.drawer a,.bottom-nav a{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 @media(max-width:380px){.search{padding-inline:10px}.icon,.logo{width:40px;height:40px;flex-basis:40px}header{gap:6px;padding:8px}}
+
+/* Scratch Build 4 reference-platform structure by purpose */
+.reference-strip{display:flex;gap:8px;overflow:auto;padding:12px 0;scrollbar-width:none}
+.reference-chip{white-space:nowrap;padding:9px 13px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-size:12px;font-weight:950;color:var(--muted);animation:rise .55s both}
+.video-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}@media(max-width:900px){.video-grid{grid-template-columns:repeat(2,1fr)}}@media(max-width:600px){.video-grid{grid-template-columns:1fr}}
+.video-card{overflow:hidden;padding:0}.video-thumb{min-height:190px;display:grid;place-items:center;color:#fff;font-size:54px;background:linear-gradient(135deg,#172033,#0F766E,#FF6B5E);background-size:200% 200%;animation:gradient 7s ease infinite}.video-card div:last-child{padding:18px}
+.chat-shell{display:grid;grid-template-columns:320px 1fr;gap:16px}@media(max-width:760px){.chat-shell{grid-template-columns:1fr}}
+.bubble{max-width:78%;padding:14px 16px;border-radius:22px;margin:10px 0;animation:rise .45s both}.bubble.in{background:var(--card);border:1px solid var(--line)}.bubble.out{margin-left:auto;background:#D9FDD3;color:#172033}
+.channel{font-weight:950}.channel::before{content:"# ";color:var(--teal)}
+.ai-shell{max-width:860px;margin:auto}.prompt-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}@media(max-width:600px){.prompt-grid{grid-template-columns:1fr}}
