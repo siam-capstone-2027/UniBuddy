@@ -1,0 +1,1 @@
+Every university isolated by university_id database section. Server checks every read write. AIUB catalogue integrated. Other universities listed, official courses pending verification before activation.

@@ -1,0 +1,86 @@
+[
+  {
+    "name": "AIUB",
+    "database_section": "aiub",
+    "isolated": true,
+    "courses": "official catalogue import pending verification"
+  },
+  {
+    "name": "Daffodil International University",
+    "database_section": "daffodil_international_university",
+    "isolated": true,
+    "courses": "official catalogue import pending verification"
+  },
+  {
+    "name": "UIU",
+    "database_section": "uiu",
+    "isolated": true,
+    "courses": "official catalogue import pending verification"
+  },
+  {
+    "name": "NSU",
+    "database_section": "nsu",
+    "isolated": true,
+    "courses": "official catalogue import pending verification"
+  },
+  {
+    "name": "BRAC University",
+    "database_section": "brac_university",
+    "isolated": true,
+    "courses": "official catalogue import pending verification"
+  },
+  {
+    "name": "Green University",
+    "database_section": "green_university",
+    "isolated": true,
+    "courses": "official catalogue import pending verification"
+  },
+  {
+    "name": "IUBAT",
+    "database_section": "iubat",
+    "isolated": true,
+    "courses": "official catalogue import pending verification"
+  },
+  {
+    "name": "IUT",
+    "database_section": "iut",
+    "isolated": true,
+    "courses": "official catalogue import pending verification"
+  },
+  {
+    "name": "Uttara University",
+    "database_section": "uttara_university",
+    "isolated": true,
+    "courses": "official catalogue import pending verification"
+  },
+  {
+    "name": "Asian University",
+    "database_section": "asian_university",
+    "isolated": true,
+    "courses": "official catalogue import pending verification"
+  },
+  {
+    "name": "East West University",
+    "database_section": "east_west_university",
+    "isolated": true,
+    "courses": "official catalogue import pending verification"
+  },
+  {
+    "name": "AUST",
+    "database_section": "aust",
+    "isolated": true,
+    "courses": "official catalogue import pending verification"
+  },
+  {
+    "name": "IUB",
+    "database_section": "iub",
+    "isolated": true,
+    "courses": "official catalogue import pending verification"
+  },
+  {
+    "name": "MIST",
+    "database_section": "mist",
+    "isolated": true,
+    "courses": "official catalogue import pending verification"
+  }
+]
