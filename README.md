@@ -1,3 +1,9 @@
+# Important: prototype, not production-ready
+
+This repository has a redesigned welcome page, but the existing application and backend are prototypes. Login, storage and downloads are not connected. Some interfaces use simulated content or local browser interactions. The included database policies have serious authorization and university-isolation gaps; **do not run them for real users or files**. See `backend/README.md`. No security audit or launch verification has been performed.
+
+---
+
 # UniBuddy Scratch Build 9
 
 Built from scratch after dumping previous design and style. Animated responsive front-end with floating AI icon, educational video structure, AIUB catalogue data reuse, Daffodil onboarding shell, alumni, earning and Ad-Free structure.

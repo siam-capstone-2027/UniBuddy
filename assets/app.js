@@ -11,7 +11,7 @@ function toast(msg){const t=$('#toast');t.textContent=msg;t.classList.add('show'
 $$('.heart').forEach(h=>h.addEventListener('click',()=>{h.classList.toggle('liked');h.textContent=h.classList.contains('liked')?'♥':'♡';toast(h.classList.contains('liked')?'Liked':'Like removed')}));
 $$('.tab').forEach(t=>t.addEventListener('click',()=>{$$('.tab').forEach(x=>x.classList.remove('active'));t.classList.add('active')}));
 $('#globalSearch')?.addEventListener('keydown',e=>{if(e.key==='Enter')location.href='search.html?q='+encodeURIComponent(e.target.value)});
-$('#aiAsk')?.addEventListener('click',()=>{const q=$('#aiInput').value.trim();if(!q)return toast('Ask a course question first');$('#aiAnswer').innerHTML='<p class="typing"><span></span><span></span><span></span></p>';setTimeout(()=>{$('#aiAnswer').innerHTML='<p><strong>UniBuddy AI</strong></p><p>Based on your university documents, start with the exact course, Mid or Final section and topic. I will cite the document title and page number when a verified source is available.</p><p class="badge">Read-only · Same university only · Cited</p>'},700)});
+$('#aiAsk')?.addEventListener('click',()=>{const q=$('#aiInput').value.trim();if(!q)return toast('Ask a course question first');$('#aiAnswer').innerHTML='<p class="typing"><span></span><span></span><span></span></p>';setTimeout(()=>{$('#aiAnswer').innerHTML='<p><strong>Ask Buddy is not available yet.</strong></p><p>This preview is not connected to an AI service or course documents and cannot answer questions or provide citations.</p>'},700)});
 $$('[data-toast]').forEach(b=>b.addEventListener('click',()=>toast(b.dataset.toast)));
 
 // Functional preview endurance: persistent local interactions
@@ -23,7 +23,7 @@ if(composer&&publish&&feed){publish.addEventListener('click',()=>{const text=com
 const commentInput=$('#commentInput'),commentBtn=$('#commentBtn'),comments=$('#comments');
 if(commentInput&&commentBtn&&comments){commentBtn.addEventListener('click',()=>{const text=commentInput.value.trim();if(!text)return toast('Write a comment first');const p=document.createElement('p');p.innerHTML='<strong>You:</strong> ';p.append(text);comments.append(p);commentInput.value='';toast('Comment posted')})}
 const fileInput=$('#fileInput'),fileList=$('#fileList');
-if(fileInput&&fileList){fileInput.addEventListener('change',()=>{fileList.innerHTML=[...fileInput.files].map(f=>`<p>📄 ${f.name} · ${(f.size/1024).toFixed(1)} KB</p>`).join('')||'<p class="muted">No files selected</p>'})}
+if(fileInput&&fileList){fileInput.addEventListener('change',()=>{fileList.replaceChildren();if(!fileInput.files.length){const p=document.createElement('p');p.className='muted';p.textContent='No files selected';fileList.append(p)}else for(const f of fileInput.files){const p=document.createElement('p');p.textContent=`📄 ${f.name} · ${(f.size/1024).toFixed(1)} KB`;fileList.append(p)}})}
 
 // Reliable shell controls on every page and section
 (function(){

@@ -1,3 +1,9 @@
+# STOP: Prototype only — do not deploy this backend
+
+The included SQL is an unreviewed prototype, **not a secure production backend**. It must not be run for real users or real files. The original policies allow users to change sensitive profile fields (including role), users can assign their own resource lane, and reads are not isolated by university. Authentication, storage policies, review, malware scanning, abuse protection and backups require redesign and independent verification. Do not use the setup instructions below until these issues are fixed.
+
+---
+
 # UniBuddy backend setup
 
 Build 5 starts the real backend with Supabase Auth, Postgres, Row Level Security and private document storage.
