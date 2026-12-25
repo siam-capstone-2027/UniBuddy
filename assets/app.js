@@ -22,13 +22,13 @@ const seedPosts=[
  {name:'Robotics Club',badge:'Club',space:'Robotics club',kind:'Event',text:'Robotics club meetup this week. Bring your project idea, team question or demo photo.',likes:28,comments:12,saves:8}
 ];
 let posts=store.get('unibuddyPostsV3',seedPosts);
-function initials(name){return name.split(' ').map(w=>w[0]).slice(0,2).join('').toUpperCase()}
+function initials(name){const w=name.trim().split(/\s+/);return ((w[0]?.[0]||'')+(w.length>1?w[w.length-1][0]:'')).toUpperCase()}
 function renderFeed(filter='all'){
  const feed=$('feed');if(!feed)return;
  const list=posts.map((p,i)=>({...p,i})).filter(p=>filter==='all'||p.kind===filter);
  feed.innerHTML=list.map(p=>`<article class="card post"><div class="post-head"><div class="avatar">${initials(p.name)}</div><div><strong>${p.name}</strong> <span class="badge">${p.badge}</span><small>${p.space} · ${p.kind}</small></div></div><p>${p.text}</p><div class="post-actions"><button data-like="${p.i}">♥ Like ${p.likes}</button><button data-comment="${p.i}">💬 Comment ${p.comments}</button><button data-save="${p.i}">🔖 Save ${p.saves}</button><button data-share="${p.i}">↗ Share</button><button data-report="${p.i}">⚑ Report</button></div></article>`).join('')||'<div class="card muted">No posts in this filter yet.</div>';
  document.querySelectorAll('[data-like]').forEach(b=>b.onclick=()=>{posts[+b.dataset.like].likes++;store.set('unibuddyPostsV3',posts);renderFeed(filter)});
- document.querySelectorAll('[data-save]').forEach(b=>b.onclick=()=>{posts[+b.dataset.save].saves++;store.set('unibuddyPostsV3',posts);renderFeed(filter)});
+ document.querySelectorAll('[data-save]').forEach(b=>b.onclick=()=>{posts[+b.dataset.save].saves++;posts[+b.dataset.save].savedByUser=true;store.set('unibuddyPostsV3',posts);renderFeed(filter)});
 }
 if($('feed')){
  renderFeed();
@@ -151,7 +151,7 @@ if($('askBtn')){
    answer='I cannot create, edit, move or delete UniBuddy files. I can help you find the owner or moderator action for that request.';
   }else{
    const lower=q.toLowerCase();
-   const found=allCourses.find(c=>lower.includes(c.code.toLowerCase().replace('*','')))||allCourses.find(c=>c.title.toLowerCase().split(' ').filter(w=>w.length>4).some(w=>lower.includes(w)));
+   const found=allCourses.find(c=>lower.includes(c.code.toLowerCase().replace('*','')))||allCourses.find(c=>lower.includes(c.title.toLowerCase()))||allCourses.find(c=>c.title.toLowerCase().split(' ').filter(w=>w.length>4).every(w=>lower.includes(w)));
    const place=found?(found.semester==='Elective'?'the EEE elective list':'Semester '+found.semester):'';
    answer=found?`${found.code} is ${found.title}. It is listed in ${place} with ${found.credits} credits. Prerequisite: ${found.prerequisite}. Source: AIUB BSc in EEE curriculum page checked ${courseData.checked}.`
    :'UniBuddy does not yet have a verified document answer for that question in this pilot. Add approved course material first, then production AI can answer with document and page citations.';

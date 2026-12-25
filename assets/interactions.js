@@ -73,7 +73,7 @@ document.addEventListener('click',async e=>{
  }
  if(btn.hasAttribute('data-comment')){
   const wrap=modal('Add comment','<label>Comment<textarea id="commentBody" rows="4" placeholder="Be helpful and specific"></textarea></label>','<button class="btn primary" id="saveComment">Post comment</button>');
-  wrap.querySelector('#saveComment').onclick=()=>{if(!wrap.querySelector('#commentBody').value.trim())return toast('Write a comment first.');closeModal();toast('Comment posted in this pilot.');};return;
+  wrap.querySelector('#saveComment').onclick=()=>{const body=wrap.querySelector('#commentBody').value.trim();if(!body)return toast('Write a comment first.');const post=btn.closest('.post');if(post){const div=document.createElement('div');div.className='msg';div.textContent='You: '+body;post.appendChild(div);btn.textContent=btn.textContent.replace(/\d+/,n=>+n+1)}closeModal();toast('Comment added.');};return;
  }
  if(btn.hasAttribute('data-share')){
   try{if(navigator.share)await navigator.share({title:'UniBuddy post',url:location.href});else{await navigator.clipboard.writeText(location.href);toast('Post link copied.')}}catch{}return;
@@ -84,7 +84,7 @@ document.addEventListener('click',async e=>{
  }
 });
 // Clickable threads and notifications
-document.querySelectorAll('.thread').forEach(t=>{t.tabIndex=0;t.setAttribute('role','button');const open=()=>{document.querySelectorAll('.thread').forEach(x=>x.classList.remove('active'));t.classList.add('active');toast('Conversation opened: '+t.querySelector('strong')?.textContent)};t.onclick=open;t.onkeydown=e=>{if(e.key==='Enter'||e.key===' ')open()}});
+document.querySelectorAll('.thread').forEach(t=>{t.tabIndex=0;t.setAttribute('role','button');const open=()=>{document.querySelectorAll('.thread').forEach(x=>x.classList.remove('active'));t.classList.add('active');const name=t.querySelector('strong')?.textContent||'Conversation';const head=document.querySelector('[data-thread-title]')||document.querySelector('.chat-head strong');if(head)head.textContent=name;const box=document.getElementById('messages');if(box)box.innerHTML=`<div class="msg">Welcome to ${name}. Messages in this pilot stay in your browser until backend connection.</div>`;toast('Conversation opened: '+name)};t.onclick=open;t.onkeydown=e=>{if(e.key==='Enter'||e.key===' ')open()}});
 document.querySelectorAll('.notice').forEach(n=>{n.tabIndex=0;n.onclick=()=>{n.classList.remove('unread');toast('Notification marked read.')}});
 // Shortcut button in top bars
 document.querySelectorAll('.topbar').forEach(bar=>{if(!bar.querySelector('[data-shortcuts]')){const b=document.createElement('button');b.className='icon-btn';b.dataset.shortcuts='1';b.title='Keyboard shortcuts (?)';b.setAttribute('aria-label','Keyboard shortcuts');b.textContent='⌘';b.onclick=()=>location.href='shortcuts.html';bar.appendChild(b)}});

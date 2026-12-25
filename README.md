@@ -1,4 +1,4 @@
-# UniBuddy AIUB Platform Build 10
+# UniBuddy AIUB Platform Build 11
 
 Multipage university social media and file-sharing pilot for AIUB.
 
@@ -29,7 +29,7 @@ Supabase Auth and database starter are in `backend/`. Follow `backend/README.md`
 Every visible button has a precise pilot action. Press Ctrl+K for command palette, / for search, ? for shortcuts, and G then a page key for fast navigation.
 
 
-Build 10 fixes page-specific script guards, adds real Shortcuts, Saved and Search pages, and cache-busts assets.
+Build 11 fixes page-specific script guards, adds real Shortcuts, Saved and Search pages, and cache-busts assets.
 
 
 ## Brand
@@ -37,4 +37,7 @@ Build 10 fixes page-specific script guards, adds real Shortcuts, Saved and Searc
 Campus Aurora identity, icon, favicon, app icons and manifest are included. Open brand.html.
 
 
-Build 10 removes heavy blur and animation, loads catalogue data only on catalogue pages, caps course rendering, and raises text and button contrast in light and dark mode.
+Build 11 removes heavy blur and animation, loads catalogue data only on catalogue pages, caps course rendering, and raises text and button contrast in light and dark mode.
+
+
+Build 11 adds precise phone, tablet, laptop and desktop responsive layouts and fixes live click-test issues.

@@ -1,5 +1,6 @@
 
 (function(){
+const facultyName=f=>typeof f==='string'?f:(f.name||f.faculty||'Faculty');
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const cat=window.UNIBUDDY_CATALOGUE; if(!cat)return;
 // merge EEE existing detailed data
@@ -11,7 +12,7 @@ if(eee&&window.UNIBUDDY_EEE&&!eee.semesters.length){
  eee.electives=window.UNIBUDDY_EEE.electives.map(c=>({code:c.code,title:c.title,credits:c.credits,prerequisite:c.prerequisite,type:'elective'}));
  eee.status='imported-with-code-checks'; eee.sourceUrl=window.UNIBUDDY_EEE.source;
 }
-const programs=[]; cat.faculties.forEach(f=>f.programs.forEach(p=>programs.push({...p,faculty:f.faculty})));
+const programs=[]; cat.faculties.forEach(f=>f.programs.forEach(p=>programs.push({...p,faculty:facultyName(f.faculty||f)})));
 const courseCount=p=>(p.semesters||[]).reduce((s,x)=>s+(x.courses||[]).length,0)+(p.electives||[]).length;
 const statusLabel=s=>({'imported':'Imported','extracted':'Imported','imported-with-warnings':'Imported · check notes','extracted-with-version-conflict':'Imported · version check','core-extracted-no-semester-split':'Core imported','shell':'Curriculum pending','pending':'Curriculum pending','partial':'Partial import'}[s]||String(s||'Imported').replaceAll('-',' '));
 const programUrl=p=>'program.html?id='+encodeURIComponent(p.id);
@@ -27,7 +28,7 @@ if(grid){
   let html='';
   cat.faculties.forEach(f=>{
    const list=f.programs.filter(p=>{
-    const hay=(f.faculty+' '+p.name+' '+(p.department||'')+' '+(p.semesters||[]).flatMap(s=>s.courses||[]).map(c=>c.code+' '+c.title).join(' ')).toLowerCase();
+    const hay=(facultyName(f.faculty||f)+' '+p.name+' '+p.id+' '+(p.department||'')+' '+(p.semesters||[]).flatMap(s=>s.courses||[]).map(c=>c.code+' '+c.title).join(' ')+' '+(p.electives||[]).map(c=>c.code+' '+c.title).join(' ')).toLowerCase().replace(/\s+/g,' ');
     return (!q||hay.includes(q))&&(level==='all'||String(p.level).toLowerCase().includes(level));
    });
    if(!list.length)return;
@@ -56,7 +57,7 @@ const allRoot=document.getElementById('allCourseGrid');
 if(allRoot){
  const flat=[]; programs.forEach(p=>{(p.semesters||[]).forEach(s=>(s.courses||[]).forEach(c=>flat.push({...c,program:p,semester:s.number})));(p.electives||[]).forEach(c=>flat.push({...c,program:p,semester:'Elective'}));});
  const facultySel=document.getElementById('facultyFilter');
- cat.faculties.forEach(f=>facultySel.insertAdjacentHTML('beforeend',`<option>${esc(f.faculty)}</option>`));
+ cat.faculties.forEach(f=>facultySel.insertAdjacentHTML('beforeend',`<option>${esc(facultyName(f.faculty||f))}</option>`));
  const render=()=>{
   const q=document.getElementById('courseSearch').value.toLowerCase().trim(),fac=facultySel.value,sem=document.getElementById('semesterFilter').value;
   const list=flat.filter(c=>(!q||`${c.code} ${c.title} ${c.program.name} ${c.program.department||''}`.toLowerCase().includes(q))&&(fac==='all'||c.program.faculty===fac)&&(sem==='all'||String(c.semester)===sem)).slice(0,60);

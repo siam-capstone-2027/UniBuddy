@@ -63,7 +63,7 @@ function refreshRoleFields(){
  if($('yearHint'))$('yearHint').textContent=role==='teacher'?'Teacher account uses joining year. Faculty verification still needs department confirmation.':'UniBuddy suggests probable passing year from admission year and program duration. You can correct it.';
 }
 if(catalogue&&$('accountFaculty')){
- fillSelect('accountFaculty',catalogue.faculties.map(f=>f.faculty));
+ fillSelect('accountFaculty',catalogue.faculties.map(f=>typeof f.faculty==='string'?f.faculty:(f.faculty?.name||f.name||'Faculty')));
  $('accountFaculty').onchange=refreshDepartments;
  $('accountDepartment').onchange=refreshPrograms;
  $('accountProgram').onchange=suggestPassingYear;

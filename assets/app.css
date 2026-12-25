@@ -170,3 +170,48 @@ body.dark .mobile-nav a.active{background:#134E4A!important;color:#FFFFFF!import
 .content{contain:layout style}
 .feed,.grid,.semester-grid{content-visibility:auto;contain-intrinsic-size:800px}
 @media(max-width:760px){.content{padding-bottom:104px}.card{border-radius:18px}.hero{border-radius:24px}}
+
+/* Build 11 precise responsive system */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{min-width:320px}
+img,svg,video{max-width:100%;height:auto}
+.content{width:100%;max-width:1440px;margin-inline:auto}
+.grid.cards{grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))!important}
+.personal-strip{grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))!important}
+.semester-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))!important}
+.resource-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr))!important}
+button,.btn,input,select,textarea{min-height:46px}
+.nav a,.mobile-nav a{min-height:44px}
+.course-row{align-items:flex-start;flex-wrap:wrap}.course-row>div{min-width:min(100%,260px);flex:1}
+.post-actions{display:flex;flex-wrap:wrap;gap:8px}
+.filters,.catalogue-tools{display:grid;grid-template-columns:2fr 1fr 1fr;gap:12px}
+@media(min-width:1440px){.content{padding-inline:48px}.hero h1{font-size:56px}}
+@media(max-width:1280px){.layout{grid-template-columns:1fr!important}.content{padding-inline:28px}}
+/* Laptop */
+@media(min-width:1024px) and (max-width:1439px){.sidebar{width:248px}.content{padding:28px}.hero{padding:36px}.hero h1{font-size:44px}}
+/* Tablet portrait and landscape */
+@media(min-width:641px) and (max-width:1023px){
+ .app{display:block!important}.sidebar{display:none!important}.mobile-nav{display:grid!important;grid-template-columns:repeat(8,minmax(64px,1fr))!important;overflow-x:auto}
+ .content{padding:24px 24px 112px!important}.topbar{margin:12px 16px 0}.searchbox{display:flex!important;flex:1}
+ .grid.cards{grid-template-columns:repeat(2,minmax(0,1fr))!important}.stats{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+ .layout,.semester-grid{grid-template-columns:1fr!important}.filters,.catalogue-tools{grid-template-columns:1fr 1fr!important}
+ .hero{padding:34px}.hero h1{font-size:42px}.login-wrap{grid-template-columns:1fr!important}
+}
+/* Phones */
+@media(max-width:640px){
+ .app{display:block!important}.sidebar{display:none!important}
+ .topbar{margin:8px;padding:10px;gap:8px}.searchbox{display:flex!important;flex:1;min-width:0}.searchbox input{min-width:0;width:100%}
+ .content{padding:16px 12px 112px!important}.hero{padding:24px 18px!important}.hero h1{font-size:34px!important;line-height:1.08}
+ .grid.cards,.personal-strip,.semester-grid,.resource-grid{grid-template-columns:1fr!important}
+ .stats{grid-template-columns:repeat(2,minmax(0,1fr))!important}.filters,.catalogue-tools,.form-grid,.composer-actions{grid-template-columns:1fr!important}
+ .section-head{align-items:flex-start!important;flex-direction:column!important;gap:10px}
+ .actions{display:flex;flex-wrap:wrap;gap:10px}.actions .btn{flex:1 1 150px;text-align:center}
+ .mobile-nav{left:8px!important;right:8px!important;bottom:calc(8px + env(safe-area-inset-bottom))!important;display:grid!important;grid-template-columns:repeat(8,minmax(58px,1fr))!important;overflow-x:auto;padding:6px!important}
+ .mobile-nav a{font-size:10px!important;padding:7px 2px!important}.mobile-nav span{font-size:18px!important}
+ .card{padding:18px!important}.post-actions button{flex:1 1 96px}.course-row{flex-direction:column}.badge{white-space:normal}
+ .login-wrap{grid-template-columns:1fr!important}.login-art,.login-panel{padding:22px!important}
+ .modal-backdrop{padding:10px}.modal{max-height:92dvh}
+}
+/* Small phones */
+@media(max-width:380px){.hero h1{font-size:30px!important}.stats{grid-template-columns:1fr!important}.brand small{display:none}.topbar .btn{padding-inline:10px}}
+@media(orientation:landscape) and (max-height:500px){.mobile-nav{grid-template-columns:repeat(8,1fr)!important}.content{padding-bottom:92px!important}.hero{padding:22px!important}}
