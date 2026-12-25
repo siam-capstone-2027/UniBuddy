@@ -47,7 +47,7 @@ document.addEventListener('click',async e=>{
  if(text==='Add reminder'){btn.textContent='✓ Reminder set';btn.classList.add('primary');toast('Reminder saved for this event.');return}
  if(text==='Create space'){
   const wrap=modal('Create a space','<label>Space name<input id="spaceName" placeholder="Example: EEE Final-year study circle"></label><label>Space type<select id="spaceType"><option>Course community</option><option>Section or batch</option><option>Club</option><option>Department</option><option>Study group</option></select></label>','<button class="btn primary" id="saveSpace">Create space</button>');
-  wrap.querySelector('#saveSpace').onclick=()=>{const name=wrap.querySelector('#spaceName').value.trim();if(!name)return toast('Enter a space name first.');const spaces=store.get('unibuddySpaces',[]);spaces.unshift({name,type:wrap.querySelector('#spaceType').value});store.set('unibuddySpaces',spaces);closeModal();toast('Space created in this pilot. Production creation needs verified account permission.');};
+  wrap.querySelector('#saveSpace').onclick=()=>{const name=wrap.querySelector('#spaceName').value.trim();if(!name)return toast('Enter a space name first.');const spaces=store.get('UniBuddySpaces',[]);spaces.unshift({name,type:wrap.querySelector('#spaceType').value});store.set('UniBuddySpaces',spaces);closeModal();toast('Space created in this pilot. Production creation needs verified account permission.');};
   return;
  }
  if(text==='New message'){
@@ -56,9 +56,9 @@ document.addEventListener('click',async e=>{
   return;
  }
  if(text==='Edit profile'){
-  const profile=store.get('unibuddyProfile',{name:'Hriduan Omor Siam',bio:'Final-year EEE student',program:'BSc in EEE'});
+  const profile=store.get('UniBuddyProfile',{name:'Hriduan Omor Siam',bio:'Final-year EEE student',program:'BSc in EEE'});
   const wrap=modal('Edit profile',`<label>Name<input id="profileName" value="${profile.name}"></label><label>Program<input id="profileProgram" value="${profile.program}"></label><label>Bio<textarea id="profileBio" rows="4">${profile.bio}</textarea></label>`,'<button class="btn primary" id="saveProfile">Save profile</button>');
-  wrap.querySelector('#saveProfile').onclick=()=>{store.set('unibuddyProfile',{name:wrap.querySelector('#profileName').value,program:wrap.querySelector('#profileProgram').value,bio:wrap.querySelector('#profileBio').value});closeModal();toast('Profile saved. Refresh profile details after backend connection.');};
+  wrap.querySelector('#saveProfile').onclick=()=>{store.set('UniBuddyProfile',{name:wrap.querySelector('#profileName').value,program:wrap.querySelector('#profileProgram').value,bio:wrap.querySelector('#profileBio').value});closeModal();toast('Profile saved. Refresh profile details after backend connection.');};
   return;
  }
  if(text==='Share profile'){
@@ -68,8 +68,8 @@ document.addEventListener('click',async e=>{
  }
  if(text==='Blocked accounts'){modal('Blocked accounts','<p class="muted">No blocked accounts in this pilot. Blocking will hide posts, messages, mentions and profile discovery in production.</p>');return}
  if(text==='Download my data'){
-  const data={profile:store.get('unibuddyProfile',{}),posts:store.get('unibuddyPostsV3',[]),uploads:store.get('unibuddyUploadsV3',[]),spaces:store.get('unibuddySpaces',[])};
-  const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='unibuddy-my-data.json';a.click();URL.revokeObjectURL(a.href);toast('Your pilot data download started.');return;
+  const data={profile:store.get('UniBuddyProfile',{}),posts:store.get('UniBuddyPostsV3',[]),uploads:store.get('UniBuddyUploadsV3',[]),spaces:store.get('UniBuddySpaces',[])};
+  const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='UniBuddy-my-data.json';a.click();URL.revokeObjectURL(a.href);toast('Your pilot data download started.');return;
  }
  if(btn.hasAttribute('data-comment')){
   const wrap=modal('Add comment','<label>Comment<textarea id="commentBody" rows="4" placeholder="Be helpful and specific"></textarea></label>','<button class="btn primary" id="saveComment">Post comment</button>');

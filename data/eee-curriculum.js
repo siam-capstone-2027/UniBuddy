@@ -1,4 +1,4 @@
-window.UNIBUDDY_EEE = {
+window.UniBuddy_EEE = {
   program: "BSc in Electrical and Electronic Engineering",
   university: "American International University-Bangladesh",
   totalCredits: 148,

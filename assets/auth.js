@@ -1,6 +1,6 @@
 
 (function(){
-const cfg=window.UNIBUDDY_CONFIG||{};
+const cfg=window.UniBuddy_CONFIG||{};
 const $=id=>document.getElementById(id);
 const note=(msg,ok=false)=>{const n=$('loginNote');if(n){n.textContent=msg;n.className=ok?'green':'red';}};
 const configured=()=>cfg.supabaseUrl&&cfg.supabaseAnonKey;
@@ -13,7 +13,7 @@ async function api(path,options={}){
 }
 window.UniBuddyAuth={
  configured,
- session(){try{return JSON.parse(localStorage.getItem('unibuddySession'))}catch{return null}},
+ session(){try{return JSON.parse(localStorage.getItem('UniBuddySession'))}catch{return null}},
  async signUp({email,password,fullName,role,university,faculty,department,program,admissionYear,passingYear}){
   if(!domainOk(email))throw new Error('Use an AIUB student or faculty email.');
   return api('/auth/v1/signup',{method:'POST',body:JSON.stringify({email,password,data:{full_name:fullName,role,university,faculty,department,program,admission_year:admissionYear,passing_year:passingYear}})});
@@ -21,17 +21,17 @@ window.UniBuddyAuth={
  async signIn({email,password}){
   if(!domainOk(email))throw new Error('Use an AIUB student or faculty email.');
   const data=await api('/auth/v1/token?grant_type=password',{method:'POST',body:JSON.stringify({email,password})});
-  localStorage.setItem('unibuddySession',JSON.stringify(data)); return data;
+  localStorage.setItem('UniBuddySession',JSON.stringify(data)); return data;
  },
  async reset(email){
   if(!domainOk(email))throw new Error('Use an AIUB student or faculty email.');
   return api('/auth/v1/recover',{method:'POST',body:JSON.stringify({email})});
  },
- signOut(){localStorage.removeItem('unibuddySession');location.href='login.html';}
+ signOut(){localStorage.removeItem('UniBuddySession');location.href='login.html';}
 };
 
 // Account creation catalogue cascade: University -> Faculty -> Department -> Degree program
-const catalogue=window.UNIBUDDY_CATALOGUE;
+const catalogue=window.UniBuddy_CATALOGUE;
 function fillSelect(id,values){const el=$(id);if(!el)return;el.innerHTML=values.map(v=>`<option value="${String(v).replaceAll('"','&quot;')}">${v}</option>`).join('');}
 function currentFaculty(){return catalogue?.faculties.find(f=>f.faculty===$('accountFaculty')?.value)}
 function refreshDepartments(){

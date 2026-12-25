@@ -2,15 +2,15 @@
 (function(){
 const facultyName=f=>typeof f==='string'?f:(f.name||f.faculty||'Faculty');
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const cat=window.UNIBUDDY_CATALOGUE; if(!cat)return;
+const cat=window.UniBuddy_CATALOGUE; if(!cat)return;
 // merge EEE existing detailed data
 const fe=cat.faculties.find(f=>/Engineering/.test(f.faculty));
 const eee=fe&&fe.programs.find(p=>/Electrical|EEE/.test(p.name));
-if(eee&&window.UNIBUDDY_EEE&&!eee.semesters.length){
- const by={}; window.UNIBUDDY_EEE.courses.forEach(c=>{(by[c.semester]=by[c.semester]||[]).push({code:c.code,title:c.title,credits:c.credits,prerequisite:c.prerequisite,type:'core'})});
+if(eee&&window.UniBuddy_EEE&&!eee.semesters.length){
+ const by={}; window.UniBuddy_EEE.courses.forEach(c=>{(by[c.semester]=by[c.semester]||[]).push({code:c.code,title:c.title,credits:c.credits,prerequisite:c.prerequisite,type:'core'})});
  eee.semesters=Object.keys(by).sort((a,b)=>a-b).map(n=>({number:+n,credits:by[n].reduce((s,c)=>s+(+c.credits||0),0),courses:by[n]}));
- eee.electives=window.UNIBUDDY_EEE.electives.map(c=>({code:c.code,title:c.title,credits:c.credits,prerequisite:c.prerequisite,type:'elective'}));
- eee.status='imported-with-code-checks'; eee.sourceUrl=window.UNIBUDDY_EEE.source;
+ eee.electives=window.UniBuddy_EEE.electives.map(c=>({code:c.code,title:c.title,credits:c.credits,prerequisite:c.prerequisite,type:'elective'}));
+ eee.status='imported-with-code-checks'; eee.sourceUrl=window.UniBuddy_EEE.source;
 }
 const programs=[]; cat.faculties.forEach(f=>f.programs.forEach(p=>programs.push({...p,faculty:facultyName(f.faculty||f)})));
 const courseCount=p=>(p.semesters||[]).reduce((s,x)=>s+(x.courses||[]).length,0)+(p.electives||[]).length;
@@ -67,5 +67,5 @@ if(allRoot){
  const q=new URLSearchParams(location.search).get('q'); if(q)document.getElementById('courseSearch').value=q;
  ['courseSearch','facultyFilter','semesterFilter'].forEach(id=>document.getElementById(id).addEventListener('input',render));render();
 }
-window.UNIBUDDY_PROGRAMS=programs;
+window.UniBuddy_PROGRAMS=programs;
 })();

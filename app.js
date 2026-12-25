@@ -1,10 +1,10 @@
-const data=window.UNIBUDDY_EEE;
+const data=window.UniBuddy_EEE;
 const allCourses=[...data.courses,...data.electives];
 const $=id=>document.getElementById(id);
 let role='student';
 let selectedCourse=allCourses.find(c=>c.code==='EEE 4209');
 let assessment='Mid';
-let uploads=JSON.parse(localStorage.getItem('unibuddyPilotUploads')||'[]');
+let uploads=JSON.parse(localStorage.getItem('UniBuddyPilotUploads')||'[]');
 const types=['Handwritten','Slides','Books','Links','Other'];
 
 $('sourceLink').href=data.source;
@@ -97,7 +97,7 @@ $('publish').onclick=()=>{
   if(files.length>limit){alert(`This batch allows ${limit} files.`);return;}
   const items=files.map(classify);
   uploads=[...items,...uploads];
-  localStorage.setItem('unibuddyPilotUploads',JSON.stringify(uploads));
+  localStorage.setItem('UniBuddyPilotUploads',JSON.stringify(uploads));
   selectedCourse=allCourses[$('uploadCourse').value];
   assessment=items[0].assessment;
   document.querySelectorAll('[data-assessment]').forEach(b=>b.classList.toggle('active',b.dataset.assessment===assessment));
@@ -142,7 +142,7 @@ renderCourses();
 setRole('student');
 
 // University social layer simulation
-let posts=JSON.parse(localStorage.getItem('unibuddyPilotPosts')||'null')||[
+let posts=JSON.parse(localStorage.getItem('UniBuddyPilotPosts')||'null')||[
  {name:'EEE Department',badge:'Official',space:'Department notice',kind:'Notice',text:'Welcome to the AIUB EEE community space. Course notices, lab updates and official files will appear here with a verified badge.',likes:42,comments:6,saves:18},
  {name:'Final-Year Student',badge:'Verified student',space:'EEE 4209 course community',kind:'Question',text:'Which satellite link topics should we revise first for the Final? Please attach lawful notes or slides if you have them.',likes:17,comments:9,saves:11},
  {name:'Faculty Member',badge:'Verified faculty',space:'EEE community',kind:'File post',text:'New official course material can be published from My Courses and linked directly into the Mid or Final library.',likes:35,comments:4,saves:26},
@@ -155,7 +155,7 @@ function renderFeed(){
  document.querySelectorAll('[data-like]').forEach(b=>b.onclick=()=>{posts[+b.dataset.like].likes++;savePosts();});
  document.querySelectorAll('[data-save]').forEach(b=>b.onclick=()=>{posts[+b.dataset.save].saves++;savePosts();});
 }
-function savePosts(){localStorage.setItem('unibuddyPilotPosts',JSON.stringify(posts));renderFeed();}
+function savePosts(){localStorage.setItem('UniBuddyPilotPosts',JSON.stringify(posts));renderFeed();}
 $('publishPost').onclick=()=>{
  const text=$('postText').value.trim();
  if(!text){alert('Write something first.');return;}
