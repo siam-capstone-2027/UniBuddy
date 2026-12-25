@@ -1,41 +1,13 @@
-# Important: prototype, not production-ready
+# UniBuddy — Phase 1 static preview
 
-This repository has a redesigned welcome page, but the existing application and backend are prototypes. Login, storage and downloads are not connected. Some interfaces use simulated content or local browser interactions. The included database policies have serious authorization and university-isolation gaps; **do not run them for real users or files**. See `backend/README.md`. No security audit or launch verification has been performed.
+**Not production-ready.** This is a local, static preview with a searchable AIUB course catalogue. Accounts, sessions, live resources, uploads, reporting, moderation and downloads are **not connected**. Do not enter personal information or deploy this as a real service. The included prototype backend has known security and tenant-isolation flaws; do not run its SQL or point it at real users/files.
 
----
+## Run
 
-# UniBuddy Scratch Build 9
+From this directory, run `python3 -m http.server 8765`, then visit `http://localhost:8765/`. No build step or environment variables are required for this static preview. The original unused `assets/config.js` has empty Supabase configuration fields; filling them in does not connect or secure this preview. Never put service-role keys or secrets in browser code.
 
-Built from scratch after dumping previous design and style. Animated responsive front-end with floating AI icon, educational video structure, AIUB catalogue data reuse, Daffodil onboarding shell, alumni, earning and Ad-Free structure.
+## Verification and source
 
-Honest limits: Supabase backend starter included but not connected. Real login, uploads, moderation, payments, payouts and live AI require owner free-tier backend setup and verification.
+See `IMPLEMENTATION_REPORT.md` for the complete inventory, changed files, checks, assumptions, and outstanding work. `reference/original-preview.zip` preserves the supplied project, including prototype screens and unsafe SQL, solely for comparison; it must not be deployed. The legacy scripts and backend files retained elsewhere in this archive are also unreviewed and are not loaded by the new pages.
 
-
-Scratch Build 9 redesigns fast navigation panel, same menu button closes it and restores exact scroll position, premium theme polish.
-
-
-Scratch Build 9 premium header icon, focus states, touch endurance, persistent join and save preview, working composer, comments and upload file preview.
-
-
-Scratch Build 9 maps every page to reference-platform structure by purpose: Facebook, YouTube, Instagram, WhatsApp, Messenger, WeChat, Twitter, Discord, Claude, Gemini, ChatGPT and Telegram patterns adapted originally.
-
-
-Scratch Build 9 fixes header icon Home and fast navigation toggle reliability by keeping header above drawer and binding explicit shell controls.
-
-
-Scratch Build 9 integrates phased feature list and full page map: before-login, main app and admin pages.
-
-
-Scratch Build 9 shared rules: header logo search notifications profile, phone bottom bar Home Courses Upload Ask Buddy Profile, tablet slim rail, laptop sidebar, responsive grid, indigo actions with coral mint yellow accents, press motion, loading empty error offline states, server university and role check requirement documented.
-
-
-Scratch Build 9 AIUB EEE launch order: one department, ambassadors, course rooms, request board, trust badges, exam mode, reputation, alumni corner, low-data calm design and rollout checks.
-
-
-Scratch Build 9 adds final Version 1 AIUB EEE pre-launch checklist and explicit not-ready-to-launch gate.
-
-
-Anchor Build 16 rebuilds whole platform from uploaded reference theme, structure, design and format so every page matches anchor and each other. Sticky footer, animated wordmark, visual effects, carousels and Islamic visual rule retained.
-
-
-Anchor Build 17 precisely matches all pages to zip design, removes empty buttons, responsive hero and grid.
+Optional browser checks: install Playwright and Chromium in your own test environment, start the server above, and run `CHROMIUM_PATH=/path/to/chromium node tests/browser-check.cjs`. The test is not a security or accessibility audit.
