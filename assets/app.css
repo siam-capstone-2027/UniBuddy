@@ -82,3 +82,11 @@ header{box-shadow:var(--shadow);border-radius:26px}
 .bubble{max-width:78%;padding:14px 16px;border-radius:22px;margin:10px 0;animation:rise .45s both}.bubble.in{background:var(--card);border:1px solid var(--line)}.bubble.out{margin-left:auto;background:#D9FDD3;color:#172033}
 .channel{font-weight:950}.channel::before{content:"# ";color:var(--teal)}
 .ai-shell{max-width:860px;margin:auto}.prompt-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}@media(max-width:600px){.prompt-grid{grid-template-columns:1fr}}
+
+/* Scratch Build 5 reliable header icon and fast navigation toggle */
+header{z-index:90!important}
+.drawer{z-index:80!important;padding-top:92px!important}
+.backdrop{z-index:79!important}
+.logo{position:relative;z-index:91;pointer-events:auto!important}
+#menuBtn{position:relative;z-index:91;pointer-events:auto!important}
+.ai-fab{z-index:85}.ai-panel{z-index:86}

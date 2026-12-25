@@ -24,3 +24,11 @@ const commentInput=$('#commentInput'),commentBtn=$('#commentBtn'),comments=$('#c
 if(commentInput&&commentBtn&&comments){commentBtn.addEventListener('click',()=>{const text=commentInput.value.trim();if(!text)return toast('Write a comment first');const p=document.createElement('p');p.innerHTML='<strong>You:</strong> ';p.append(text);comments.append(p);commentInput.value='';toast('Comment posted')})}
 const fileInput=$('#fileInput'),fileList=$('#fileList');
 if(fileInput&&fileList){fileInput.addEventListener('change',()=>{fileList.innerHTML=[...fileInput.files].map(f=>`<p>📄 ${f.name} · ${(f.size/1024).toFixed(1)} KB</p>`).join('')||'<p class="muted">No files selected</p>'})}
+
+// Reliable shell controls on every page and section
+(function(){
+ const logo=document.querySelector('header .logo');
+ if(logo){logo.setAttribute('href','index.html');logo.addEventListener('click',e=>{e.preventDefault();location.href='index.html'})}
+ const menu=document.getElementById('menuBtn');
+ if(menu&&drawer){menu.onclick=e=>{e.preventDefault();e.stopPropagation();toggleDrawer()}}
+})();
