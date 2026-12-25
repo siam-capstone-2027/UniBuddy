@@ -5,3 +5,5 @@ window.UNIBUDDY_CONFIG = {
   supabaseAnonKey: "",
   allowedEmailDomains: ["student.aiub.edu", "aiub.edu"]
 };
+
+window.UNIBUDDY_FREE_TIER={freeTierOnly:true,paidServicesEnabled:false,hosting:"GitHub Pages free",backend:"Supabase free tier",storage:"Supabase Storage free tier or Cloudflare R2 free allowance",email:"Supabase Auth email",ai:"Free-tier provider quota or local catalogue fallback",analytics:"Privacy-friendly free tier only"};
