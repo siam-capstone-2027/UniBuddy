@@ -1,4 +1,4 @@
-# UniBuddy AIUB Platform Build 6
+# UniBuddy AIUB Platform Build 7
 
 Multipage university social media and file-sharing pilot for AIUB.
 
@@ -22,3 +22,8 @@ This is still a front-end simulation. Real edu-mail verification, cloud database
 ## Backend
 
 Supabase Auth and database starter are in `backend/`. Follow `backend/README.md` to activate real edu-mail login.
+
+
+## Interactions and shortcuts
+
+Every visible button has a precise pilot action. Press Ctrl+K for command palette, / for search, ? for shortcuts, and G then a page key for fast navigation.

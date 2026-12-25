@@ -26,7 +26,7 @@ function initials(name){return name.split(' ').map(w=>w[0]).slice(0,2).join('').
 function renderFeed(filter='all'){
  const feed=$('feed');if(!feed)return;
  const list=posts.map((p,i)=>({...p,i})).filter(p=>filter==='all'||p.kind===filter);
- feed.innerHTML=list.map(p=>`<article class="card post"><div class="post-head"><div class="avatar">${initials(p.name)}</div><div><strong>${p.name}</strong> <span class="badge">${p.badge}</span><small>${p.space} · ${p.kind}</small></div></div><p>${p.text}</p><div class="post-actions"><button data-like="${p.i}">♥ Like ${p.likes}</button><button>💬 Comment ${p.comments}</button><button data-save="${p.i}">🔖 Save ${p.saves}</button><button>↗ Share</button><button>⚑ Report</button></div></article>`).join('')||'<div class="card muted">No posts in this filter yet.</div>';
+ feed.innerHTML=list.map(p=>`<article class="card post"><div class="post-head"><div class="avatar">${initials(p.name)}</div><div><strong>${p.name}</strong> <span class="badge">${p.badge}</span><small>${p.space} · ${p.kind}</small></div></div><p>${p.text}</p><div class="post-actions"><button data-like="${p.i}">♥ Like ${p.likes}</button><button data-comment="${p.i}">💬 Comment ${p.comments}</button><button data-save="${p.i}">🔖 Save ${p.saves}</button><button data-share="${p.i}">↗ Share</button><button data-report="${p.i}">⚑ Report</button></div></article>`).join('')||'<div class="card muted">No posts in this filter yet.</div>';
  document.querySelectorAll('[data-like]').forEach(b=>b.onclick=()=>{posts[+b.dataset.like].likes++;store.set('unibuddyPostsV3',posts);renderFeed(filter)});
  document.querySelectorAll('[data-save]').forEach(b=>b.onclick=()=>{posts[+b.dataset.save].saves++;store.set('unibuddyPostsV3',posts);renderFeed(filter)});
 }
