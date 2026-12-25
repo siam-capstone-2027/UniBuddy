@@ -12,7 +12,7 @@ const page=document.body.dataset.page;
 document.querySelectorAll('[data-nav]').forEach(a=>a.classList.toggle('active',a.dataset.nav===page));
 const globalSearch=$('globalSearch');
 if(globalSearch)globalSearch.addEventListener('keydown',e=>{
- if(e.key==='Enter')location.href='courses.html?q='+encodeURIComponent(globalSearch.value);
+ if(e.key==='Enter')location.href='search.html?q='+encodeURIComponent(globalSearch.value);
 });
 
 const seedPosts=[
@@ -36,7 +36,7 @@ if($('feed')){
   document.querySelectorAll('#feedFilters button').forEach(x=>x.classList.toggle('active',x===b));
   renderFeed(b.dataset.filter);
  });
- $('publishPost').onclick=()=>{
+ if($('publishPost'))$('publishPost').onclick=()=>{
   const text=$('postText').value.trim();if(!text)return alert('Write something first.');
   posts.unshift({name:'Hriduan Omor Siam',badge:'Verified student',space:$('postSpace').value,kind:$('postKind').value,text,likes:0,comments:0,saves:0});
   store.set('unibuddyPostsV3',posts);$('postText').value='';renderFeed();
@@ -44,36 +44,7 @@ if($('feed')){
 }
 
 const courseData=window.UNIBUDDY_EEE;
-const allCourses=[];
-const courseKeys=new Set();
-function addCourse(c,context={}){
- if(!c||!c.title)return;
- const code=String(c.code||'Code pending').trim();
- const title=String(c.title).trim();
- const key=code+'\0'+title;
- if(courseKeys.has(key))return;
- courseKeys.add(key);
- allCourses.push({
-  ...c,
-  code,
-  title,
-  kind:c.kind||c.type||context.kind||'Course',
-  semester:c.semester||context.semester||'Core',
-  credits:c.credits??context.credits,
-  prerequisite:c.prerequisite||'Not stated'
- });
-}
-if(window.UNIBUDDY_CATALOGUE){
- window.UNIBUDDY_CATALOGUE.faculties.forEach(f=>{
-  (f.programs||[]).forEach(p=>{
-   (p.semesters||[]).forEach(s=>(s.courses||[]).forEach(c=>addCourse(c,{kind:p.name,semester:s.number,credits:c.credits})));
-   (p.electives||[]).forEach(c=>addCourse(c,{kind:p.name,semester:'Elective',credits:c.credits}));
-  });
- });
-}
-if(courseData){
- [...courseData.courses,...courseData.electives].forEach(c=>addCourse(c));
-}
+const allCourses=courseData?[...courseData.courses,...courseData.electives]:[];
 function courseUrl(c){return `course.html?code=${encodeURIComponent(c.code)}&title=${encodeURIComponent(c.title)}`}
 function courseCard(c){
  return `<a class="card hover course" href="${courseUrl(c)}"><div class="course-top"><span class="code">${c.code}</span><span class="badge ${c.verify?'gold':''}">${c.verify?'Code check':c.kind}</span></div><h3>${c.title}</h3><p>${c.semester==='Elective'?'EEE elective':'Semester '+c.semester} · ${c.credits} credits</p><p>Prerequisite: ${c.prerequisite}</p><span class="btn">Open course →</span></a>`;
@@ -188,7 +159,7 @@ if($('askBtn')){
   $('chat').insertAdjacentHTML('beforeend',`<div class="msg">${answer}</div>`);
   $('question').value='';
  };
- $('askBtn').onclick=ask;
+ if($('askBtn'))$('askBtn').onclick=ask;
  $('question').addEventListener('keydown',e=>{if(e.key==='Enter')ask()});
  document.querySelectorAll('[data-prompt]').forEach(b=>b.onclick=()=>{$('question').value=b.dataset.prompt;ask()});
 }
@@ -199,7 +170,7 @@ if($('messageInput')){
   $('messageInput').value='';
   setTimeout(()=>$('messages').insertAdjacentHTML('beforeend','<div class="msg">Simulation reply received. Production messaging needs verified accounts, encryption decisions, spam control and moderation.</div>'),450);
  };
- $('sendMessage').onclick=send;
+ if($('sendMessage'))$('sendMessage').onclick=send;
  $('messageInput').addEventListener('keydown',e=>{if(e.key==='Enter')send()});
 }
 document.querySelectorAll('[data-rsvp]').forEach(b=>b.onclick=()=>{

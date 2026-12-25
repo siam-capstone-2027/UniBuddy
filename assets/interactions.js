@@ -32,7 +32,7 @@ function openShortcuts(){modal('Keyboard shortcuts',`<div class="shortcut-list">
 <p><kbd>G</kbd> then <kbd>N</kbd><span>Notifications</span></p><p><kbd>G</kbd> then <kbd>P</kbd><span>Profile</span></p>
 <p><kbd>?</kbd><span>This shortcut list</span></p><p><kbd>Esc</kbd><span>Close dialog</span></p></div>`)}
 function openPalette(){
- const items=[['Home','index.html'],['Faculties and departments','faculties.html'],['All courses','courses.html'],['Community','community.html'],['Messages','messages.html'],['Events','events.html'],['Upload material','upload.html'],['Ask UniBuddy','ai.html'],['Notifications','notifications.html'],['Profile','profile.html'],['Settings','settings.html'],['Login or create account','login.html']];
+ const items=[['Home','index.html'],['Faculties and departments','faculties.html'],['All courses','courses.html'],['Community','community.html'],['Messages','messages.html'],['Events','events.html'],['Upload material','upload.html'],['Ask UniBuddy','ai.html'],['Notifications','notifications.html'],['Profile','profile.html'],['Saved items','saved.html'],['Shortcuts','shortcuts.html'],['Search','search.html'],['Settings','settings.html'],['Login or create account','login.html']];
  const wrap=modal('Go anywhere','<input id="paletteInput" type="search" placeholder="Type a page or action"><div id="paletteList" class="palette-list"></div>');
  const input=wrap.querySelector('#paletteInput'),list=wrap.querySelector('#paletteList');
  const render=()=>{const q=input.value.toLowerCase();list.innerHTML=items.filter(([n])=>n.toLowerCase().includes(q)).map(([n,u])=>`<a href="${u}">${n}<span>↵</span></a>`).join('')||'<p class="muted">No matching page.</p>'};
@@ -87,7 +87,7 @@ document.addEventListener('click',async e=>{
 document.querySelectorAll('.thread').forEach(t=>{t.tabIndex=0;t.setAttribute('role','button');const open=()=>{document.querySelectorAll('.thread').forEach(x=>x.classList.remove('active'));t.classList.add('active');toast('Conversation opened: '+t.querySelector('strong')?.textContent)};t.onclick=open;t.onkeydown=e=>{if(e.key==='Enter'||e.key===' ')open()}});
 document.querySelectorAll('.notice').forEach(n=>{n.tabIndex=0;n.onclick=()=>{n.classList.remove('unread');toast('Notification marked read.')}});
 // Shortcut button in top bars
-document.querySelectorAll('.topbar').forEach(bar=>{if(!bar.querySelector('[data-shortcuts]')){const b=document.createElement('button');b.className='icon-btn';b.dataset.shortcuts='1';b.title='Keyboard shortcuts (?)';b.setAttribute('aria-label','Keyboard shortcuts');b.textContent='⌘';b.onclick=openShortcuts;bar.appendChild(b)}});
+document.querySelectorAll('.topbar').forEach(bar=>{if(!bar.querySelector('[data-shortcuts]')){const b=document.createElement('button');b.className='icon-btn';b.dataset.shortcuts='1';b.title='Keyboard shortcuts (?)';b.setAttribute('aria-label','Keyboard shortcuts');b.textContent='⌘';b.onclick=()=>location.href='shortcuts.html';bar.appendChild(b)}});
 // Active mobile nav and precise aria
 const page=document.body.dataset.page;
 document.querySelectorAll('[data-nav]').forEach(a=>{const active=a.dataset.nav===page;a.classList.toggle('active',active);if(active)a.setAttribute('aria-current','page')});

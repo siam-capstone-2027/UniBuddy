@@ -1,4 +1,4 @@
-# UniBuddy AIUB Platform Build 7
+# UniBuddy AIUB Platform Build 8
 
 Multipage university social media and file-sharing pilot for AIUB.
 
@@ -27,3 +27,6 @@ Supabase Auth and database starter are in `backend/`. Follow `backend/README.md`
 ## Interactions and shortcuts
 
 Every visible button has a precise pilot action. Press Ctrl+K for command palette, / for search, ? for shortcuts, and G then a page key for fast navigation.
+
+
+Build 8 fixes page-specific script guards, adds real Shortcuts, Saved and Search pages, and cache-busts assets.
