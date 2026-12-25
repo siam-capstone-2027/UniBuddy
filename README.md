@@ -1,4 +1,4 @@
-# UniBuddy AIUB Platform Build 15
+# UniBuddy AIUB Platform Build 16
 
 Multipage university social media and file-sharing pilot for AIUB.
 
@@ -29,7 +29,7 @@ Supabase Auth and database starter are in `backend/`. Follow `backend/README.md`
 Every visible button has a precise pilot action. Press Ctrl+K for command palette, / for search, ? for shortcuts, and G then a page key for fast navigation.
 
 
-Build 15 fixes page-specific script guards, adds real Shortcuts, Saved and Search pages, and cache-busts assets.
+Build 16 fixes page-specific script guards, adds real Shortcuts, Saved and Search pages, and cache-busts assets.
 
 
 ## Brand
@@ -37,19 +37,22 @@ Build 15 fixes page-specific script guards, adds real Shortcuts, Saved and Searc
 Campus Aurora identity, icon, favicon, app icons and manifest are included. Open brand.html.
 
 
-Build 15 removes heavy blur and animation, loads catalogue data only on catalogue pages, caps course rendering, and raises text and button contrast in light and dark mode.
+Build 16 removes heavy blur and animation, loads catalogue data only on catalogue pages, caps course rendering, and raises text and button contrast in light and dark mode.
 
 
-Build 15 adds precise phone, tablet, laptop and desktop responsive layouts and fixes live click-test issues.
+Build 16 adds precise phone, tablet, laptop and desktop responsive layouts and fixes live click-test issues.
 
 
-Build 15 premium UB icon, icon home button on every page, and click or press animation.
+Build 16 premium UB icon, icon home button on every page, and click or press animation.
 
 
-Build 15 adds refreshing colour, gentle aurora motion, staggered section entrance and colourful cards while keeping contrast and performance controls.
+Build 16 adds refreshing colour, gentle aurora motion, staggered section entrance and colourful cards while keeping contrast and performance controls.
 
 
-Build 15 redesigns header with top-left icon home button, professional 5-item bottom menu, toggle side drawer, footer, social posts and reactions, shortcuts, semester catalogue cards, dropdowns and AI chat reply structure.
+Build 16 redesigns header with top-left icon home button, professional 5-item bottom menu, toggle side drawer, footer, social posts and reactions, shortcuts, semester catalogue cards, dropdowns and AI chat reply structure.
 
 
-Build 15 adds free-tier-only initial services, production readiness gate and heartwarming Alumni home.
+Build 16 adds free-tier-only initial services, production readiness gate and heartwarming Alumni home.
+
+
+Build 16 adds creator earning, Ad-Free Pass, Daffodil next-university onboarding shell, strict isolation schema and defence-in-depth security plan.
