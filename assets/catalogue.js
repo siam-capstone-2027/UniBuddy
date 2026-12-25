@@ -59,7 +59,7 @@ if(allRoot){
  cat.faculties.forEach(f=>facultySel.insertAdjacentHTML('beforeend',`<option>${esc(f.faculty)}</option>`));
  const render=()=>{
   const q=document.getElementById('courseSearch').value.toLowerCase().trim(),fac=facultySel.value,sem=document.getElementById('semesterFilter').value;
-  const list=flat.filter(c=>(!q||`${c.code} ${c.title} ${c.program.name} ${c.program.department||''}`.toLowerCase().includes(q))&&(fac==='all'||c.program.faculty===fac)&&(sem==='all'||String(c.semester)===sem)).slice(0,240);
+  const list=flat.filter(c=>(!q||`${c.code} ${c.title} ${c.program.name} ${c.program.department||''}`.toLowerCase().includes(q))&&(fac==='all'||c.program.faculty===fac)&&(sem==='all'||String(c.semester)===sem)).slice(0,60);
   allRoot.innerHTML=list.map(c=>`<a class="card hover course" href="course.html?program=${encodeURIComponent(c.program.id)}&code=${encodeURIComponent(c.code||'')}&title=${encodeURIComponent(c.title||'')}"><div class="course-top"><span class="code">${esc(c.code||'Code pending')}</span><span class="badge">${c.semester==='Elective'?'Elective':'Semester '+c.semester}</span></div><h3>${esc(c.title)}</h3><p>${esc(c.program.name)}</p><p>${esc(c.program.department||'')} · ${c.credits??'—'} credits</p><p>Prerequisite: ${esc(c.prerequisite||'Not stated')}</p><span class="btn">Open course →</span></a>`).join('')||'<div class="card muted">No course matches this search.</div>';
   document.getElementById('courseCountText').textContent=`${list.length} shown from ${flat.length.toLocaleString()} AIUB course records`;
  };
