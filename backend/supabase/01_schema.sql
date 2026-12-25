@@ -8,7 +8,7 @@ create table if not exists public.faculties(id text primary key,name text not nu
 create table if not exists public.departments(id text primary key,faculty_id text references public.faculties(id),name text not null,status text,unique(faculty_id,name));
 create table if not exists public.programs(id text primary key,faculty_id text references public.faculties(id),department_name text,name text not null,level text,total_credits text,status text,source_url text,notes jsonb default '[]');
 create table if not exists public.courses(id uuid primary key default gen_random_uuid(),program_id text references public.programs(id),semester int,semester_label text,code text,title text not null,credits numeric,prerequisite text,course_type text,pool text,sort_order int default 0,unique(program_id,semester_label,code,title));
-create table if not exists public.profiles(id uuid primary key references auth.users(id) on delete cascade,email text unique not null,full_name text,role text check(role in ('student','faculty','alumni','admin','moderator')) default 'student',program text,department text,avatar_url text,bio text,privacy jsonb default '{"show_email":false,"show_student_id":false}',created_at timestamptz default now());
+create table if not exists public.profiles(id uuid primary key references auth.users(id) on delete cascade,email text unique not null,full_name text,role text check(role in ('student','teacher','faculty','alumni','admin','moderator')) default 'student',university text default 'American International University-Bangladesh',faculty text,department text,program text,admission_year int,passing_year int,avatar_url text,bio text,privacy jsonb default '{"show_email":false,"show_student_id":false}',created_at timestamptz default now());
 create table if not exists public.resources(id uuid primary key default gen_random_uuid(),course_id uuid references public.courses(id),owner_id uuid references public.profiles(id),assessment text check(assessment in ('Mid','Final')),resource_type text check(resource_type in ('Handwritten','Slides','Books','Links','Other')),title text not null,topic text,storage_path text,external_url text,rights_choice text,lane text check(lane in ('Green','Amber','Red')) default 'Amber',official boolean default false,status text default 'pending',created_at timestamptz default now());
 create table if not exists public.posts(id uuid primary key default gen_random_uuid(),author_id uuid references public.profiles(id),space text,kind text,body text,resource_id uuid references public.resources(id),created_at timestamptz default now());
 create table if not exists public.comments(id uuid primary key default gen_random_uuid(),post_id uuid references public.posts(id) on delete cascade,author_id uuid references public.profiles(id),body text not null,created_at timestamptz default now());
@@ -29,8 +29,8 @@ create trigger check_aiub_email_trigger before insert on auth.users for each row
 
 create or replace function public.handle_new_user() returns trigger language plpgsql security definer set search_path=public as $$
 begin
- insert into public.profiles(id,email,full_name,role,program)
- values(new.id,new.email,new.raw_user_meta_data->>'full_name',coalesce(new.raw_user_meta_data->>'role','student'),new.raw_user_meta_data->>'program')
+ insert into public.profiles(id,email,full_name,role,university,faculty,department,program,admission_year,passing_year)
+ values(new.id,new.email,new.raw_user_meta_data->>'full_name',coalesce(new.raw_user_meta_data->>'role','student'),new.raw_user_meta_data->>'university',new.raw_user_meta_data->>'faculty',new.raw_user_meta_data->>'department',new.raw_user_meta_data->>'program',nullif(new.raw_user_meta_data->>'admission_year','')::int,nullif(new.raw_user_meta_data->>'passing_year','')::int)
  on conflict(id) do nothing;
  return new;
 end $$;

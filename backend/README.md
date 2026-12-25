@@ -23,3 +23,7 @@ After step 7, signup sends a real verification email only to `@student.aiub.edu`
 - RLS protects profiles, resources, posts, comments, reactions and reports.
 - Document bucket is private.
 - AI document chunks have no public write policy. Production AI indexing must run server-side with a read-only answer path.
+
+## Account creation fields
+
+Signup collects account type (student, teacher or alumni), university, faculty, department, degree program, admission or joining year, and passing year or most probable passing year for students and alumni. Faculty and department choices cascade from the AIUB catalogue. Probable passing year is suggested from program duration and remains editable.

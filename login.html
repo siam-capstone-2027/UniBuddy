@@ -5,7 +5,17 @@
 <div class="stats"><div class="stat"><b>Verified</b><span>Student and faculty identity</span></div><div class="stat"><b>Private</b><span>University-only spaces</span></div><div class="stat"><b>Free</b><span>Core student access</span></div><div class="stat"><b>Safe</b><span>Report, block and moderation</span></div></div></section>
 <section class="login-panel"><form id="loginForm" class="card login-card"><p class="eyebrow">Verified AIUB account</p><h2 id="authTitle">Login to UniBuddy</h2>
 <div class="tabs"><button type="button" class="tab active" data-auth-mode="login">Login</button><button type="button" class="tab" data-auth-mode="signup">Create account</button><button type="button" class="tab" data-auth-mode="reset">Reset password</button></div>
-<div id="signupFields" style="display:none;gap:12px"><label>Full name<input id="fullName" type="text" placeholder="Your full name"></label><label>Account type<select id="accountRole"><option value="student">Student</option><option value="faculty">Faculty</option><option value="alumni">Alumni</option></select></label><label>Program or department<input id="accountProgram" type="text" placeholder="Example: BSc in EEE"></label></div>
+<div id="signupFields" style="display:none;gap:12px">
+<label>Full name<input id="fullName" type="text" placeholder="Your full name" required></label>
+<label>Account type<select id="accountRole" required><option value="student">Student</option><option value="teacher">Teacher / Faculty</option><option value="alumni">Alumni</option></select></label>
+<label>University<select id="accountUniversity" required><option>American International University-Bangladesh</option></select></label>
+<label>Faculty<select id="accountFaculty" required></select></label>
+<label>Department<select id="accountDepartment" required></select></label>
+<label>Degree program<select id="accountProgram" required></select></label>
+<div class="grid two"><label><span id="admissionLabel">Admission year</span><input id="admissionYear" type="number" min="1990" max="2040" placeholder="2023" required></label>
+<label id="passingField">Passing year or most probable passing year<input id="passingYear" type="number" min="1990" max="2045" placeholder="Auto suggested"></label></div>
+<p class="muted small" id="yearHint">UniBuddy suggests probable passing year from admission year and program duration. You can correct it.</p>
+</div>
 <label>University email<input id="loginEmail" type="email" placeholder="student@student.aiub.edu" required></label>
 <label id="passwordField">Password<input id="loginPassword" type="password" placeholder="Minimum 8 characters"></label>
 <button id="authSubmit" class="btn primary full" type="submit">Login</button><p id="loginNote" class="muted small">Real edu-mail verification uses Supabase Auth after project setup.</p></form></section></main>

@@ -1,4 +1,4 @@
-# UniBuddy AIUB Platform Build 5
+# UniBuddy AIUB Platform Build 6
 
 Multipage university social media and file-sharing pilot for AIUB.
 
