@@ -1,4 +1,4 @@
-# UniBuddy AIUB Platform Build 4
+# UniBuddy AIUB Platform Build 5
 
 Multipage university social media and file-sharing pilot for AIUB.
 
@@ -17,3 +17,8 @@ Open `index.html` or serve the folder with a static server.
 ## Honest pilot limits
 
 This is still a front-end simulation. Real edu-mail verification, cloud database, document storage, malware scanning, OCR, moderation backend, live AI citations, push notifications and store apps are not connected yet.
+
+
+## Backend
+
+Supabase Auth and database starter are in `backend/`. Follow `backend/README.md` to activate real edu-mail login.
