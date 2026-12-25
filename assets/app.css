@@ -474,3 +474,6 @@ body.dark .mobile-nav{background:#1F2C34!important;border-top-color:#2A3942!impo
 .drawer-backdrop{position:fixed!important;inset:0!important;background:rgba(15,23,42,.42)!important;z-index:110!important}
 .menu-toggle[aria-expanded="true"]{background:#D9FDD3!important;color:#075E54!important}
 @media(min-width:1024px){.ub-drawer{width:340px!important;max-width:340px!important}}
+
+/* Build 25 shortcut button far right */
+.topbar .shortcut-corner{margin-left:auto!important;order:99!important;flex:0 0 44px!important}

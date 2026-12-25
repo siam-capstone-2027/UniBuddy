@@ -120,3 +120,11 @@ document.addEventListener('keydown',e=>{
  backdrop.addEventListener('click',()=>setOpen(false));
  document.addEventListener('keydown',e=>{if(e.key==='Escape')setOpen(false)});
 })();
+
+// One shortcut button at far right of header
+document.querySelectorAll('.topbar').forEach(bar=>{
+ if(bar.querySelector('[data-shortcuts]'))return;
+ const b=document.createElement('button');
+ b.className='icon-btn shortcut-corner';b.dataset.shortcuts='1';b.title='Shortcuts';b.setAttribute('aria-label','Open shortcuts');b.textContent='⌘';
+ b.onclick=()=>location.href='shortcuts.html';bar.appendChild(b);
+});
