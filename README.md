@@ -42,3 +42,6 @@ Anchor Build 12 adds relevant carousels with snap scrolling and dots, plus visua
 
 
 Anchor Build 13 starts backend integration guardrails and Phase 1 config. Real connection requires owner Supabase project URL and anon key.
+
+
+Anchor Build 14 adds launch test checklist and fixes phone menu, tablet sidebar, overflow and placeholder visibility.

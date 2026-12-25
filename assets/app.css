@@ -124,3 +124,11 @@ a:active,button:active{transform:scale(.96)}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 
 .carousel{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:8px 2px 18px;scrollbar-width:none}.carousel::-webkit-scrollbar{display:none}.carousel>*{min-width:min(82vw,340px);scroll-snap-align:start}.carousel-dots{display:flex;gap:8px;justify-content:center}.carousel-dots span{width:9px;height:9px;border-radius:999px;background:var(--line)}.carousel-dots span:first-child{background:var(--indigo)}
+
+/* Build 14 launch fault fixes */
+*{box-sizing:border-box}html,body{overflow-x:hidden;max-width:100%}
+img,video,table,pre{max-width:100%}
+@media(max-width:767px){.drawer{width:min(84vw,320px)!important;max-width:320px}.bottom-nav{left:8px;right:8px;width:auto}.header{overflow:hidden}.search{min-width:0}}
+@media(min-width:768px) and (max-width:1023px){.drawer{width:76px!important;overflow:hidden}.shell{padding-left:92px!important}}
+.program-grid,.grid,.cards{overflow-wrap:anywhere}
+.placeholder,.todo,.lorem{display:none!important}
