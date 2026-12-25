@@ -44,7 +44,36 @@ if($('feed')){
 }
 
 const courseData=window.UNIBUDDY_EEE;
-const allCourses=courseData?[...courseData.courses,...courseData.electives]:[];
+const allCourses=[];
+const courseKeys=new Set();
+function addCourse(c,context={}){
+ if(!c||!c.title)return;
+ const code=String(c.code||'Code pending').trim();
+ const title=String(c.title).trim();
+ const key=code+'\0'+title;
+ if(courseKeys.has(key))return;
+ courseKeys.add(key);
+ allCourses.push({
+  ...c,
+  code,
+  title,
+  kind:c.kind||c.type||context.kind||'Course',
+  semester:c.semester||context.semester||'Core',
+  credits:c.credits??context.credits,
+  prerequisite:c.prerequisite||'Not stated'
+ });
+}
+if(window.UNIBUDDY_CATALOGUE){
+ window.UNIBUDDY_CATALOGUE.faculties.forEach(f=>{
+  (f.programs||[]).forEach(p=>{
+   (p.semesters||[]).forEach(s=>(s.courses||[]).forEach(c=>addCourse(c,{kind:p.name,semester:s.number,credits:c.credits})));
+   (p.electives||[]).forEach(c=>addCourse(c,{kind:p.name,semester:'Elective',credits:c.credits}));
+  });
+ });
+}
+if(courseData){
+ [...courseData.courses,...courseData.electives].forEach(c=>addCourse(c));
+}
 function courseUrl(c){return `course.html?code=${encodeURIComponent(c.code)}&title=${encodeURIComponent(c.title)}`}
 function courseCard(c){
  return `<a class="card hover course" href="${courseUrl(c)}"><div class="course-top"><span class="code">${c.code}</span><span class="badge ${c.verify?'gold':''}">${c.verify?'Code check':c.kind}</span></div><h3>${c.title}</h3><p>${c.semester==='Elective'?'EEE elective':'Semester '+c.semester} · ${c.credits} credits</p><p>Prerequisite: ${c.prerequisite}</p><span class="btn">Open course →</span></a>`;
