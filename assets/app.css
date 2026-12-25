@@ -90,3 +90,17 @@ header{z-index:90!important}
 .logo{position:relative;z-index:91;pointer-events:auto!important}
 #menuBtn{position:relative;z-index:91;pointer-events:auto!important}
 .ai-fab{z-index:85}.ai-panel{z-index:86}
+
+/* Scratch Build 7 shared page rules */
+:root{--indigo:#4F46E5;--mint:#A7F3D0;--yellow:#FDE68A}
+.btn.primary,.tab.active{background:var(--indigo)!important;border-color:var(--indigo)!important;color:#fff!important}
+.bottom-nav{grid-template-columns:repeat(5,1fr)}
+.state-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0}
+.state-card{padding:16px;border-radius:22px;background:var(--card);border:1px dashed var(--line);color:var(--muted);font-weight:850}
+@media(max-width:900px){.state-grid{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.state-grid,.grid{grid-template-columns:1fr}}
+@media(min-width:768px) and (max-width:1023px){.shell{padding-left:92px}.bottom-nav{display:none}.drawer{transform:none;width:76px;padding:96px 10px}.drawer a{font-size:0;text-align:center}.drawer a::first-letter{font-size:20px}.drawer h2{display:none}}
+@media(min-width:1024px){.shell{padding-left:300px}.drawer{transform:none;width:272px}.backdrop{display:none!important}}
+.progress{height:10px;border-radius:999px;background:var(--line);overflow:hidden}.progress span{display:block;height:100%;width:66%;background:linear-gradient(90deg,var(--indigo),var(--aqua),var(--gold));animation:gradient 5s ease infinite}
+.code-boxes{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}.code-boxes input{text-align:center;font-size:22px;font-weight:950;padding:14px 4px}
+table{width:100%;border-collapse:collapse;background:var(--card);border-radius:20px;overflow:hidden}th,td{padding:14px;border-bottom:1px solid var(--line);text-align:left}
