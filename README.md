@@ -35,16 +35,4 @@ Scratch Build 9 AIUB EEE launch order: one department, ambassadors, course rooms
 Scratch Build 9 adds final Version 1 AIUB EEE pre-launch checklist and explicit not-ready-to-launch gate.
 
 
-Anchor Build 11: sticky footer on every page, all pages matched to anchor style, animated UniBuddy header wordmark, richer transitions and updated brand identity.
-
-
-Anchor Build 12 adds relevant carousels with snap scrolling and dots, plus visual effects requirement.
-
-
-Anchor Build 13 starts backend integration guardrails and Phase 1 config. Real connection requires owner Supabase project URL and anon key.
-
-
-Anchor Build 14 adds launch test checklist and fixes phone menu, tablet sidebar, overflow and placeholder visibility.
-
-
-Anchor Build 15 aligns all pages with previous anchor update: unified typography, spacing, cards, header, footer and controls.
+Anchor Build 16 rebuilds whole platform from uploaded reference theme, structure, design and format so every page matches anchor and each other. Sticky footer, animated wordmark, visual effects, carousels and Islamic visual rule retained.
