@@ -1,4 +1,4 @@
-# UniBuddy AIUB Platform Build 8
+# UniBuddy AIUB Platform Build 9
 
 Multipage university social media and file-sharing pilot for AIUB.
 
@@ -29,4 +29,9 @@ Supabase Auth and database starter are in `backend/`. Follow `backend/README.md`
 Every visible button has a precise pilot action. Press Ctrl+K for command palette, / for search, ? for shortcuts, and G then a page key for fast navigation.
 
 
-Build 8 fixes page-specific script guards, adds real Shortcuts, Saved and Search pages, and cache-busts assets.
+Build 9 fixes page-specific script guards, adds real Shortcuts, Saved and Search pages, and cache-busts assets.
+
+
+## Brand
+
+Campus Aurora identity, icon, favicon, app icons and manifest are included. Open brand.html.
