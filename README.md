@@ -4,9 +4,12 @@ UniBuddy is a free student platform planned for AIUB first, with one shared webs
 
 ## Current build
 
-EEE Pilot Build 1 is at the repository root. Open `index.html` in a browser.
+EEE Pilot Build 2 is at the repository root. Open `index.html` in a browser.
 
 Included now:
+- University social feed simulation with verified-role badges
+- Course community, batch, club and department spaces
+- Discussion, question, file post, event and notice post types
 - 62 AIUB BSc in EEE core-plan course records totaling 148 credits
 - 17 EEE electives
 - Course search and semester filters

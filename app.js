@@ -140,3 +140,27 @@ $('ask').onclick=answerQuestion;
 $('question').addEventListener('keydown',e=>{if(e.key==='Enter')answerQuestion();});
 renderCourses();
 setRole('student');
+
+// University social layer simulation
+let posts=JSON.parse(localStorage.getItem('unibuddyPilotPosts')||'null')||[
+ {name:'EEE Department',badge:'Official',space:'Department notice',kind:'Notice',text:'Welcome to the AIUB EEE community space. Course notices, lab updates and official files will appear here with a verified badge.',likes:42,comments:6,saves:18},
+ {name:'Final-Year Student',badge:'Verified student',space:'EEE 4209 course community',kind:'Question',text:'Which satellite link topics should we revise first for the Final? Please attach lawful notes or slides if you have them.',likes:17,comments:9,saves:11},
+ {name:'Faculty Member',badge:'Verified faculty',space:'EEE community',kind:'File post',text:'New official course material can be published from My Courses and linked directly into the Mid or Final library.',likes:35,comments:4,saves:26},
+ {name:'Robotics Club',badge:'Club',space:'Robotics club',kind:'Event',text:'Robotics club meetup this week. Bring your project idea, team question or demo photo.',likes:28,comments:12,saves:8}
+];
+let feedFilter='all';
+function renderFeed(){
+ const list=posts.filter(p=>feedFilter==='all'||p.kind===feedFilter);
+ $('feed').innerHTML=list.map((p,i)=>`<article class="post"><div class="post-head"><div class="avatar">${p.name.split(' ').map(w=>w[0]).slice(0,2).join('')}</div><div><strong>${p.name}</strong> <span class="badge">${p.badge}</span><small>${p.space} · ${p.kind}</small></div></div><p>${p.text}</p><div class="post-actions"><button data-like="${i}">Like ${p.likes}</button><button>Comment ${p.comments}</button><button data-save="${i}">Save ${p.saves}</button><button>Share inside UniBuddy</button><button>Report</button></div></article>`).join('')||'<p class="muted">No posts in this filter yet.</p>';
+ document.querySelectorAll('[data-like]').forEach(b=>b.onclick=()=>{posts[+b.dataset.like].likes++;savePosts();});
+ document.querySelectorAll('[data-save]').forEach(b=>b.onclick=()=>{posts[+b.dataset.save].saves++;savePosts();});
+}
+function savePosts(){localStorage.setItem('unibuddyPilotPosts',JSON.stringify(posts));renderFeed();}
+$('publishPost').onclick=()=>{
+ const text=$('postText').value.trim();
+ if(!text){alert('Write something first.');return;}
+ posts.unshift({name:role==='faculty'?'Faculty Member':'Hriduan Omor Siam',badge:role==='faculty'?'Verified faculty':'Verified student',space:$('postSpace').value,kind:$('postKind').value,text,likes:0,comments:0,saves:0});
+ $('postText').value='';savePosts();
+};
+document.querySelectorAll('#feedFilters button').forEach(b=>b.onclick=()=>{feedFilter=b.dataset.filter;document.querySelectorAll('#feedFilters button').forEach(x=>x.classList.toggle('active',x===b));renderFeed();});
+renderFeed();

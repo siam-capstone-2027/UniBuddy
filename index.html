@@ -9,7 +9,7 @@
 <body>
 <header class="topbar">
   <a class="brand" href="#"><span class="brand-mark">U</span><span>UniBuddy</span></a>
-  <nav><a href="#courses">Courses</a><a href="#upload">Fast upload</a><a href="#ai">Ask UniBuddy</a></nav>
+  <nav><a href="#community">Community</a><a href="#courses">Courses</a><a href="#upload">Fast upload</a><a href="#ai">Ask UniBuddy</a></nav>
   <div class="role-switch" aria-label="Choose role">
     <button id="roleStudent" class="active">Student</button>
     <button id="roleFaculty">Faculty</button>
@@ -19,10 +19,10 @@
 <main>
 <section class="hero">
   <div>
-    <p class="eyebrow">AIUB EEE pilot build 1</p>
-    <h1>Every EEE course. Mid and Final. One simple library.</h1>
-    <p class="lead">Students find material by course, assessment, topic and type. Faculty publish a full course pack with folder import, smart sorting and one publish tap.</p>
-    <div class="hero-actions"><a class="button primary" href="#courses">Browse EEE courses</a><a class="button" href="#upload">Try fast upload</a></div>
+    <p class="eyebrow">AIUB EEE pilot build 2</p>
+    <h1>Your university community. Courses, people and files together.</h1>
+    <p class="lead">Students and faculty connect through verified profiles, course communities, clubs, events, messages and file posts. Every useful file can also enter the organised Mid and Final course library.</p>
+    <div class="hero-actions"><a class="button primary" href="#community">Open community feed</a><a class="button" href="#courses">Browse EEE courses</a><a class="button" href="#upload">Try fast upload</a></div>
   </div>
   <aside class="hero-card">
     <strong>Build status</strong>
@@ -31,6 +31,32 @@
   </aside>
 </section>
 
+<section id="community" class="section">
+  <div class="section-head"><div><p class="eyebrow">University social layer</p><h2>AIUB community feed</h2></div><span class="pill">Verified university only</span></div>
+  <div class="community-layout">
+    <div>
+      <div class="composer card">
+        <div class="avatar">HS</div>
+        <div class="composer-main">
+          <textarea id="postText" rows="3" placeholder="Share a question, notice, study update or useful file with AIUB EEE"></textarea>
+          <div class="composer-actions">
+            <select id="postSpace"><option>EEE community</option><option>EEE 4209 course community</option><option>Final-year batch</option><option>Robotics club</option><option>Department notice</option></select>
+            <select id="postKind"><option>Discussion</option><option>Question</option><option>File post</option><option>Event</option><option>Notice</option></select>
+            <button id="publishPost" class="button primary">Post</button>
+          </div>
+          <p class="muted tiny">Simulation only. Production posts use verified accounts, privacy controls, reporting, blocking and moderation.</p>
+        </div>
+      </div>
+      <div class="chips" id="feedFilters"><button data-filter="all" class="active">All</button><button data-filter="Question">Questions</button><button data-filter="File post">File posts</button><button data-filter="Event">Events</button><button data-filter="Notice">Notices</button></div>
+      <div id="feed" class="feed"></div>
+    </div>
+    <aside class="side-stack">
+      <div class="card"><h3>Your spaces</h3><ul class="clean-list"><li><strong>EEE community</strong><span>Department feed</span></li><li><strong>Final-year batch</strong><span>Private batch space</span></li><li><strong>EEE 4209</strong><span>Course community</span></li><li><strong>Robotics club</strong><span>Club page</span></li></ul></div>
+      <div class="card"><h3>Upcoming campus</h3><ul class="clean-list"><li><strong>Capstone progress sharing</strong><span>Final-year EEE</span></li><li><strong>Robotics club meetup</strong><span>Club event</span></li><li><strong>Telecom study circle</strong><span>EEE 4209</span></li></ul></div>
+      <div class="card"><h3>Safety first</h3><p class="muted">Verified identity, private section spaces, block, mute, report, hidden student ID and human moderation are core features.</p></div>
+    </aside>
+  </div>
+</section>
 <section id="courses" class="section">
   <div class="section-head"><div><p class="eyebrow">Official curriculum seed</p><h2>BSc in EEE courses</h2></div><a id="sourceLink" target="_blank" rel="noreferrer">AIUB source</a></div>
   <div class="filters">
@@ -71,7 +97,7 @@
   <div class="ask-row"><input id="question" placeholder="Example: What is the prerequisite for EEE 4209?"><button id="ask" class="button primary">Ask</button></div></div>
 </section>
 </main>
-<footer>UniBuddy EEE Pilot Build 1. Curriculum checked 25 December 2026. Starred codes need department confirmation because the official page repeats a code.</footer>
+<footer>UniBuddy EEE Pilot Build 2. Curriculum checked 25 December 2026. Starred codes need department confirmation because the official page repeats a code.</footer>
 <script src="data/eee-curriculum.js"></script>
 <script src="app.js"></script>
 </body>
