@@ -347,3 +347,29 @@ textarea{border-radius:20px!important}
 .drawer-nav a{border-radius:999px!important}
 .ub-footer{border-radius:32px!important}
 @media(max-width:640px){.hero{padding:26px 20px!important}.topbar{border-radius:26px!important}.header-brand span{display:none}.reels{grid-template-columns:repeat(2,minmax(0,1fr))}.reel{min-height:190px}}
+
+/* Build 19 Instagram and TikTok visual bold redesign */
+body{background:#FAFAFA!important;color:#111827!important}
+body.dark{background:#000000!important;color:#F8FAFC!important}
+.topbar{background:#FFFFFF!important;border:1px solid #E5E7EB!important;box-shadow:none!important}
+body.dark .topbar{background:#0A0A0A!important;border-color:#262626!important}
+.hero{display:none!important}
+.content{max-width:1120px!important;padding-top:18px!important}
+.card,.post{background:#FFFFFF!important;border:1px solid #E5E7EB!important;box-shadow:none!important;border-radius:28px!important}
+body.dark .card,body.dark .post{background:#0A0A0A!important;border-color:#262626!important}
+.btn.primary{background:#111827!important;color:#fff!important;border-color:#111827!important}
+body.dark .btn.primary{background:#F8FAFC!important;color:#111827!important}
+.visual-feed{display:grid;gap:22px;max-width:680px;margin:0 auto}
+.visual-post{overflow:hidden;border-radius:32px;background:#fff;border:1px solid #E5E7EB}
+body.dark .visual-post{background:#0A0A0A;border-color:#262626}
+.visual-media{min-height:520px;padding:26px;display:flex;flex-direction:column;justify-content:end;color:#fff;background:linear-gradient(160deg,#111827,#0F766E 55%,#F4B942)}
+.visual-media.pink{background:linear-gradient(160deg,#111827,#DB2777 55%,#F97316)}
+.visual-media.violet{background:linear-gradient(160deg,#111827,#7C3AED 55%,#06B6D4)}
+.visual-media h2{color:#fff!important;font-size:42px!important;line-height:1.02!important}
+.visual-actions{display:flex;gap:18px;padding:16px 20px;font-size:24px}
+.visual-caption{padding:0 20px 20px}
+.reel{border-radius:32px!important;min-height:340px!important}
+.story-ring{width:76px;height:76px}
+.mobile-nav{background:#FFFFFF!important;border:1px solid #E5E7EB!important;box-shadow:0 12px 34px rgba(0,0,0,.12)!important}
+body.dark .mobile-nav{background:#0A0A0A!important;border-color:#262626!important}
+@media(max-width:640px){.content{padding-inline:10px!important}.visual-media{min-height:560px}.visual-media h2{font-size:38px!important}.topbar{margin:8px!important}}

@@ -1,4 +1,4 @@
-# UniBuddy AIUB Platform Build 18
+# UniBuddy AIUB Platform Build 19
 
 Multipage university social media and file-sharing pilot for AIUB.
 
@@ -29,7 +29,7 @@ Supabase Auth and database starter are in `backend/`. Follow `backend/README.md`
 Every visible button has a precise pilot action. Press Ctrl+K for command palette, / for search, ? for shortcuts, and G then a page key for fast navigation.
 
 
-Build 18 fixes page-specific script guards, adds real Shortcuts, Saved and Search pages, and cache-busts assets.
+Build 19 fixes page-specific script guards, adds real Shortcuts, Saved and Search pages, and cache-busts assets.
 
 
 ## Brand
@@ -37,28 +37,31 @@ Build 18 fixes page-specific script guards, adds real Shortcuts, Saved and Searc
 Campus Aurora identity, icon, favicon, app icons and manifest are included. Open brand.html.
 
 
-Build 18 removes heavy blur and animation, loads catalogue data only on catalogue pages, caps course rendering, and raises text and button contrast in light and dark mode.
+Build 19 removes heavy blur and animation, loads catalogue data only on catalogue pages, caps course rendering, and raises text and button contrast in light and dark mode.
 
 
-Build 18 adds precise phone, tablet, laptop and desktop responsive layouts and fixes live click-test issues.
+Build 19 adds precise phone, tablet, laptop and desktop responsive layouts and fixes live click-test issues.
 
 
-Build 18 premium UB icon, icon home button on every page, and click or press animation.
+Build 19 premium UB icon, icon home button on every page, and click or press animation.
 
 
-Build 18 adds refreshing colour, gentle aurora motion, staggered section entrance and colourful cards while keeping contrast and performance controls.
+Build 19 adds refreshing colour, gentle aurora motion, staggered section entrance and colourful cards while keeping contrast and performance controls.
 
 
-Build 18 redesigns header with top-left icon home button, professional 5-item bottom menu, toggle side drawer, footer, social posts and reactions, shortcuts, semester catalogue cards, dropdowns and AI chat reply structure.
+Build 19 redesigns header with top-left icon home button, professional 5-item bottom menu, toggle side drawer, footer, social posts and reactions, shortcuts, semester catalogue cards, dropdowns and AI chat reply structure.
 
 
-Build 18 adds free-tier-only initial services, production readiness gate and heartwarming Alumni home.
+Build 19 adds free-tier-only initial services, production readiness gate and heartwarming Alumni home.
 
 
-Build 18 adds creator earning, Ad-Free Pass, Daffodil next-university onboarding shell, strict isolation schema and defence-in-depth security plan.
+Build 19 adds creator earning, Ad-Free Pass, Daffodil next-university onboarding shell, strict isolation schema and defence-in-depth security plan.
 
 
-Build 18 adds creator dashboard, Ad-Free preview, security center, university onboarding and industry polish.
+Build 19 adds creator dashboard, Ad-Free preview, security center, university onboarding and industry polish.
 
 
-Build 18 premium social and AI redesign with stories, reels, modern typography, pill navigation, cleaner posts, chat and AI composer patterns.
+Build 19 premium social and AI redesign with stories, reels, modern typography, pill navigation, cleaner posts, chat and AI composer patterns.
+
+
+Build 19 Instagram and TikTok visual bold redesign with visual feed, stories, reels, black and white premium social style.
