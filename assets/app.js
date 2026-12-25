@@ -3,7 +3,7 @@ const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 if(localStorage.ubTheme==='dark')document.body.classList.add('dark');
 $('#themeBtn')?.addEventListener('click',()=>{document.body.classList.toggle('dark');localStorage.ubTheme=document.body.classList.contains('dark')?'dark':'light'});
 const drawer=$('#drawer'),backdrop=$('#backdrop');
-function toggleDrawer(force){const open=force??!drawer.classList.contains('open');drawer.classList.toggle('open',open);backdrop.classList.toggle('open',open);$('#menuBtn').setAttribute('aria-expanded',open)}
+let savedScrollY=0;function toggleDrawer(force){const open=force??!drawer.classList.contains('open');if(open){savedScrollY=window.scrollY;document.body.classList.add('menu-open')}else{document.body.classList.remove('menu-open');requestAnimationFrame(()=>window.scrollTo({top:savedScrollY,behavior:'instant'}))}drawer.classList.toggle('open',open);backdrop.classList.toggle('open',open);$('#menuBtn').setAttribute('aria-expanded',open);$('#menuBtn').setAttribute('aria-label',open?'Close fast navigation':'Open fast navigation')}
 $('#menuBtn')?.addEventListener('click',()=>toggleDrawer());backdrop?.addEventListener('click',()=>toggleDrawer(false));
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){toggleDrawer(false);$('#aiPanel')?.classList.remove('open')}});
 $('#aiFab')?.addEventListener('click',()=>$('#aiPanel').classList.toggle('open'));

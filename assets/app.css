@@ -46,3 +46,21 @@ label{font-weight:850}.muted{color:var(--muted)}.badge{display:inline-block;padd
 .toast{position:fixed;left:50%;bottom:104px;transform:translate(-50%,20px);background:var(--ink);color:var(--bg);padding:13px 18px;border-radius:999px;font-weight:900;z-index:80;opacity:0;pointer-events:none;transition:.25s}.toast.show{opacity:1;transform:translate(-50%,0)}
 @media(min-width:1024px){.ai-fab{bottom:28px;right:28px}.ai-panel{bottom:104px;right:28px}.bottom-nav{display:none}.shell{padding-bottom:60px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* Scratch Build 2 premium theme and fast navigation panel */
+:root{--radius:28px;--shadow:0 24px 60px rgba(15,23,42,.10)}
+body{background:radial-gradient(circle at top left,rgba(20,184,166,.14),transparent 34%),radial-gradient(circle at top right,rgba(244,185,66,.16),transparent 30%),var(--bg)}
+header{box-shadow:var(--shadow);border-radius:26px}
+.card{border-radius:var(--radius);box-shadow:var(--shadow)}
+.hero{box-shadow:0 30px 70px rgba(15,118,110,.28)}
+.drawer{width:min(86vw,340px);padding:18px;background:linear-gradient(180deg,color-mix(in srgb,var(--card) 96%,#14B8A6),var(--card));border-right:1px solid var(--line)}
+.drawer h2{margin:8px 8px 4px;font-size:28px;letter-spacing:-.04em}
+.drawer::before{content:"FAST NAVIGATION";display:block;margin:6px 8px 2px;color:var(--teal);font-size:11px;font-weight:950;letter-spacing:.16em}
+.drawer a{display:flex;align-items:center;gap:12px;margin:6px 0;padding:14px 15px;border:1px solid transparent;background:color-mix(in srgb,var(--card) 88%,transparent);box-shadow:0 8px 22px rgba(15,23,42,.05)}
+.drawer a:hover{border-color:color-mix(in srgb,var(--teal) 35%,var(--line));background:#E6F4F1;color:#0F766E;transform:translateX(5px) scale(1.01)}
+.drawer a:active{transform:scale(.97)}
+.menu-open{overflow:hidden}
+#menuBtn[aria-expanded="true"]{background:var(--teal);color:#fff;border-color:var(--teal);transform:rotate(90deg)}
+.bottom-nav{box-shadow:var(--shadow)}
+.ai-fab{border:3px solid color-mix(in srgb,var(--card) 85%,transparent)}
+.btn,.tab,.icon,.logo{box-shadow:0 8px 22px rgba(15,23,42,.06)}
