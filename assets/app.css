@@ -125,3 +125,8 @@ a,button,.card,.post,.tab,.icon{transition:transform .22s ease,box-shadow .22s e
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
 .card{padding:clamp(18px,3vw,30px)}
 @media(max-width:760px){.hero{padding:24px 20px}.grid{grid-template-columns:1fr}.header,.topbar{border-radius:0 0 22px 22px}.brand-word{font-size:23px}}
+
+/* Build 18 Claude+ChatGPT finalisation: one anchor token system */
+:root{--bg:#faf9f7;--ink:#232344;--accent:#5953c8;--surface:#fff}
+body{background:var(--bg);color:var(--ink)}
+.hero{color:var(--ink)!important}.btn:not(.primary){color:var(--ink)!important;background:#fff!important}
