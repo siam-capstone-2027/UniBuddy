@@ -39,3 +39,6 @@ Anchor Build 11: sticky footer on every page, all pages matched to anchor style,
 
 
 Anchor Build 12 adds relevant carousels with snap scrolling and dots, plus visual effects requirement.
+
+
+Anchor Build 13 starts backend integration guardrails and Phase 1 config. Real connection requires owner Supabase project URL and anon key.
