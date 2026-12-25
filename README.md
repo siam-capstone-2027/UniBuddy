@@ -33,3 +33,6 @@ Scratch Build 9 AIUB EEE launch order: one department, ambassadors, course rooms
 
 
 Scratch Build 9 adds final Version 1 AIUB EEE pre-launch checklist and explicit not-ready-to-launch gate.
+
+
+Anchor Build 11: sticky footer on every page, all pages matched to anchor style, animated UniBuddy header wordmark, richer transitions and updated brand identity.
