@@ -1,11 +1,17 @@
 # UniBuddy secure-foundation live verification preparation
 
 **Prepared:** 26 December 2026 (Asia/Dhaka)  
-**Phase:** Live verification preparation for secure accounts and university isolation  
+**Phase:** Independent migration review and disposable Supabase verification readiness  
 **Status:** Preparation only. No live project, credentials, migrations, or security assertions were supplied; all execution rows remain **NOT TESTED**.  
-**Base reference:** User reported pushed commit `398f939`. The locally available archive has no `.git` metadata, so this handoff cannot independently confirm that commit or whether the archive exactly matches it.
+**Base reference:** User reported pushed commit `fae9f08`. The locally available archive has no `.git` metadata, so this handoff cannot independently confirm that commit or whether the archive exactly matches it.
 
-## 1. Purpose and hard safety boundary
+## 1. Preliminary review gate (not an independent sign-off)
+
+The preliminary source-level review is in [`INDEPENDENT_MIGRATION_REVIEW_READINESS.md`](INDEPENDENT_MIGRATION_REVIEW_READINESS.md). It is not a human DBA/security approval and does not validate SQL execution. The supplied archive has no Git metadata, and this local environment has no PostgreSQL, Supabase CLI, Docker, or project credentials. A limited SQLGlot smoke parse encountered unsupported PostgreSQL/Supabase constructs; it is not a syntax pass. Keep the live matrix unchanged at 35 `NOT TESTED` outcomes.
+
+Before any disposable run, obtain a verifiable checkout of `fae9f08`, reconcile the archive, hash the exact source and migrations, have an independent PostgreSQL/Supabase reviewer disposition the listed findings, and approve the exact migration hashes. Resolve the tenant-scoped profile requirement and report-target binding or record an explicit approved/tested design exception. Apply only the reviewed migration sequence to a fresh disposable project with synthetic data.
+
+## 2. Purpose and hard safety boundary
 
 Prepare a reproducible, evidence-oriented plan for verifying account protections and tenant isolation **in a disposable Supabase environment using synthetic users and records only**. This is not a production test authorization, a migration approval, or proof that any control works. Do not point these checks at production, a real university, or real user data.
 
@@ -13,7 +19,7 @@ The public backend gate must remain `false`, and the public Supabase URL/key fie
 
 **Execution rule:** do not apply either migration until an independent reviewer has examined the canonical SQL, grants, RLS, function ownership/search paths, trigger behavior, storage policies, seed data and teardown procedure. The legacy SQL under `backend/legacy/unreviewed/` is out of scope and must not be applied.
 
-## 2. Current known state and test prerequisites
+## 3. Current known state and test prerequisites
 
 The available preview includes:
 
@@ -27,9 +33,9 @@ The available preview includes:
 
 Before live execution, the owner/security reviewer must fill and sign the preflight section in the evidence matrix. Missing prerequisites are blockers, not assumptions to mark PASS.
 
-## 3. Disposable environment setup and evidence capture
+## 4. Disposable environment setup and evidence capture
 
-1. **Confirm source.** Check out the intended repository revision and record the full commit SHA. Compare the checked-out tree to the delivered archive; stop if they differ. The reported short SHA `398f939` is not locally attested by this archive.
+1. **Confirm source.** Check out the intended repository revision and record the full commit SHA. Compare the checked-out tree to the delivered archive; stop if they differ. The user-reported short SHA `fae9f08` is not locally attested by this archive.
 2. **Create isolation.** Provision a new, disposable Supabase project or local isolated Supabase stack. Give it a clear `unibuddy-foundation-qa-*` label. Confirm project ref, region, database/Postgres version, Auth settings, bucket list, API URL and retention/teardown owner. Do not reuse any production project, account, bucket or keys.
 3. **Review before apply.** Have a second reviewer inspect both canonical migrations and record approval, commit SHA, migration checksums, schema inventory, policy inventory, roles, grants, RLS state, function security/search paths and Storage policy names. Reconcile any legacy policy that may combine permissively with the new policies.
 4. **Create synthetic fixtures.** Use two fictional universities (Tenant A and Tenant B), test-only domains and synthetic identities: confirmed A student, confirmed B student, unconfirmed user, wrong-domain user, pending member, suspended member, revoked-domain member, verified faculty reviewer, teacher applicant, alumni applicant, and MFA-enabled/disabled admin personas. Use a local test-mail capture service or controlled test inbox. Never use real student or staff identities. Test domains must be controlled by the project owner and clearly marked as fixtures.
@@ -39,7 +45,7 @@ Before live execution, the owner/security reviewer must fill and sign the prefli
 8. **Preserve safe evidence.** Store redacted logs and screenshots in a restricted QA folder, not a public project path. Record evidence URI, SHA-256 digest, correlation/request ID, timestamp, test actor/tenant, operation, observed status/row count, expected result, outcome, reviewer, and rerun/fix reference. Remove Authorization/Cookie headers, tokens, passwords, raw emails, real names and message contents. Retain only synthetic IDs and non-sensitive excerpts.
 9. **Teardown and review.** Confirm no browser config points to the QA project, revoke/delete temporary credentials, remove synthetic objects/data, destroy the disposable project under the approved retention rule, and preserve only approved redacted evidence. A separate security owner signs the result and unresolved findings.
 
-## 4. Planned test sequence
+## 5. Planned test sequence
 
 ### A. Account and identity
 
@@ -65,7 +71,7 @@ Before live execution, the owner/security reviewer must fill and sign the prefli
 - Dynamic account type and destination: test that available university/faculty/department/program choices derive from server-verified eligibility and active membership, and that changing a client-side selector or URL cannot reach an unauthorized university page.
 - General pages must contain no private tenant data. University-customized user pages and authority records must derive from verified university/faculty/department/program/course/domain/moderation-owner data.
 
-## 5. Phase exit criteria
+## 6. Phase exit criteria
 
 Do not call the foundation verified until all are true:
 
@@ -79,6 +85,6 @@ Do not call the foundation verified until all are true:
 
 Until then, status stays **NO-GO** and the next recommendation remains in this foundation phase.
 
-## 6. Evidence matrix fields
+## 7. Evidence matrix fields
 
 Use the CSV template as a run log. Each row has a stable case ID and expected behavior; blank observation/evidence fields must be completed by the tester. `outcome` is prefilled `NOT TESTED` intentionally. Required fields include commit/migration checksums, disposable project ref and software version, synthetic actor type/tenant/status, target tenant/resource, operation, expected and observed result, response/affected-row evidence, correlation ID, UTC timestamp, restricted evidence URI and SHA-256, tester, independent reviewer, remediation, and rerun result. Never place credentials, tokens, raw emails or personal data in a row.

@@ -1,15 +1,15 @@
 # UniBuddy — Production Status
 
 **Assessment date:** 26 December 2026 (Asia/Dhaka)  
-**Current phase:** Live verification preparation for secure accounts and university isolation — plan and evidence matrix prepared; live execution blocked  
+**Current phase:** Independent migration review and disposable Supabase verification readiness — preliminary static source review documented; independent human sign-off and live execution blocked  
 **Launch decision:** **NO-GO.** Nothing in this preview is certified production-ready.  
-**Evidence boundary:** Local source review plus a successful local static/mocked/browser regression run. No deployed Supabase project, credentials, migrations, SQL execution, real email delivery, or live HTTP isolation test was supplied or performed. The user reported pushed commit `398f939`; the available archive has no `.git` metadata, so that base commit is not independently confirmed. This report makes no hacker-proof or production-ready claim.
+**Evidence boundary:** Local source review plus a successful local static/mocked/browser regression run. No deployed Supabase project, credentials, migrations, SQL execution, real email delivery, or live HTTP isolation test was supplied or performed. The user reported pushed commit `fae9f08`; the available archive has no `.git` metadata, so that base commit is not independently confirmed. This report makes no hacker-proof or production-ready claim.
 
 ## Executive decision
 
-The security-foundation preview already contains a fail-closed backend switch, empty public Supabase configuration, account and university-membership request UI, two proposed SQL migrations, and a proposed tenant test. This handoff adds a disposable-environment verification plan and a 35-case evidence matrix; these are preparation artifacts, not proof that a running service enforces its behavior. The local `npm test` suite passed; its account and database coverage is static or mocked, and its browser checks exercise the preview rather than a live backend.
+The security-foundation preview already contains a fail-closed backend switch, empty public Supabase configuration, account and university-membership request UI, two proposed SQL migrations, and a proposed tenant test. This handoff adds a preliminary source-level migration review to the disposable-environment plan and 35-case evidence matrix; these are preparation artifacts, not proof that a running service enforces its behavior or independent human sign-off. The local `npm test` suite passed; its account and database coverage is static or mocked, and its browser checks exercise the preview rather than a live backend.
 
-**Verified in this handoff:** the backend feature gate defaults off; public config values are empty; the live verification plan and 35-case matrix were prepared; and the local suite completed with exit code 0. No live test was run. Local evidence is in [`docs/LOCAL_TEST_EVIDENCE.txt`](docs/LOCAL_TEST_EVIDENCE.txt); the plan and blank evidence template are [`docs/SECURE_FOUNDATION_LIVE_VERIFICATION_PLAN.md`](docs/SECURE_FOUNDATION_LIVE_VERIFICATION_PLAN.md) and [`docs/SECURE_FOUNDATION_EVIDENCE_MATRIX.csv`](docs/SECURE_FOUNDATION_EVIDENCE_MATRIX.csv).
+**Verified in this handoff:** the backend feature gate defaults off; public config values are empty; the live verification plan, preliminary migration review, and 35-case matrix were prepared; and the local suite completed with exit code 0. No live test was run. Local evidence is in [`docs/LOCAL_TEST_EVIDENCE.txt`](docs/LOCAL_TEST_EVIDENCE.txt); the plan and blank evidence template are [`docs/SECURE_FOUNDATION_LIVE_VERIFICATION_PLAN.md`](docs/SECURE_FOUNDATION_LIVE_VERIFICATION_PLAN.md) and [`docs/SECURE_FOUNDATION_EVIDENCE_MATRIX.csv`](docs/SECURE_FOUNDATION_EVIDENCE_MATRIX.csv).
 
 **Not verified:** live Supabase/Auth, migrations, RLS, Storage, cross-university denial, MFA, rate limiting, or account deletion. There is no live evidence to support enabling backend features or accepting real personal data. The foundation phase is not complete; do not start another feature phase.
 
@@ -18,29 +18,28 @@ The security-foundation preview already contains a fail-closed backend switch, e
 This handoff **did not change application or backend behavior**. The supplied project already contained the source proposals listed below, but the environment did not include a disposable Supabase project, credentials, verified institutional reviewers, or a real deployment in which to safely implement and verify privileged account and tenant controls. Changing those controls without an environment to exercise them would create false assurance.
 
 Files updated for this handoff:
+- `docs/INDEPENDENT_MIGRATION_REVIEW_READINESS.md` — preliminary static review, prioritized findings, evidence limits, and safe review/execution sequence; explicitly not independent human approval.
 
 - `docs/SECURE_FOUNDATION_LIVE_VERIFICATION_PLAN.md` — safe disposable-environment setup, run order, test groups and phase exit criteria.
 - `docs/SECURE_FOUNDATION_EVIDENCE_MATRIX.csv` — 35 planned cases with expected outcomes and evidence fields; every outcome starts `NOT TESTED`.
 - `PRODUCTION_STATUS.md` and `PRODUCTION_STATUS.pdf` — refreshed detailed status and honest verification boundary.
-- `docs/LOCAL_TEST_EVIDENCE.txt` — preserved local test output and appended that the new live matrix has not been executed.
+- `docs/LOCAL_TEST_EVIDENCE.txt` — local test output, initial server-prerequisite failure, successful rerun, and explicit live-test boundary.
 - `README.md` — links to the plan, matrix and status.
 
 No application or backend source changed, and no source files were intentionally removed. Existing UI, brand assets, catalogue and feature roadmap are retained. Backend configuration remains empty and `enableExperimentalBackend` remains `false`. The previous local test log remains valid for the unchanged application source; this handoff only prepares tests and documentation.
 
 ## Current phase and source implementation
 
-**Current stage:** live-verification preparation for the account and university-isolation foundation. The project is an early preview; implementation, live setup and verification are blocked. Do not use real personal data. The 35-case matrix is a template only; no matrix row has live evidence.
+**Current stage:** preliminary static migration source review and disposable-verification readiness for the account and university-isolation foundation. Independent human review, SQL execution, implementation gaps, live setup and verification remain blocked. Do not use real personal data. The 35-case matrix is a template only; no matrix row has live evidence.
 
 Existing foundation artifacts in the archive:
 
-- `backend/supabase/migrations/202612260001_unibuddy_core.sql` — initial Supabase schema, tenant identifiers, RLS policies, membership helpers, private storage bucket, and RPCs.
-- `backend/supabase/migrations/202612260002_account_isolation.sql` — follow-on proposal for confirmed-email/verified-domain eligibility, verified academic hierarchy checks, private profile defaults, a minimal audit trail, and a feature freeze. It has not been applied or independently reviewed.
-- `backend/supabase/tests/tenant_isolation.sql` — proposed rollback SQL checks for synthetic tenants. It has not been executed and is not a complete HTTP, Storage, or deployment test.
-- `public/assets/config.js` and `public/assets/backend-client.js` — public config defaults empty, backend gate defaults off, and browser integration scaffold.
-- `public/assets/auth-page.js`, `public/login.html`, `public/signup.html`, `public/reset-password.html` — login/signup/reset and pending membership-request UI, including role request, university, faculty, department, program, admission/joining year, and passing/probable passing year inputs.
-- `tests/` — static, mocked, local HTTP and browser-preview regression scripts.
+- Canonical migrations `202612260001_unibuddy_core.sql` and `202612260002_account_isolation.sql` — proposed tenant schema/RLS and account/isolation hardening; unapplied and unreviewed.
+- `backend/supabase/tests/tenant_isolation.sql` — unexecuted limited rollback proposal; not HTTP/Storage evidence.
+- `public/assets/config.js`, `backend-client.js`, and account pages — empty public settings, disabled gate, and preview request UI for role, university, academic hierarchy and years.
+- `tests/` — local static, mocked and preview-browser checks.
 
-**Source is not live implementation:** hierarchy seeds remain unverified and trusted membership-review workflows are not operational.
+**Source is not live implementation:** hierarchy seeds are unverified; trusted membership review is not operational.
 
 ## Secure accounts
 
@@ -73,13 +72,17 @@ Additional gaps:
 - Private bucket configuration and policies are source only. No object upload/download, cross-tenant guessed path, signed-link expiry/revocation, malware scanning, quota, retention or deletion test has run.
 - Private AI retrieval, citations, search results, messages and user files are not live features. Keep them disabled until each has its own reviewed tenant boundary and tests.
 
-## Live verification preparation
+## Independent migration review and live verification readiness
 
-The disposable Supabase plan is documented in [`docs/SECURE_FOUNDATION_LIVE_VERIFICATION_PLAN.md`](docs/SECURE_FOUNDATION_LIVE_VERIFICATION_PLAN.md). It requires a fresh isolated project, synthetic identities/data, independent migration/policy review before apply, user-scoped authorization assertions (not service-role assertions), redacted evidence, cleanup, and independent security sign-off. The reported commit `398f939` is user-provided and is not confirmed by local Git metadata.
+The source-level review and findings are documented in [`docs/INDEPENDENT_MIGRATION_REVIEW_READINESS.md`](docs/INDEPENDENT_MIGRATION_REVIEW_READINESS.md). This is a preliminary assistant review, not an independent human security/DBA approval. The user-reported commit `fae9f08` is unverified because the supplied archive has no `.git` metadata. The local environment has no `psql`, PostgreSQL server, Supabase CLI, Docker, project credentials, or disposable deployment. An offline SQLGlot smoke encountered many unsupported PostgreSQL/Supabase constructs and is **not SQL validation**. Neither migration was applied or executed.
 
-The fillable [`docs/SECURE_FOUNDATION_EVIDENCE_MATRIX.csv`](docs/SECURE_FOUNDATION_EVIDENCE_MATRIX.csv) contains 35 planned cases grouped across preflight, email/password/recovery, sessions, deletion, role escalation, faculty/alumni review, MFA, rate/abuse controls, audit, privacy, schema/RLS inventory, tenant reads/writes, storage, frozen features, AI/search/direct links, dynamic destinations, authority verification, common/user pages and teardown. It includes synthetic actor/tenant/state, operation, expected and observed result, affected-row check, request ID, restricted evidence URI plus SHA-256, commit/migration hashes, database version, time, tester/reviewer, outcome and remediation fields. **Every case currently remains NOT TESTED.**
+Key source-level blockers noted for independent disposition: `ub_profiles` has no `university_id`; report target UUIDs are not server-bound to the stated target tenant/type (reports are revoked/frozen in the follow-on proposal); the feature freeze removes named Storage policies but cannot establish a complete project policy inventory; verification authority is not operational; audit actor attribution/retention and directory opt-in workflow are incomplete; and account deletion, alumni no-university-email route, enforced MFA, rate limits, abuse response, and complete session/privacy lifecycle remain unimplemented. These are source review findings/risks, not live vulnerability claims.
 
-**Run guardrails:** only use a disposable project, synthetic accounts and controlled test mail; never use production credentials or data; never expose service-role tokens to browser tests or evidence; have an independent reviewer approve the exact migrations first; and stop on a mismatch or unexplained result. The existing `tenant_isolation.sql` remains an unexecuted proposal, not a substitute for authenticated HTTP and Storage tests.
+The disposable Supabase run plan is documented in [`docs/SECURE_FOUNDATION_LIVE_VERIFICATION_PLAN.md`](docs/SECURE_FOUNDATION_LIVE_VERIFICATION_PLAN.md). It requires exact source/migration hashes, independent human review before apply, a fresh isolated project with synthetic identities/data, user-scoped authorization assertions (not service-role assertions), redacted evidence, cleanup, and security-owner sign-off. Do not apply the proposed migrations to an unknown or populated project.
+
+The fillable [`docs/SECURE_FOUNDATION_EVIDENCE_MATRIX.csv`](docs/SECURE_FOUNDATION_EVIDENCE_MATRIX.csv) contains 35 planned cases across account lifecycle, MFA, abuse, audit, privacy, schema/RLS, tenant reads/writes, storage, frozen features, AI/search/direct links, dynamic destinations, authority verification, common/user pages and teardown. It records synthetic actor/tenant/state, operation, expected and observed result, affected-row check, request ID, restricted evidence URI plus SHA-256, commit/migration hashes, database version, time, tester/reviewer, outcome and remediation. **All 35 outcomes remain NOT TESTED.**
+
+**Run guardrails:** only use a disposable project, synthetic accounts and controlled test mail; never use production credentials/data; never expose service-role tokens to browser tests/evidence; have an independent reviewer approve exact hashes first; stop on mismatch or unexplained result. The existing `tenant_isolation.sql` is an unexecuted partial proposal, not a substitute for authenticated HTTP, Auth and Storage tests.
 
 **Phase exit:** do not enable the backend or move to another feature until a complete table/view/RPC/bucket inventory is reviewed; private rows have `university_id` or a documented and tested exception; RLS/grants and role boundaries are tested; all A→B/B→A, anonymous, pending, suspended and revoked-domain denials pass; account deletion, MFA, rate limits, authority verification and privacy lifecycle are implemented and evidenced; and a separate security owner signs the redacted, reproducible results.
 
@@ -88,7 +91,7 @@ The fillable [`docs/SECURE_FOUNDATION_EVIDENCE_MATRIX.csv`](docs/SECURE_FOUNDATI
 | Area | Current status |
 |---|---|
 | Backend | Supabase browser adapter/schema proposal only. Public config empty; explicit experimental gate off. No deployed service or production secrets supplied. |
-| Database | Two canonical SQL source migrations and seeds. Not applied, parsed/executed on PostgreSQL, performance-tested or independently security-reviewed. Archived legacy SQL is explicitly unreviewed and must not be applied. |
+| Database | Two canonical SQL source migrations and seeds. Preliminary static review only; not validated/executed on PostgreSQL, performance-tested, or approved by an independent human reviewer. Archived legacy SQL is explicitly unreviewed and must not be applied. |
 | Storage | Private bucket/policy scaffold only. No live bucket, isolation tests, scanning, approval, retention or deletion workflow. |
 | AI / Buddy | Floating Buddy and deterministic local helper are preview/demo only. No connected model, tenant-aware server retrieval, grounded citations, safety evaluation or private-data isolation. |
 | Payments / earnings | Preview/roadmap only. No payment provider, checkout, ledger, payout, KYC, fraud, refund, tax or legal review. |
@@ -102,7 +105,7 @@ The fillable [`docs/SECURE_FOUNDATION_EVIDENCE_MATRIX.csv`](docs/SECURE_FOUNDATI
 
 ## Local tests and evidence
 
-**Latest local run on unchanged application source:** `npm test` completed with exit code `0` using the project's local HTTP preview server, Node 24, Python and headless Chromium. Output is in `docs/LOCAL_TEST_EVIDENCE.txt`. The verification plan and matrix prepared in this handoff were not executed; they do not connect to a real Supabase project.
+**Latest local run on unchanged application source:** with the documented preview server running, `npm test` completed with exit code `0` using Node 24, Python and headless Chromium. One initial attempt before starting that prerequisite server stopped at the domain test with `ERR_CONNECTION_REFUSED`; after starting `npm run dev`, the complete rerun passed. This was a test setup failure, not a passing security check or live backend test. Output and limits are in `docs/LOCAL_TEST_EVIDENCE.txt`. The verification plan and matrix prepared in this handoff were not executed; they do not connect to a real Supabase project.
 
 | Result | Test | Evidence and limit |
 |---|---|---|
@@ -115,7 +118,8 @@ The fillable [`docs/SECURE_FOUNDATION_EVIDENCE_MATRIX.csv`](docs/SECURE_FOUNDATI
 | **PASS** | `npm run test:dropdown` | Mobile/desktop dropdown, selection and overflow checks. |
 | **PASS** | `npm run test:hierarchy` | Shared shell: 51 routes, 14 static universities, 5 static faculties, zero reported issues. Counts do not establish authority. |
 | **PASS** | `npm run test:account-browser` | Mocked confirmation/session, verified-option cascade and pending request in Chromium; no actual email, Auth, reviewer, role, RLS or Storage. |
-| **PASS** | Current local suite | `npm test` exited 0 and no current test failure was reported. This does not establish security or production readiness. Prior development notes describe an earlier initialization-order failure fixed before the supplied baseline. |
+| **FAIL — setup, corrected** | First `npm test` attempt | The domain check could not connect to `127.0.0.1:8765` because the required preview server was not running. No application change was made for this; the documented server was started and the full suite rerun. |
+| **PASS** | Complete local suite rerun | With `npm run dev` serving locally, all nine `npm test` scripts passed and the suite exited 0. This does not establish security or production readiness. |
 | **NOT TESTED** | Live account/security | Real Auth, email, recovery, session security, deletion, MFA, rates, abuse controls, reviewer/authority workflow, migration execution, grants, RLS, tenant read/write denial and audit. |
 | **NOT TESTED** | Storage and tenant surfaces | Storage HTTP, signed/guessed URLs, uploads, direct links, search, snippets, messages, AI retrieval/citations, cross-university denial and revocation. |
 | **NOT TESTED** | Production operations | DNS/TLS, Search Console, live SEO, accessibility audit, load, backup/restore, monitoring, incident response, moderation, payments and third-party review. |
@@ -146,11 +150,11 @@ Artwork and catalogue were supplied in the archive. Creator, license and redistr
 
 ## Exact next steps — remain in this phase
 
-1. Keep `enableExperimentalBackend: false`, public Supabase values empty, and non-foundation backend features frozen. Do not enter real personal information. Assign a security owner and use a disposable Supabase project with synthetic users/data only.
-2. Independently review both canonical migrations, all table/column grants, every RLS policy (including Storage), function ownership/search paths, triggers, schema exposure and service-role boundaries. Do not apply archived legacy SQL. Decide and implement tenant-scoped profiles or approve a tested self-only global exception.
-3. Apply reviewed migrations only to the disposable project. Execute the SQL proposal and comprehensive automated HTTP tests across users A/B, anonymous, pending, suspended and revoked-domain states. Cover read/insert/update/delete, guessed IDs/paths, direct links, Storage, signed URL expiry/revocation and attempted privilege escalation. Preserve redacted request/response evidence and failures/fixes.
+1. Keep `enableExperimentalBackend: false`, public Supabase values empty, and non-foundation backend features frozen. Do not enter real personal information. Obtain a verifiable checkout of `fae9f08`, reconcile the archive, and hash all reviewed sources.
+2. Have an independent PostgreSQL/Supabase security reviewer review the exact canonical migrations, grants, every RLS policy (including Storage), function ownership/search paths, triggers, schema exposure and service-role boundaries. Resolve or document every finding; do not apply archived legacy SQL. Decide the tenant-scoped profile design and report-target binding.
+3. Only after approval, create a fresh disposable project with synthetic users/data and apply the reviewed migration hashes in order. Execute the SQL proposal and comprehensive automated HTTP tests across users A/B, anonymous, pending, suspended and revoked-domain states. Cover read/insert/update/delete, guessed IDs/paths, direct links, Storage, signed URL expiry/revocation and attempted privilege escalation. Preserve redacted request/response evidence and failures/fixes.
 4. Build a trusted authority/reviewer process for universities, domains, faculties, departments, programs, courses and moderation owners. Define independently verified teacher/faculty and alumni routes, including alumni without university email. Ensure user-editable claims never grant roles.
 5. Implement and test verified login/recovery/email-change, server-enforced rate/abuse controls, admin MFA and recent reauthentication, session revocation, audit retention, privacy preferences, export and complete account deletion (Auth, tenant records, objects, backups and third parties, subject to documented legal obligations).
 6. Conduct independent security/privacy review; fix findings; rerun all cross-tenant, Storage and account tests; verify backups/restore, accessibility, monitoring and incident response. Update this status with live evidence. Only after the foundation exit criteria pass should a separately scoped feature be considered.
 
-**Recommendation:** Continue this same foundation phase. First obtain a verified checkout of the reported commit, a disposable Supabase project and independent SQL/RLS review; then execute the evidence matrix with synthetic data. No new feature phase is recommended until the live blockers are closed and independently verified.
+**Recommendation:** Continue this same foundation phase. First obtain a verified checkout, complete independent human review of the exact migrations, resolve profile/report findings, then execute the evidence matrix in a fresh disposable project with synthetic data. No new feature phase is recommended until implementation gaps and live blockers are closed and independently verified.

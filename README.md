@@ -2,9 +2,9 @@
 
 A reorganized web preview and Supabase foundation for a university community platform. This repository is **not a live production service**: no project credentials, verified university membership reviewers, file scanning, AI provider, payment provider, or deployed database were supplied. Keep all public configuration empty until the backend has been reviewed and configured. Do not enter real personal information in the preview.
 
-## Latest handoff — live verification preparation
+## Latest handoff — migration review readiness
 
-The security foundation remains an unverified preview and launch is **NO-GO**. The local `npm test` run passed (static, mocked and preview-browser checks only). This handoff prepares a disposable Supabase test plan and 35-case evidence matrix; none of those live cases was run. The user-reported commit `398f939` could not be independently checked because the available archive has no Git metadata. No application or backend behavior changed. See [`PRODUCTION_STATUS.md`](PRODUCTION_STATUS.md), [`PRODUCTION_STATUS.pdf`](PRODUCTION_STATUS.pdf), [`docs/SECURE_FOUNDATION_LIVE_VERIFICATION_PLAN.md`](docs/SECURE_FOUNDATION_LIVE_VERIFICATION_PLAN.md), [`docs/SECURE_FOUNDATION_EVIDENCE_MATRIX.csv`](docs/SECURE_FOUNDATION_EVIDENCE_MATRIX.csv), and [`docs/LOCAL_TEST_EVIDENCE.txt`](docs/LOCAL_TEST_EVIDENCE.txt).
+The security foundation remains an unverified preview and launch is **NO-GO**. Local `npm test` checks are static, mocked and preview-browser checks only. This handoff adds a preliminary source-level migration review and readiness checklist; it is not independent human sign-off or SQL execution. All 35 live evidence cases remain **NOT TESTED**. The user-reported commit `fae9f08` could not be independently checked because the archive has no Git metadata. No application or backend behavior changed. See [`PRODUCTION_STATUS.md`](PRODUCTION_STATUS.md), [`PRODUCTION_STATUS.pdf`](PRODUCTION_STATUS.pdf), [`docs/INDEPENDENT_MIGRATION_REVIEW_READINESS.md`](docs/INDEPENDENT_MIGRATION_REVIEW_READINESS.md), [`docs/SECURE_FOUNDATION_LIVE_VERIFICATION_PLAN.md`](docs/SECURE_FOUNDATION_LIVE_VERIFICATION_PLAN.md), [`docs/SECURE_FOUNDATION_EVIDENCE_MATRIX.csv`](docs/SECURE_FOUNDATION_EVIDENCE_MATRIX.csv), and [`docs/LOCAL_TEST_EVIDENCE.txt`](docs/LOCAL_TEST_EVIDENCE.txt).
 
 ## Security-first update
 
