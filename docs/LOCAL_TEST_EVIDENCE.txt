@@ -1,0 +1,54 @@
+UniBuddy local test evidence — 2026-12-26
+Command: npm test (local HTTP server, headless Chromium)
+Scope: mocked/static/local preview only; no live database or Supabase.
+
+
+> unibuddy-web@1.0.0 test
+> npm run test:api && npm run test:account && npm run test:schema && npm run test:assets && npm run test:domain && npm run test:browser && npm run test:dropdown && npm run test:hierarchy && npm run test:account-browser
+
+
+> unibuddy-web@1.0.0 test:api
+> node tests/api-check.cjs
+
+Mocked client contract: PASS (no live Supabase/RLS/Storage test)
+
+> unibuddy-web@1.0.0 test:account
+> node tests/account-foundation-check.cjs
+
+Account foundation static + mocked fail-closed checks: PASS (not database execution)
+
+> unibuddy-web@1.0.0 test:schema
+> node tests/schema-check.cjs
+
+Static database guardrails: PASS (SQL was not executed)
+
+> unibuddy-web@1.0.0 test:assets
+> python3 tests/asset-check.py
+
+Local asset references: PASS (51 HTML routes checked)
+
+> unibuddy-web@1.0.0 test:domain
+> node tests/domain-check.cjs
+
+Host-aware canonical, robots and auth-origin checks: PASS
+
+> unibuddy-web@1.0.0 test:browser
+> node tests/browser-check.cjs
+
+Route/theme/viewport loads: 408; interaction and layout issues: 0
+
+> unibuddy-web@1.0.0 test:dropdown
+> node tests/dropdown-regression.cjs
+
+mobile: home overflow, dropdown scroll, selection, no native activation PASS
+desktop: home overflow, dropdown scroll, selection, no native activation PASS
+
+> unibuddy-web@1.0.0 test:hierarchy
+> node tests/hierarchy-check.cjs
+
+Shared shell: 51 routes; universities: 14; faculties: 5; issues: 0
+
+> unibuddy-web@1.0.0 test:account-browser
+> node tests/account-browser-check.cjs
+
+Mocked browser membership cascade and pending submission: PASS (no live auth/RLS)

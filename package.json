@@ -11,9 +11,11 @@
     "test:browser": "node tests/browser-check.cjs",
     "test:dropdown": "node tests/dropdown-regression.cjs",
     "test:hierarchy": "node tests/hierarchy-check.cjs",
-    "test": "npm run test:api && npm run test:schema && npm run test:assets && npm run test:domain && npm run test:browser && npm run test:dropdown && npm run test:hierarchy",
+    "test": "npm run test:api && npm run test:account && npm run test:schema && npm run test:assets && npm run test:domain && npm run test:browser && npm run test:dropdown && npm run test:hierarchy && npm run test:account-browser",
     "test:schema": "node tests/schema-check.cjs",
-    "test:assets": "python3 tests/asset-check.py"
+    "test:assets": "python3 tests/asset-check.py",
+    "test:account": "node tests/account-foundation-check.cjs",
+    "test:account-browser": "node tests/account-browser-check.cjs"
   },
   "devDependencies": {
     "playwright": "1.63.0"

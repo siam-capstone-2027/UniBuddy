@@ -64,7 +64,7 @@
   function enhanceSelect(select) {
     if (select.dataset.ubEnhanced === 'true') return;
     select.dataset.ubEnhanced = 'true';
-    const label = select.closest('label');
+    const label = select.labels?.[0] || select.closest('label');
     const labelText = label ? label.childNodes[0]?.textContent?.trim() || label.textContent.trim().replace(/\s+/g, ' ') : select.getAttribute('aria-label') || 'Choose an option';
     const originalRequired = select.required;
     select.dataset.ubRequired = originalRequired ? 'true' : 'false';

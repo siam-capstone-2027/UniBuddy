@@ -2,6 +2,10 @@
 
 A reorganized web preview and Supabase foundation for a university community platform. This repository is **not a live production service**: no project credentials, verified university membership reviewers, file scanning, AI provider, payment provider, or deployed database were supplied. Keep all public configuration empty until the backend has been reviewed and configured. Do not enter real personal information in the preview.
 
+## Security-first update
+
+See [`PRODUCTION_STATUS.md`](PRODUCTION_STATUS.md) for the mandatory detailed status, evidence and blockers. The additional account/isolation migration has not been executed or security reviewed. Configuring a URL and public key alone does not activate the client: `enableExperimentalBackend` defaults to `false`. Do not turn it on outside a disposable, reviewed staging project. Account deletion is not implemented.
+
 ## Latest changes
 
 See [`docs/UPDATE_2026-12-26.md`](docs/UPDATE_2026-12-26.md) for the home directory, dropdown fixes, checks, and remaining launch blockers.
@@ -36,7 +40,7 @@ See [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md). Set `SITE_URL` to the final HTTP
 ## What's wired vs. preview-only
 
 - **Static website, responsive layouts, shared navigation, theme, catalogue browsing, course search/pagination, hierarchy navigation, and in-flow select menus:** local preview functionality.
-- **Account, membership request, university directory, university-scoped community feed, and direct messages:** client integration scaffold is present. It activates only after public Supabase URL/key are set and a trusted reviewer has created active membership rows. Community and messages support explicit switching among active university memberships in the current tab. No live service was provided or tested. Messages require manual refresh; real-time delivery and message attachments are not implemented.
+- **Account, membership request, university directory, university-scoped community feed, and direct messages:** client integration scaffold is present. The browser adapter requires an explicit experimental flag as well as public Supabase URL/key and an active membership. The follow-on hardening migration deliberately revokes community and messaging access; do not enable it for real users. Community and messages support explicit switching among active university memberships in the current tab. No live service was provided or tested. Messages require manual refresh; real-time delivery and message attachments are not implemented.
 - **Course resources:** private-storage schema/API foundation exists. Files remain pending/private; there is no scanning, approval console, or public download flow. The upload page remains a preview, so it does not collect files.
 - **AI:** local helper is a deterministic demo, not a generative model. No ChatGPT/Claude-level capability, private-data retrieval, or model integration is claimed.
 - **Payments/earnings, ads, subscription payouts, video/live rooms, notifications, event publishing, moderation and production admin actions:** disabled or preview-only. They require product/legal/security decisions and their respective trusted providers/workflows.

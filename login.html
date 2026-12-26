@@ -29,10 +29,10 @@
   <link href="assets/update.css" rel="stylesheet"/>
   <script defer="" src="assets/update.js">
   </script>
-  <script defer="True" src="assets/auth-page.js">
+  <script defer="True" src="assets/backend-client.js">
   </script>
   <link href="assets/site-polish.css" rel="stylesheet"/>
-  <script defer="True" src="assets/backend-client.js">
+  <script defer="True" src="assets/auth-page.js">
   </script>
   <script defer="True" src="assets/site-ui.js">
   </script>
@@ -243,6 +243,17 @@
          Alumni
         </option>
        </select>
+       <p>Use a confirmed university email. Teacher and alumni requests require independent authority review; submitting this form never grants a role. Alumni without an eligible university email cannot yet use this route.</p>
+       <label for="requestFaculty">Faculty</label>
+       <select id="requestFaculty" required disabled><option value="">Choose university first</option></select>
+       <label for="requestDepartment">Department</label>
+       <select id="requestDepartment" required disabled><option value="">Choose faculty first</option></select>
+       <label for="requestProgram">Degree program</label>
+       <select id="requestProgram" required disabled><option value="">Choose department first</option></select>
+       <label for="requestAdmissionYear">Admission / joining year</label>
+       <input id="requestAdmissionYear" type="number" min="1900" max="2200" required>
+       <label for="requestPassingYear">Passing / probable passing year</label>
+       <input id="requestPassingYear" type="number" min="1900" max="2200" required>
        <label for="requestNote">
         Optional verification note
        </label>

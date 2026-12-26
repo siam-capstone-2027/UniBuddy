@@ -11,7 +11,7 @@
   const disable = form => form?.querySelectorAll('input,select,textarea,button').forEach(el => { el.disabled = true; });
   const showPreview = () => {
     const note = $('authNote') || $('resetRequestNote');
-    status(note, 'Early preview: backend is not configured. Do not enter personal information. No data was sent.', 'warning');
+    status(note, 'Early preview: backend is disabled or not configured. Do not enter personal information. No data was sent.', 'warning');
     disable($('authForm'));
     disable($('membershipRequestForm'));
     disable($('resetRequestForm'));
@@ -72,8 +72,9 @@
       select.disabled = universities.length === 0 || Boolean(pending);
       $('requestedRole').disabled = Boolean(pending);
       $('requestNote').disabled = Boolean(pending);
-      $('requestAccessSubmit').disabled = universities.length === 0 || Boolean(pending);
-      if (!universities.length) status($('membershipNote'), 'No participating university has been verified in the backend yet.');
+      $('requestAccessSubmit').disabled = true;
+      if (!pending && universities.length) setupRequestOptions();
+      if (!universities.length) status($('membershipNote'), 'No eligible verified university matches your confirmed email, or its verified directory is not configured.');
       else if (pending) status($('membershipNote'), 'Request received. Do not submit another request while this one is pending.', 'warning');
     } catch (error) { status($('membershipNote'), `Could not load membership status: ${error.message}`, 'error'); }
   }
@@ -99,14 +100,50 @@
     finally { submit.disabled = false; }
   });
 
+  // Server returns only verified options for a university matching the confirmed email.
+  let academicOptions = [], optionsVersion = 0;
+  const fillOptions = (element, label, values) => {
+    element.replaceChildren(new Option(label, ''));
+    for (const [id, name] of values) element.add(new Option(name, id));
+    element.disabled = values.length === 0;
+  };
+  const unique = (rows, id, name) => [...new Map(rows.map(row => [row[id], row[name]])).entries()];
+  function syncDepartment() {
+    const rows = academicOptions.filter(row => row.faculty_id === $('requestFaculty').value);
+    fillOptions($('requestDepartment'), 'Choose department', unique(rows, 'department_id', 'department_name'));
+    syncProgram();
+  }
+  function syncProgram() {
+    const rows = academicOptions.filter(row => row.faculty_id === $('requestFaculty').value && row.department_id === $('requestDepartment').value);
+    fillOptions($('requestProgram'), 'Choose degree program', unique(rows, 'program_id', 'program_name'));
+    $('requestAccessSubmit').disabled = true;
+  }
+  function setupRequestOptions() {
+    $('requestUniversity').onchange = async () => {
+      const version = ++optionsVersion, university = $('requestUniversity').value;
+      academicOptions = []; fillOptions($('requestFaculty'), 'Choose faculty', []); syncDepartment();
+      if (!university) return;
+      try {
+        const rows = await api.universities.requestOptions(university);
+        if (version !== optionsVersion) return;
+        academicOptions = rows;
+        fillOptions($('requestFaculty'), 'Choose faculty', unique(rows, 'faculty_id', 'faculty_name'));
+        status($('membershipNote'), rows.length ? 'Select verified academic details. Your request remains pending review.' : 'No verified faculty, department and degree program are available for this university.', rows.length ? '' : 'warning');
+      } catch (error) { if (version === optionsVersion) status($('membershipNote'), `Could not load verified options: ${error.message}`, 'error'); }
+    };
+    $('requestFaculty').onchange = syncDepartment;
+    $('requestDepartment').onchange = syncProgram;
+    $('requestProgram').onchange = () => { $('requestAccessSubmit').disabled = !$('requestProgram').value; };
+  }
+
   const membershipForm = $('membershipRequestForm');
   membershipForm?.addEventListener('submit', async event => {
     event.preventDefault();
     const button = $('requestAccessSubmit'); button.disabled = true;
     try {
-      await api.memberships.request({ universityId: $('requestUniversity').value, requestedRole: $('requestedRole').value, note: $('requestNote').value });
+      await api.memberships.request({ universityId: $('requestUniversity').value, requestedRole: $('requestedRole').value, facultyId: $('requestFaculty').value, departmentId: $('requestDepartment').value, programId: $('requestProgram').value, admissionYear: $('requestAdmissionYear').value, passingYear: $('requestPassingYear').value, note: $('requestNote').value });
       status($('membershipNote'), 'Request submitted. Access stays restricted until an authorized reviewer approves it.', 'success');
-      $('requestUniversity').disabled = true; $('requestedRole').disabled = true; $('requestNote').disabled = true;
+      membershipForm.querySelectorAll('input,select,textarea,button').forEach(el => { el.disabled = true; });
     } catch (error) { status($('membershipNote'), error.message, 'error'); button.disabled = false; }
   });
 

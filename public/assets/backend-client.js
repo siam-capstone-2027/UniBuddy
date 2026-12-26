@@ -4,7 +4,7 @@
   const config = window.UniBuddy_CONFIG || {};
   const SESSION_KEY = 'ub.auth.session.v1';
   const UNIVERSITY_CONTEXT_KEY = 'ub.auth.university.v1';
-  const configIsReady = () => /^https:\/\//i.test(config.supabaseUrl || '') && Boolean(config.supabaseAnonKey);
+  const configIsReady = () => config.enableExperimentalBackend === true && /^https:\/\//i.test(config.supabaseUrl || '') && Boolean(config.supabaseAnonKey);
   const readStored = () => {
     try { return JSON.parse(sessionStorage.getItem(SESSION_KEY) || 'null'); } catch { return null; }
   };
@@ -136,16 +136,23 @@
       }
     },
     universities: {
-      async verified() { return restList('ub_university_directory', { select: 'id,slug,name,verification_status', order: 'name.asc' }); }
+      async verified() { return apiRequest('/rest/v1/rpc/ub_eligible_universities', { method: 'POST', body: '{}' }); },
+      async requestOptions(universityId) {
+        if (!validUuid(universityId)) throw new UniBuddyError('Choose a valid university.');
+        return apiRequest('/rest/v1/rpc/ub_request_options', { method: 'POST', body: JSON.stringify({ p_university_id: universityId }) });
+      }
     },
     memberships: {
       async mine() { return restList('ub_memberships', { select: 'university_id,user_id,role,status,approved_at', user_id: `eq.${api.auth.currentUser()?.id || ''}`, order: 'approved_at.desc' }); },
       async active() { return activeMemberships(); },
       async requests() { return restList('ub_membership_requests', { select: 'id,university_id,requested_role,note,status,created_at', user_id: `eq.${api.auth.currentUser()?.id || ''}`, order: 'created_at.desc' }); },
-      async request({ universityId, requestedRole = 'student', note = '' }) {
+      async request({ universityId, requestedRole = 'student', facultyId, departmentId, programId, admissionYear, passingYear, note = '' }) {
         if (!validUuid(universityId)) throw new UniBuddyError('Choose a valid participating university.');
         if (!['student','faculty','alumni'].includes(requestedRole)) throw new UniBuddyError('Choose an eligible account type.');
-        return restInsert('ub_membership_requests', { university_id: universityId, user_id: api.auth.currentUser()?.id, requested_role: requestedRole, note: String(note).slice(0, 1000) });
+        if (![facultyId, departmentId, programId].every(validUuid)) throw new UniBuddyError('Choose verified academic options.');
+        const start = Number(admissionYear), end = Number(passingYear);
+        if (!Number.isInteger(start) || !Number.isInteger(end) || start < 1900 || end < start || end > 2200) throw new UniBuddyError('Choose valid joining and passing years.');
+        return restInsert('ub_membership_requests', { university_id: universityId, user_id: api.auth.currentUser()?.id, requested_role: requestedRole, faculty_id: facultyId, department_id: departmentId, program_id: programId, admission_year: start, passing_year: end, note: String(note).slice(0, 1000) });
       }
     },
     directory: {

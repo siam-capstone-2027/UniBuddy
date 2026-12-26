@@ -11,7 +11,7 @@ function boot(configured = true) {
   const calls = [];
   const store = new Map();
   const sessionStorage = { getItem: k => store.get(k) || null, setItem: (k,v) => store.set(k,String(v)), removeItem: k => store.delete(k) };
-  const window = { UniBuddy_CONFIG: configured ? { supabaseUrl:'https://example.supabase.co', supabaseAnonKey:'public-test-placeholder' } : {supabaseUrl:'',supabaseAnonKey:''}, dispatchEvent(){} };
+  const window = { UniBuddy_CONFIG: configured ? { enableExperimentalBackend:true, supabaseUrl:'https://example.supabase.co', supabaseAnonKey:'public-test-placeholder' } : {supabaseUrl:'',supabaseAnonKey:''}, dispatchEvent(){} };
   const fetch = async (url, options = {}) => {
     calls.push({url:String(url),options});
     let body = null;
@@ -56,7 +56,7 @@ function boot(configured = true) {
   assert(calls.at(-1).url.includes('source_status'));
   await assert.rejects(()=>api.catalogue.courses('tenant-a'),/Invalid university/);
 
-  await api.memberships.request({universityId,requestedRole:'student',note:'Please review my access.'});
+  await api.memberships.request({universityId,requestedRole:'student',facultyId:'b0000000-0000-4000-8000-000000000001',departmentId:'b0000000-0000-4000-8000-000000000002',programId:'b0000000-0000-4000-8000-000000000003',admissionYear:2022,passingYear:2026,note:'Please review my access.'});
   const request=JSON.parse(calls.at(-1).options.body);
   assert.equal(request.user_id,userId); assert.equal(request.requested_role,'student');
   assert(!Object.hasOwn(request,'status') && !Object.hasOwn(request,'role'),'client cannot approve or elevate membership');
