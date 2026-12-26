@@ -18,3 +18,7 @@ Exact observed summary:
 
 No test failed in this run. Passing these tests does not establish security or production readiness.
 The proposed SQL test at backend/supabase/tests/tenant_isolation.sql was NOT RUN.
+
+Follow-up preparation note: docs/SECURE_FOUNDATION_LIVE_VERIFICATION_PLAN.md and docs/SECURE_FOUNDATION_EVIDENCE_MATRIX.csv were added as planning artifacts only. No live case was executed; all 35 matrix outcomes remain NOT TESTED. The user-reported source commit 398f939 is not confirmed because the available archive has no .git metadata.
+
+Fresh follow-up rerun after adding the verification plan/matrix: npm test exited 0 again. All nine local scripts passed (API mock, account static/mock, schema static, 51-route asset check, local domain/browser checks, 408 browser route/theme/viewport loads, dropdown regression, hierarchy smoke, and mocked account-browser flow). No live Supabase or SQL test was run; the 35 live matrix rows remain NOT TESTED.

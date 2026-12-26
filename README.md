@@ -2,9 +2,9 @@
 
 A reorganized web preview and Supabase foundation for a university community platform. This repository is **not a live production service**: no project credentials, verified university membership reviewers, file scanning, AI provider, payment provider, or deployed database were supplied. Keep all public configuration empty until the backend has been reviewed and configured. Do not enter real personal information in the preview.
 
-## Latest handoff — 26 December 2026
+## Latest handoff — live verification preparation
 
-The security foundation remains an unverified preview and launch is **NO-GO**. The latest local `npm test` run passed (static, mocked and preview-browser checks only); live Supabase/Auth, RLS, Storage, cross-university denial, MFA, rate limits and account deletion remain unverified or unimplemented. This handoff updates status/evidence documentation only; it makes no new application or backend behavior claim. See [`PRODUCTION_STATUS.md`](PRODUCTION_STATUS.md), [`PRODUCTION_STATUS.pdf`](PRODUCTION_STATUS.pdf), and [`docs/LOCAL_TEST_EVIDENCE.txt`](docs/LOCAL_TEST_EVIDENCE.txt).
+The security foundation remains an unverified preview and launch is **NO-GO**. The local `npm test` run passed (static, mocked and preview-browser checks only). This handoff prepares a disposable Supabase test plan and 35-case evidence matrix; none of those live cases was run. The user-reported commit `398f939` could not be independently checked because the available archive has no Git metadata. No application or backend behavior changed. See [`PRODUCTION_STATUS.md`](PRODUCTION_STATUS.md), [`PRODUCTION_STATUS.pdf`](PRODUCTION_STATUS.pdf), [`docs/SECURE_FOUNDATION_LIVE_VERIFICATION_PLAN.md`](docs/SECURE_FOUNDATION_LIVE_VERIFICATION_PLAN.md), [`docs/SECURE_FOUNDATION_EVIDENCE_MATRIX.csv`](docs/SECURE_FOUNDATION_EVIDENCE_MATRIX.csv), and [`docs/LOCAL_TEST_EVIDENCE.txt`](docs/LOCAL_TEST_EVIDENCE.txt).
 
 ## Security-first update
 
