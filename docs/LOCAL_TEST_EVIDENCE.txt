@@ -1,54 +1,20 @@
-UniBuddy local test evidence — 2026-12-26
-Command: npm test (local HTTP server, headless Chromium)
-Scope: mocked/static/local preview only; no live database or Supabase.
+UniBuddy local test evidence — 2026-12-26 (Asia/Dhaka)
 
+Fresh handoff run: npm test
+Result: PASS, exit code 0
+Environment: local project in /data, Node 24, Python 3, local Python HTTP preview server, headless Chromium.
+Scope: local static assertions, mocked browser/API contracts and preview-page tests only. No live Supabase, Auth, SQL execution, RLS, Storage, email, MFA, rate limit, or account deletion test.
 
-> unibuddy-web@1.0.0 test
-> npm run test:api && npm run test:account && npm run test:schema && npm run test:assets && npm run test:domain && npm run test:browser && npm run test:dropdown && npm run test:hierarchy && npm run test:account-browser
+Exact observed summary:
+- npm run test:api — PASS: Mocked client contract: PASS (no live Supabase/RLS/Storage test)
+- npm run test:account — PASS: Account foundation static + mocked fail-closed checks: PASS (not database execution)
+- npm run test:schema — PASS: Static database guardrails: PASS (SQL was not executed)
+- npm run test:assets — PASS: Local asset references: PASS (51 HTML routes checked)
+- npm run test:domain — PASS: Host-aware canonical, robots and auth-origin checks: PASS
+- npm run test:browser — PASS: Route/theme/viewport loads: 408; interaction and layout issues: 0
+- npm run test:dropdown — PASS: mobile and desktop home overflow, dropdown scroll, selection, no native activation
+- npm run test:hierarchy — PASS: Shared shell: 51 routes; universities: 14; faculties: 5; issues: 0
+- npm run test:account-browser — PASS: Mocked browser membership cascade and pending submission: PASS (no live auth/RLS)
 
-
-> unibuddy-web@1.0.0 test:api
-> node tests/api-check.cjs
-
-Mocked client contract: PASS (no live Supabase/RLS/Storage test)
-
-> unibuddy-web@1.0.0 test:account
-> node tests/account-foundation-check.cjs
-
-Account foundation static + mocked fail-closed checks: PASS (not database execution)
-
-> unibuddy-web@1.0.0 test:schema
-> node tests/schema-check.cjs
-
-Static database guardrails: PASS (SQL was not executed)
-
-> unibuddy-web@1.0.0 test:assets
-> python3 tests/asset-check.py
-
-Local asset references: PASS (51 HTML routes checked)
-
-> unibuddy-web@1.0.0 test:domain
-> node tests/domain-check.cjs
-
-Host-aware canonical, robots and auth-origin checks: PASS
-
-> unibuddy-web@1.0.0 test:browser
-> node tests/browser-check.cjs
-
-Route/theme/viewport loads: 408; interaction and layout issues: 0
-
-> unibuddy-web@1.0.0 test:dropdown
-> node tests/dropdown-regression.cjs
-
-mobile: home overflow, dropdown scroll, selection, no native activation PASS
-desktop: home overflow, dropdown scroll, selection, no native activation PASS
-
-> unibuddy-web@1.0.0 test:hierarchy
-> node tests/hierarchy-check.cjs
-
-Shared shell: 51 routes; universities: 14; faculties: 5; issues: 0
-
-> unibuddy-web@1.0.0 test:account-browser
-> node tests/account-browser-check.cjs
-
-Mocked browser membership cascade and pending submission: PASS (no live auth/RLS)
+No test failed in this run. Passing these tests does not establish security or production readiness.
+The proposed SQL test at backend/supabase/tests/tenant_isolation.sql was NOT RUN.

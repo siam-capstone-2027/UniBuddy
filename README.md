@@ -2,6 +2,10 @@
 
 A reorganized web preview and Supabase foundation for a university community platform. This repository is **not a live production service**: no project credentials, verified university membership reviewers, file scanning, AI provider, payment provider, or deployed database were supplied. Keep all public configuration empty until the backend has been reviewed and configured. Do not enter real personal information in the preview.
 
+## Latest handoff — 26 December 2026
+
+The security foundation remains an unverified preview and launch is **NO-GO**. The latest local `npm test` run passed (static, mocked and preview-browser checks only); live Supabase/Auth, RLS, Storage, cross-university denial, MFA, rate limits and account deletion remain unverified or unimplemented. This handoff updates status/evidence documentation only; it makes no new application or backend behavior claim. See [`PRODUCTION_STATUS.md`](PRODUCTION_STATUS.md), [`PRODUCTION_STATUS.pdf`](PRODUCTION_STATUS.pdf), and [`docs/LOCAL_TEST_EVIDENCE.txt`](docs/LOCAL_TEST_EVIDENCE.txt).
+
 ## Security-first update
 
 See [`PRODUCTION_STATUS.md`](PRODUCTION_STATUS.md) for the mandatory detailed status, evidence and blockers. The additional account/isolation migration has not been executed or security reviewed. Configuring a URL and public key alone does not activate the client: `enableExperimentalBackend` defaults to `false`. Do not turn it on outside a disposable, reviewed staging project. Account deletion is not implemented.

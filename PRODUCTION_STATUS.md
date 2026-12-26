@@ -1,107 +1,145 @@
 # UniBuddy — Production Status
 
-**Assessment date:** 26 December 2026  
-**Current phase:** Secure accounts and university isolation — implementation in progress; verification blocked  
-**Launch decision:** **NO-GO. This is an early preview, not a production-ready system.**  
-**Evidence scope:** local source inspection, static checks, mocked client calls and Chromium preview tests. No deployed project or real credentials were supplied; no SQL was executed. Nothing below is a live production certification or a claim that the system is hacker-proof.
+**Assessment date:** 26 December 2026 (Asia/Dhaka)  
+**Current phase:** Secure accounts and university isolation — foundation source scaffolded; implementation and live verification incomplete  
+**Launch decision:** **NO-GO.** Nothing in this preview is certified production-ready.  
+**Evidence boundary:** Local source review plus a successful local static/mocked/browser regression run. No deployed Supabase project, credentials, migrations, SQL execution, real email delivery, or live HTTP isolation test was supplied or performed. This report makes no hacker-proof or production-ready claim.
 
-## 1. Executive summary
+## Executive decision
 
-The supplied `UniBuddy_Updated_Preview.zip` was the baseline. The existing design, brand, catalogue and roadmap were retained. This update focuses on account and tenant boundaries and explicitly freezes non-foundation backend features. Public configuration is empty and an extra `enableExperimentalBackend: false` gate prevents client activation merely by adding keys. Do not put real personal information into the preview.
+The security-foundation preview already contains a fail-closed backend switch, empty public Supabase configuration, account and university-membership request UI, two proposed SQL migrations, and a proposed tenant test. These are **source artifacts**, not proof that a running service enforces their behavior. The newly rerun `npm test` suite passed locally; its account and database coverage is static or mocked, and its browser checks exercise the preview rather than a live backend.
 
-**Production ready:** Nothing is asserted production ready. Local static website/preview behavior passed the checks listed below, but it has not been deployed or live tested.
+**Verified in this handoff:** the backend feature gate defaults off; the public config values are empty; a production-status document is included; and the supplied local suite completed with exit code 0. The exact local evidence is in [`docs/LOCAL_TEST_EVIDENCE.txt`](docs/LOCAL_TEST_EVIDENCE.txt).
 
-**Implemented in source, not live verified:** A follow-on Supabase migration proposes confirmed-email and verified-domain eligibility, verified academic hierarchy checks, student/teacher/alumni membership requests with academic fields, default-private global profiles, opt-in directory records, role checks, and a minimal audit trail. UI asks for university, faculty, department, degree program and joining/passing years. Existing password signup/sign-in/reset client code is present and its script order was corrected. Existing core policies and the new migration are not executed or proven.
+**Not verified:** live Supabase/Auth, migrations, RLS, Storage, cross-university denial, MFA, rate limiting, or account deletion. There is no live evidence to support enabling backend features or accepting real personal data. The foundation phase is not complete; do not start another feature phase.
 
-**Not implemented / major blockers:** real account deletion; trusted membership and authority review tooling; alumni verification without an eligible university email; admin 2FA enforcement; operational rate limits and abuse monitoring; complete audit/retention; live database/storage/authorization tests; security review; trusted data onboarding and user privacy workflows. No cross-university denial claim can be made until those tests pass. Finish this phase before any new feature phase.
+## Handoff scope and changed files
 
-## 2. Source changes made in this update
+This handoff **did not change application or backend behavior**. The supplied project already contained the source proposals listed below, but the environment did not include a disposable Supabase project, credentials, verified institutional reviewers, or a real deployment in which to safely implement and verify privileged account and tenant controls. Changing those controls without an environment to exercise them would create false assurance.
 
-- `backend/supabase/migrations/202612260002_account_isolation.sql`: proposed server-side eligibility, hierarchy validation, private defaults, audit table and feature freeze. It follows the existing `202612260001_unibuddy_core.sql`; neither migration has been run here.
-- `backend/supabase/tests/tenant_isolation.sql`: **unexecuted** transaction-rollback SQL test proposal for synthetic tenants and role checks. It cannot substitute for HTTP, storage, direct-link, search and other live tests.
-- `public/assets/config.js`, `public/assets/backend-client.js`: explicit disabled-by-default backend gate, eligible universities/verified hierarchy RPCs, validated academic request payload.
-- `public/assets/auth-page.js`, `public/login.html`, `public/signup.html`: dependent verified university/faculty/department/program selection and year fields; teacher/alumni approval remains pending.
-- `public/reset-password.html`, `public/login.html`, `public/signup.html`: load the backend adapter before account page code. This corrects an existing initialization-order issue.
-- `public/assets/site-ui.js`: associates custom dropdowns with explicit labels as well as wrapping labels.
-- `tests/account-foundation-check.cjs`, `tests/account-browser-check.cjs`, `tests/api-check.cjs`, `package.json`: static/mocked regression checks and script registrations. `docs/LOCAL_TEST_EVIDENCE.txt` records the final local output.
-- `README.md`, `backend/README.md`, `PRODUCTION_STATUS.md`, `PRODUCTION_STATUS.pdf`: handoff and limitations.
-- No original files were intentionally removed. Existing feature roadmap and supplied artwork remain in the archive.
+Files updated for this handoff:
 
-## 3. Account and authorization status
+- `PRODUCTION_STATUS.md` — this refreshed, evidence-bounded status report.
+- `PRODUCTION_STATUS.pdf` — PDF companion to this report.
+- `docs/LOCAL_TEST_EVIDENCE.txt` — actual local test run from this handoff.
+- `README.md` — handoff/evidence links and explicit code-change boundary.
 
-- **Email verification:** Core Supabase config requests email confirmation. Proposed SQL checks the actual `auth.users.email_confirmed_at`, not client metadata, plus an exact, administrator-verified university email domain. Email delivery, confirmation, change of email, recovery, spoofing resistance and provider configuration are **not live tested**. A domain match proves mailbox control, not student, faculty or alumni status.
-- **Password login/reset:** Existing browser adapter calls Supabase Auth. Reset and sign-in are wired in source, but no real delivery, expiry, recovery, credential-stuffing defense, concurrent session or edge-case tests were possible. Auth reset flows use browser-held tokens; XSS protection and a reviewed session architecture are launch blockers.
-- **Session handling:** Existing client uses `sessionStorage`, refresh and sign-out. Local mocked sign-in/out passed; XSS, token rotation/revocation, tab behavior, device/session controls and recovery in real Auth are unverified. Browser storage is accessible to same-origin JavaScript.
-- **Account deletion:** **Not implemented.** There is no deletion endpoint, UI, reauthentication, storage purge, retention/legal-hold process or verified deletion confirmation. A complete service must remove/revoke sessions and personal data across Auth, tenant records, object storage, backups and third parties, subject to documented legal obligations. Do not present a request queue as completed deletion.
-- **Account details:** Membership requests now capture requested role (`student`, `faculty` as teacher, or `alumni`), university, verified faculty, department, program, admission/joining year and passing/probable passing year. Checks are proposed both in client and SQL, including same-university composite foreign keys and hierarchy verification. Data remains in a pending request; there is not yet a full user-editable university-specific profile. Years are bounded but not authoritative proof.
-- **Role/authority:** No client grant is added to mutate memberships; pending self-requests do not become memberships. Proposed role checks use trusted membership rows, and eligibility must remain valid. Teacher, alumni, moderator and admin access require a trusted human verification/approval workflow that does not yet exist. A student cannot self-approve a teacher or admin role under the proposed grants, but this is **not proven against a running database**.
-- **Alumni route:** An alumni type and manual review request exist only for people who can confirm an approved university domain. An alternate route for alumni without such email and its privacy-safe evidence handling are **not implemented**.
-- **Admin MFA / abuse controls:** No admin console or enforcement of MFA, recent reauthentication, rates, CAPTCHA, account lockout, operational monitoring or alerting is implemented. Supabase or gateway settings must be configured and verified; an MFA enrollment checkbox alone is not enforcement.
-- **Audit:** The migration proposes an RLS-protected minimal membership/request-change log without note/email content and no ordinary client grants. It is not tamper-proof, not independently retained, not alerting, and not a complete admin/Auth/storage audit. Actor identity for privileged operations must be designed and tested.
-- **Privacy defaults:** Global `ub_profiles` becomes self-only in the follow-on migration; directory opt-in is false. A consent/preferences UI does not exist. The global account profile is an explicit exception to “every private row has university_id”; it has no tenant column, so the requested model is **not fully satisfied**. Design and migrate university-specific profile rows before launch. Membership request and audit rows have `university_id`; review all existing and future tables individually.
+No source files were intentionally removed. Existing UI, brand assets, catalogue and feature roadmap are retained. Backend configuration remains empty and `enableExperimentalBackend` remains `false`.
 
-## 4. University isolation and feature freeze
+## Current phase and source implementation
 
-- The existing core includes tenant identifiers and RLS on application tables, composite foreign keys for hierarchy, membership helpers, a private storage bucket and conversation membership checks. The new migration proposes that eligibility is checked on each membership helper call, including domain revocation or university suspension. The complete schema and every policy/function still need independent live review; owner/service roles and other permissive policies can bypass intended protections.
-- The follow-on migration **revokes ordinary client grants** to resources, posts, comments, reactions, conversations, messages, events, RSVPs and reports; revokes the conversation-creation RPC; and removes the named private-storage read/write policies. This is a proposed change only until applied and tested. Existing unrelated/broad storage policies in an existing project could still grant access; use a new disposable project and review all policies. No feature freeze is guaranteed merely by the static UI gate.
-- The provided SQL test checks a cross-tenant academic read, revoked post/message access, attempted cross-tenant writes, attempted role escalation and unconfirmed email, in a rolled-back synthetic setup. **NOT RUN**. It does not prove the Storage HTTP API, signed URLs, all row operations, direct links, AI, search, or side channels. A service key can bypass RLS; never ship one to a client.
-- Private university-specific files, posts, messages, AI answers, citations, snippets, search results and direct links must all be proven isolated under user A/B, pending, suspended, unauthenticated and revoked-domain conditions before launch. No live AI or private search exists. Signed URLs, if introduced, are bearer credentials and may remain valid until expiry even after membership revocation; use short lifetimes and test revocation behavior.
-- Public preview catalogue content is owner-supplied static sample data, not a private tenant database. It includes AIUB-specific sample material and is not a completed generalized common-page / university-customized authenticated experience. Verify authority and redistribution rights and distinguish public catalogue records from private user data.
-- Faculty, department, degree, course, domain and moderation-owner authority verification are not operational. The new request selector only returns hierarchy records explicitly marked verified, but the actual independent authority process and verified evidence are absent. The supplied seeds are unverified; therefore no real institution is eligible by default.
+**Current stage:** account and university-isolation foundation; implementation in source, but live setup and verification blocked. The project is an early preview and must not be used with real personal data.
 
-## 5. Service and feature inventory
+Existing foundation artifacts in the archive:
 
-- **Backend:** Supabase schema/client proposal only; configuration off; no deployed server, service key, project, trusted reviewer or operational runbook supplied.
-- **Database:** SQL source and static checks only. Migrations, RLS, grants, function ownership, triggers, transactions, seed import and performance **not tested on PostgreSQL/Supabase**.
-- **Storage:** Original private bucket and resource policies are scaffolded; the new migration proposes dropping named access policies. No live bucket, object upload/download, cross-tenant guessed URL, signed URL, virus scanning, quotas, retention or deletion tests. Actual bucket isolation is unverified.
-- **AI:** Floating Buddy and deterministic local helper are preview only. No connected model, server-side retrieval, tenant-aware indexing, citations, consent, safety evaluation or private-data isolation exists. Do not send private prompts to the demo.
-- **Payments / earnings:** Preview only; no provider, checkout, ledger, payouts, KYC, fraud, refunds, tax or legal review.
-- **Moderation:** Preview UI plus original report schema; hardened migration freezes client report access. No trusted moderation queue, owner assignment, abuse response, takedown or appeal process.
-- **Messaging:** Original client/schema scaffold exists, but hardened migration freezes access; no live delivery, real-time service, participant lifecycle, attachments, retention or safety review.
-- **Social/files/events:** Preserved as preview/roadmap; hardened backend migration freezes associated access. Upload scanning, copyright/rights review, abuse controls and moderation are missing.
-- **University and course directory:** Static sample exists; trusted verification and dynamic per-user personalized catalogue beyond the request selector are not finished. Records and domains must be authorized by the university.
-- **Domain / sitemap / robots / Search Console:** No actual domain, DNS, TLS deployment, hosting verification or Search Console ownership was supplied or tested. `scripts/build-site.cjs` can generate domain-specific `sitemap.xml` and `robots.txt` for a chosen `SITE_URL`; neither generated file is included in this source preview. Search Console verification and sitemap submission have not been performed. Robots/noindex are not access controls. Existing host configs are scaffolding and must be reviewed on the chosen host.
+- `backend/supabase/migrations/202612260001_unibuddy_core.sql` — initial Supabase schema, tenant identifiers, RLS policies, membership helpers, private storage bucket, and RPCs.
+- `backend/supabase/migrations/202612260002_account_isolation.sql` — follow-on proposal for confirmed-email/verified-domain eligibility, verified academic hierarchy checks, private profile defaults, a minimal audit trail, and a feature freeze. It has not been applied or independently reviewed.
+- `backend/supabase/tests/tenant_isolation.sql` — proposed rollback SQL checks for synthetic tenants. It has not been executed and is not a complete HTTP, Storage, or deployment test.
+- `public/assets/config.js` and `public/assets/backend-client.js` — public config defaults empty, backend gate defaults off, and browser integration scaffold.
+- `public/assets/auth-page.js`, `public/login.html`, `public/signup.html`, `public/reset-password.html` — login/signup/reset and pending membership-request UI, including role request, university, faculty, department, program, admission/joining year, and passing/probable passing year inputs.
+- `tests/` — static, mocked, local HTTP and browser-preview regression scripts.
 
-## 6. Tests and evidence
+**What is implemented in source is not necessarily implemented in a live service.** The hierarchy seeds are not authority-verified; the membership review process is not operational; and ordinary-user workflows do not provide a production account, tenant, privacy, or administrative system.
 
-Full local output is preserved in `docs/LOCAL_TEST_EVIDENCE.txt`. Evidence was generated locally in this workspace using Node 24, Python, and headless Chromium; it is not live service evidence. Reproduce with `npm run dev` in one terminal and `npm test` in another. `CHROMIUM_PATH` can override the executable path. 
+## Secure accounts
 
-- **PASS — `npm run test:api`:** mocked auth/client contract, selected tenant and validation only. No server enforcement.
-- **PASS — `npm run test:account`:** static SQL-string guardrails, academic-field presence and mocked disabled gate/invalid request. SQL is not parsed or executed.
-- **PASS — `npm run test:schema`:** static assertions on the original migration and seed; not a security audit or SQL execution.
-- **PASS — `npm run test:assets`:** local referenced assets found across 51 HTML routes.
-- **PASS — `npm run test:domain`:** local host-aware canonical, robots meta and auth origin in Chromium; not live DNS, sitemap or Search Console.
-- **PASS — `npm run test:browser`:** 408 route/theme/viewport loads (light/dark; widths 320, 390, 768, 1440), no reported layout/JS/asset issues in the scripted checks. This is not an accessibility audit or a test of every device.
-- **PASS — `npm run test:dropdown`:** mobile/desktop home dropdown and overflow scripted checks.
-- **PASS — `npm run test:hierarchy`:** shared shell and static sample hierarchy; 51 routes, 14 universities, 5 faculties, no reported issues. These counts are not university authority verification.
-- **PASS — `npm run test:account-browser`:** mocked confirmed-session, verified option cascade and pending request payload in Chromium. No actual email, Supabase, reviewer, role assignment or RLS was involved.
-- **FAIL (fixed during development):** first mocked account-browser attempt exposed an existing auth script initialization-order problem; script order was fixed and the final test passed. An earlier version of the test also had a test-harness variable scoping error, corrected before rerunning.
-- **NOT TESTED — live security:** `backend/supabase/tests/tenant_isolation.sql`, migrations, RLS, storage, direct URLs, signed URLs, cross-university HTTP read/write, domain revocation, email deliverability, MFA, rate limits, deletion, and real login/recovery. No database server, Supabase CLI/Docker, credentials or live environment were provided.
-- **NOT TESTED — production operations:** multi-browser/device accessibility, load, backups/restore, incident response, DNS/TLS, live SEO, Search Console, moderation, AI, payments and third-party reviews.
+| Requirement | Status | Evidence / remaining work |
+|---|---|---|
+| Edu-mail confirmation | **Source scaffold only** | Supabase config requests confirmation, and proposed SQL checks `auth.users.email_confirmed_at` plus an institution-verified domain. No real delivery, confirmation/change, redirect allowlist, spoofing, or recovery test. A domain match proves mailbox control only, not academic status. |
+| Password login and reset | **Preview integration scaffold** | Browser adapter calls Supabase Auth; mocked/local checks only. No live login, reset email, token expiry, recovery, credential-stuffing defense, or password-policy validation. |
+| Session handling | **Preview scaffold; security review required** | The browser adapter stores session material in `sessionStorage` and implements refresh/sign-out. No real token rotation/revocation, multi-tab/device test, session inventory, or XSS assessment. Same-origin JavaScript can access browser-held tokens. |
+| Account deletion | **Not implemented — launch blocker** | No reauthentication-protected deletion endpoint or UI, Auth revocation, object/data purge, backup-retention process, or deletion confirmation. A request form or queue would not count as completed deletion. |
+| Student/teacher/alumni account fields | **Request UI/source scaffold** | Requests carry requested role and academic fields. Years and hierarchy need server-side validation, trusted review, privacy decisions, and real persistence tests. No user-editable university-scoped profile workflow is complete. |
+| Role checks | **Proposed server checks; not live verified** | Proposed membership helpers use trusted membership rows; a pending request should not grant a role. No real grant/policy tests prove that student accounts cannot escalate to teacher/admin. |
+| Teacher/faculty verification | **Not operational** | Independent departmental/authority approval workflow, reviewer identity, evidence rules and audit are missing. |
+| Alumni verification | **Incomplete** | Request route requires an eligible confirmed university email. Safe alternative for alumni without university email and its evidence/privacy handling are not implemented. |
+| Admin MFA | **Not implemented/enforced — launch blocker** | No verified admin MFA requirement, recent-authentication enforcement, reviewer console or operational recovery control. A UI checkbox would not be enforcement. |
+| Rate limits and abuse controls | **Not implemented/verified — launch blocker** | No verified server-side rate limits, abuse monitoring, lockout/CAPTCHA policy, alerting or incident response. Client-side limits do not suffice. |
+| Audit | **Minimal source proposal only** | Proposed membership/request audit rows are not an independently retained, tamper-resistant or comprehensive Auth, admin, Storage and security audit system. No retention/alerting pipeline is configured. |
+| Privacy defaults | **Partial source proposal** | `ub_profiles` is proposed as self-only and membership directory opt-in defaults false. Consent/preferences UX and a complete privacy/export/deletion lifecycle are absent. The global profile has no `university_id`, so the requested “every private row is tenant-scoped” model is not fully met. |
 
-A PASS above is limited to the named local test; it does not mean the product is secure or ready to launch.
+## University isolation
 
-## 7. Asset list and placement
+**Source-level intent:** core application records generally carry `university_id`; academic hierarchy uses same-university references; membership helpers and RLS are proposed; and the hardening migration revokes client access to non-foundation social, messaging, events, reports, resources, and named Storage policies. The membership request selector returns only verified hierarchy options in source. None of these claims has been exercised against a running Supabase instance.
+
+**Isolation status: NOT VERIFIED.** The rollback SQL test is a proposal, not evidence. No cross-university read/write denial was tested over PostgreSQL/Supabase HTTP or Storage. There is no evidence for direct IDs/URLs, signed URLs, search, snippets, private files, messages, AI answers/citations, domain revocation, suspended users, pending users, anonymous access, or privilege escalation. Existing broad or permissive policies, owner/service roles, or a service key can bypass intended controls; the full deployed policy inventory must be reviewed.
+
+Additional gaps:
+
+- The global `ub_profiles` table does not have `university_id`; migrate to tenant-scoped private profiles or formally approve and test a narrowly defined self-only global identity exception.
+- University, email-domain, faculty, department, degree program, course and moderation-owner authority must be established independently. Current seed records are not verified and no real institution is eligible by default.
+- Dynamic verified university/hierarchy request options are scaffolded; complete per-user allowed destinations, common/public page boundaries and university-customized authenticated pages are not verified.
+- Private bucket configuration and policies are source only. No object upload/download, cross-tenant guessed path, signed-link expiry/revocation, malware scanning, quota, retention or deletion test has run.
+- Private AI retrieval, citations, search results, messages and user files are not live features. Keep them disabled until each has its own reviewed tenant boundary and tests.
+
+## Feature and service inventory
+
+| Area | Current status |
+|---|---|
+| Backend | Supabase browser adapter/schema proposal only. Public config empty; explicit experimental gate off. No deployed service or production secrets supplied. |
+| Database | Two canonical SQL source migrations and seeds. Not applied, parsed/executed on PostgreSQL, performance-tested or independently security-reviewed. Archived legacy SQL is explicitly unreviewed and must not be applied. |
+| Storage | Private bucket/policy scaffold only. No live bucket, isolation tests, scanning, approval, retention or deletion workflow. |
+| AI / Buddy | Floating Buddy and deterministic local helper are preview/demo only. No connected model, tenant-aware server retrieval, grounded citations, safety evaluation or private-data isolation. |
+| Payments / earnings | Preview/roadmap only. No payment provider, checkout, ledger, payout, KYC, fraud, refund, tax or legal review. |
+| Moderation | Preview UI and schema scaffold only; follow-on migration freezes ordinary client report access. No trusted queue, authority owner, response/appeal workflow, or abuse operations. |
+| Messaging / social | UI/schema scaffold and roadmap retained. Follow-on migration proposes freezing ordinary client access. No live delivery, attachments, participant lifecycle, retention or safety review. |
+| Files / courses | Static catalogue and source data remain. Catalogue authority/redistribution rights are not established; user uploads/downloads are not production capabilities. |
+| General and university-customized pages | Public static preview remains, including AIUB-specific sample catalogue material. A verified common-page model and per-user university-customized authenticated experience are incomplete. |
+| Domain / DNS / TLS | No production domain or deployment supplied. Live DNS, TLS, host headers and redirect behavior are not tested. |
+| Sitemap / robots | `scripts/build-site.cjs` generates domain-specific `sitemap.xml`, `robots.txt`, redirects and host configuration when run with `SITE_URL`. Production-domain build output is not part of the current evidence; these files are not access controls. |
+| Search Console | Ownership verification, sitemap submission and indexing checks are not performed. |
+
+## Local tests and evidence
+
+**Fresh local run:** `npm test` completed with exit code `0` using the project's local HTTP preview server, Node 24, Python and headless Chromium. Output is recorded in `docs/LOCAL_TEST_EVIDENCE.txt`. These checks do not connect to a real Supabase project.
+
+| Result | Test | Evidence and limit |
+|---|---|---|
+| **PASS** | `npm run test:api` | Mocked auth/client contract; no server enforcement. |
+| **PASS** | `npm run test:account` | Static SQL/source assertions and mocked fail-closed gate/request behavior; no database execution. |
+| **PASS** | `npm run test:schema` | Static SQL/seed guardrails; not SQL execution or an independent security audit. |
+| **PASS** | `npm run test:assets` | Local references checked across 51 HTML routes. |
+| **PASS** | `npm run test:domain` | Local host-aware canonical, robots and auth-origin checks; not DNS, production sitemap or Search Console. |
+| **PASS** | `npm run test:browser` | 408 route/theme/viewport loads; zero reported scripted layout/interaction issues. Not a full device or accessibility audit. |
+| **PASS** | `npm run test:dropdown` | Mobile/desktop dropdown, selection and overflow checks. |
+| **PASS** | `npm run test:hierarchy` | Shared shell: 51 routes, 14 static universities, 5 static faculties, zero reported issues. Counts do not establish authority. |
+| **PASS** | `npm run test:account-browser` | Mocked confirmation/session, verified-option cascade and pending request in Chromium; no actual email, Auth, reviewer, role, RLS or Storage. |
+| **PASS** | Current local suite | `npm test` exited 0 and no current test failure was reported. This does not establish security or production readiness. Prior development notes describe an earlier initialization-order failure fixed before the supplied baseline. |
+| **NOT TESTED** | Live account/security | Real Auth, email, recovery, session security, deletion, MFA, rates, abuse controls, reviewer/authority workflow, migration execution, grants, RLS, tenant read/write denial and audit. |
+| **NOT TESTED** | Storage and tenant surfaces | Storage HTTP, signed/guessed URLs, uploads, direct links, search, snippets, messages, AI retrieval/citations, cross-university denial and revocation. |
+| **NOT TESTED** | Production operations | DNS/TLS, Search Console, live SEO, accessibility audit, load, backup/restore, monitoring, incident response, moderation, payments and third-party review. |
+
+A **PASS** applies only to its named local check. No claim is made that the product is secure or ready to launch.
+
+## Brand, UX, and assets
+
+The supplied UniBuddy name and icon sources remain in the archive; shared shell branding is retained. `public/index.html` has an early-preview notice immediately after the header, and the page/browser suite reported no scripted route/theme/viewport layout problems. These checks do not replace a manual accessibility or production-device review. Smart buttons, dropdowns, arrows and responsive preview behavior remain preview UX, not production account capability.
+
+Asset placement (full map: [`docs/ASSET_MANIFEST.md`](docs/ASSET_MANIFEST.md)):
 
 - `public/assets/abstract-campus-animation.svg` — home hero.
-- `public/assets/generated/hero.svg` — welcome; `library.svg` — courses; `upload.svg` — upload preview; `community.svg` — community; `alumni.svg` — alumni; `ai.svg` — home AI card and AI page; `empty-state.svg` — home empty state. The generated folder also contains a README and four image-generation JSON sidecars.
-- `public/assets/icon.svg` — favicon; `public/assets/brand/unibuddy-icon.svg` and `unibuddy-logo.svg` — brand sources; `icon-192.png` and `icon-512.png` — manifest icons. Shared header/footer use inline SVG and UniBuddy wordmark. The existing `docs/ASSET_MANIFEST.md` and `docs/ASSET_LIST.pdf` provide the prior detailed map.
-- Shared runtime scripts/styles remain in `public/assets/`; static catalogue inputs remain in `public/data/`. Preview artwork was supplied in the archive; creator, license and redistribution rights are unverified. Never put private uploads in public asset folders.
+- `public/assets/generated/hero.svg` — welcome; `library.svg` — courses; `upload.svg` — upload preview; `community.svg` — community; `alumni.svg` — alumni; `ai.svg` — home AI card and AI page; `empty-state.svg` — home study-library empty state. Generation JSON sidecars and README remain in that folder.
+- `public/assets/icon.svg` — favicon; `public/assets/brand/unibuddy-icon.svg` and `unibuddy-logo.svg` — source artwork; `icon-192.png` and `icon-512.png` — manifest icons.
+- Shared header/footer branding is rendered by the site shell; shared styles and scripts are in `public/assets/`; static catalogue inputs are in `public/data/`.
 
-## 8. Launch blockers and security risks
+Artwork and catalogue were supplied in the archive. Creator, license and redistribution rights are not established. Do not store private uploads under `public/`.
 
-1. No live cross-tenant denial evidence; no independently reviewed migration or complete table/column/RLS inventory. Global profile currently lacks `university_id`. RLS can be bypassed by owners/service credentials and misconfigured broader policies.
-2. Unverified identity, approved domains and institutional authorities; teacher/admin escalation defenses have not been exercised end to end; no administrator MFA enforcement.
-3. Missing account deletion, privacy and consent controls, retention schedule, backup erasure strategy and user-access process.
-4. No verified rate limiting, abuse prevention, security alerts, complete audit, recovery, operational ownership or incident response. Session tokens in `sessionStorage` increase impact of XSS; existing CSP is not yet strictly enforced.
-5. No live private-storage/URL tests; no malware/rights review; no safe re-enable criteria for social, messaging, AI or files.
-6. No verified hosting/domain/TLS, legal terms, university permission, asset licenses, accessibility audit, monitoring or backup/restore evidence.
+## Launch blockers and security risks
 
-## 9. Exact next steps — remain in this phase
+1. **No live isolation evidence:** no executed migration, database policy inventory, or end-to-end cross-tenant denial test. A global profile row lacks `university_id`; broad policies and privileged roles need review.
+2. **Identity and authority are unverified:** email-domain verification alone is not student/faculty/alumni proof. No operational institutional review, teacher/admin approval or alumni no-university-email path.
+3. **Account lifecycle is incomplete:** no complete account deletion; session/XSS, password recovery, verified email change and privacy/export lifecycle are not live tested.
+4. **Admin and abuse defenses are absent:** no enforced MFA/re-authentication, tested rate limits, abuse monitoring, alerting, complete audit retention or incident ownership.
+5. **Storage and feature boundaries are unproven:** no Storage API/path/signed URL tests, scan/quota/retention, or safe re-enable criteria for files, social, messages or AI.
+6. **No production operations evidence:** no domain/DNS/TLS deployment, Search Console, backup/restore, accessibility, legal/privacy review, asset license verification or university authorization.
 
-1. Keep `enableExperimentalBackend: false`, empty public config, and all non-foundation features frozen. Do not put real data in the preview. Choose a disposable Supabase project and assign a security owner.
-2. Independently review both canonical migrations, all grants, SECURITY DEFINER search paths/ownership, all RLS including storage, audit retention and role provisioning. Redesign the global profile into tenant-scoped private rows or document and approve a rigorously self-only global identity exception. Do not apply unreviewed legacy migrations.
-3. On the disposable project only, apply migrations and synthetic seeds. Confirm Auth email confirmation and redirect allowlists, configure test domain records and verified synthetic hierarchy, and run the SQL test plus a comprehensive automated HTTP test matrix for both tenants. Record commands, database version, non-sensitive request/response evidence, failures and fixes. Add B-to-A, anonymous/pending/suspended/revoked-domain, read/insert/update/delete, direct IDs, storage, signed URLs and privilege escalation cases.
-4. Build a trusted, MFA-enforced reviewer service and immutable/controlled audit pipeline. Verify universities, domains, faculties, departments, degree programs, courses and moderation owners against their authorities. Define and test teacher and alumni verification (including no-university-email path); no user-editable metadata may grant roles.
-5. Implement and test password policy, verified email delivery/change/recovery, server-enforced rate limits and abuse controls, sessions/revocation, and complete account deletion with reauthentication, object and backup retention handling. Add privacy settings and per-university account fields.
-6. Conduct independent security and privacy review, fix findings, rerun the full cross-tenant matrix, and validate accessibility, incident response, backups and restore. Preserve evidence and update this report. Only after this phase passes should a separately scoped, individually reviewed feature such as private files be considered; AI, payments and messaging remain disabled until their own controls and tests pass.
+## Exact next steps — remain in this phase
+
+1. Keep `enableExperimentalBackend: false`, public Supabase values empty, and non-foundation backend features frozen. Do not enter real personal information. Assign a security owner and use a disposable Supabase project with synthetic users/data only.
+2. Independently review both canonical migrations, all table/column grants, every RLS policy (including Storage), function ownership/search paths, triggers, schema exposure and service-role boundaries. Do not apply archived legacy SQL. Decide and implement tenant-scoped profiles or approve a tested self-only global exception.
+3. Apply reviewed migrations only to the disposable project. Execute the SQL proposal and comprehensive automated HTTP tests across users A/B, anonymous, pending, suspended and revoked-domain states. Cover read/insert/update/delete, guessed IDs/paths, direct links, Storage, signed URL expiry/revocation and attempted privilege escalation. Preserve redacted request/response evidence and failures/fixes.
+4. Build a trusted authority/reviewer process for universities, domains, faculties, departments, programs, courses and moderation owners. Define independently verified teacher/faculty and alumni routes, including alumni without university email. Ensure user-editable claims never grant roles.
+5. Implement and test verified login/recovery/email-change, server-enforced rate/abuse controls, admin MFA and recent reauthentication, session revocation, audit retention, privacy preferences, export and complete account deletion (Auth, tenant records, objects, backups and third parties, subject to documented legal obligations).
+6. Conduct independent security/privacy review; fix findings; rerun all cross-tenant, Storage and account tests; verify backups/restore, accessibility, monitoring and incident response. Update this status with live evidence. Only after the foundation exit criteria pass should a separately scoped feature be considered.
+
+**Recommendation:** Continue this same foundation phase. No new feature phase is recommended until the launch blockers are closed and independently verified.
