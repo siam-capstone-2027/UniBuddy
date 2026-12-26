@@ -1,1 +1,1 @@
-Every university isolated by university_id database section. Server checks every read write. AIUB catalogue integrated. Other universities listed, official courses pending verification before activation.
+See `backend/README.md` for the untested RLS prototype and mandatory two-tenant security tests. Static sample data is not tenant-private.

@@ -1,3 +1,5 @@
+> Historical planning notes, not implemented or launch instructions. Follow backend/README.md instead.
+
 # UniBuddy security and firewall plan
 
 No platform can honestly guarantee CIA-level or hacker-proof protection. UniBuddy will use defence in depth and verify it.

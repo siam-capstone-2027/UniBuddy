@@ -1,3 +1,5 @@
+> Historical planning notes, not implemented or launch instructions. Follow backend/README.md instead.
+
 # UniBuddy free-tier production plan
 
 Initial level uses only free services until funding is confirmed.

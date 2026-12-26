@@ -1,13 +1,12 @@
-# UniBuddy — Phase 1 static preview
+# UniBuddy — partial update / preview
 
-**Not production-ready.** This is a local, static preview with a searchable AIUB course catalogue. Accounts, sessions, live resources, uploads, reporting, moderation and downloads are **not connected**. Do not enter personal information or deploy this as a real service. The included prototype backend has known security and tenant-isolation flaws; do not run its SQL or point it at real users/files.
+**Not production-ready and not connected to a live backend.** This artifact preserves Build 29's static catalogue, uses the supplied redesign-preview hero, and adds a static academic hierarchy plus a separate Supabase integration prototype. Accounts, live AI, uploads, downloads, moderation and verification review are not operational. Do not submit personal information or deploy for real users.
 
-## Run
+## Preview locally
+From this folder run `python3 -m http.server 8765`, then open `http://localhost:8765/`. JavaScript is required. The static AIUB catalogue and university listing are sample data, not tenant-private records or proof of official status.
 
-From this directory, run `python3 -m http.server 8765`, then visit `http://localhost:8765/`. No build step or environment variables are required for this static preview. The original unused `assets/config.js` has empty Supabase configuration fields; filling them in does not connect or secure this preview. Never put service-role keys or secrets in browser code.
+## Backend
+See `backend/README.md` for the precise public configuration fields, migration/seed steps, trusted membership provisioning and blocking security checks. `assets/supabase-api.js` is a prototype adapter, not loaded by the pages. Filling configuration does not connect the UI. The original unsafe SQL and duplicate/unreviewed generated images have been removed; the input archives supplied by the owner remain the source for recovering the original files.
 
-## Verification and source
-
-See `IMPLEMENTATION_REPORT.md` for the complete inventory, changed files, checks, assumptions, and outstanding work. `reference/original-preview.zip` preserves the supplied project, including prototype screens and unsafe SQL, solely for comparison; it must not be deployed. The legacy scripts and backend files retained elsewhere in this archive are also unreviewed and are not loaded by the new pages.
-
-Optional browser checks: install Playwright and Chromium in your own test environment, start the server above, and run `CHROMIUM_PATH=/path/to/chromium node tests/browser-check.cjs`. The test is not a security or accessibility audit.
+## Verification and changes
+Read `IMPLEMENTATION_REPORT.md` for scope, actual checks and remaining work; `CHANGES.md` lists files changed from the separately supplied Build 29. Tests can be repeated with Playwright and Chromium using `CHROMIUM_PATH=/path/to/chromium node tests/browser-check.cjs` after starting the server; `node tests/api-check.cjs` tests only a mocked adapter contract.

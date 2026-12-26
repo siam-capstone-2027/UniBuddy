@@ -33,7 +33,7 @@ const executablePath = process.env.CHROMIUM_PATH || '/usr/local/bin/chromium';
  await page.fill('#courseSearch','EEE 4209');
  if (!(await page.locator('.course-card').count())) problems.push('Course search failed');
  await page.locator('.course-card .card-link').first().click();
- if (await page.locator('h1').innerText() === 'Course not found') problems.push('Course detail failed');
+ if (await page.locator('#courseDetail h1').innerText() === 'Course not found') problems.push('Course detail failed');
  await page.goto(`${base}/courses.html`); await page.click('#nextPage');
  if (!(await page.locator('#pageLabel').innerText()).startsWith('Page 2 ')) problems.push('Pagination failed');
  await page.fill('#courseSearch','no-such-course-987654321');
