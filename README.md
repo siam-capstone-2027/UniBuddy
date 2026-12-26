@@ -2,6 +2,10 @@
 
 A reorganized web preview and Supabase foundation for a university community platform. This repository is **not a live production service**: no project credentials, verified university membership reviewers, file scanning, AI provider, payment provider, or deployed database were supplied. Keep all public configuration empty until the backend has been reviewed and configured. Do not enter real personal information in the preview.
 
+## Latest changes
+
+See [`docs/UPDATE_2026-12-26.md`](docs/UPDATE_2026-12-26.md) for the home directory, dropdown fixes, checks, and remaining launch blockers.
+
 ## Run locally
 
 Requirements: Python 3 and Node.js 20+ (the tested workspace used Node 24), plus Playwright and Chromium for browser tests.

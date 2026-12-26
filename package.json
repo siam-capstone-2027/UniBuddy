@@ -9,8 +9,9 @@
     "test:api": "node tests/api-check.cjs",
     "test:domain": "node tests/domain-check.cjs",
     "test:browser": "node tests/browser-check.cjs",
+    "test:dropdown": "node tests/dropdown-regression.cjs",
     "test:hierarchy": "node tests/hierarchy-check.cjs",
-    "test": "npm run test:api && npm run test:schema && npm run test:assets && npm run test:domain && npm run test:browser && npm run test:hierarchy",
+    "test": "npm run test:api && npm run test:schema && npm run test:assets && npm run test:domain && npm run test:browser && npm run test:dropdown && npm run test:hierarchy",
     "test:schema": "node tests/schema-check.cjs",
     "test:assets": "python3 tests/asset-check.py"
   },

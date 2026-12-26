@@ -95,30 +95,44 @@
         const item = document.createElement('div'); item.className = 'ub-select-option'; item.id = `${list.id}-option-${index}`;
         item.setAttribute('role', 'option'); item.setAttribute('aria-selected', String(index === select.selectedIndex));
         item.setAttribute('aria-disabled', String(option.disabled)); item.tabIndex = option.disabled ? -1 : 0; item.textContent = option.textContent.trim();
-        item.addEventListener('click', () => { if (option.disabled) return; select.selectedIndex = index; select.dispatchEvent(new Event('input', { bubbles: true })); select.dispatchEvent(new Event('change', { bubbles: true })); syncValue(); close(); trigger.focus(); });
-        item.addEventListener('keydown', event => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); item.click(); } else if (event.key === 'ArrowDown' || event.key === 'ArrowUp') { event.preventDefault(); moveFocus(event.key === 'ArrowDown' ? 1 : -1, index); } else if (event.key === 'Escape') { event.preventDefault(); close(); trigger.focus(); } });
+        item.addEventListener('pointerdown', event => event.preventDefault());
+        item.addEventListener('click', event => { event.preventDefault(); event.stopPropagation(); if (option.disabled) return; select.selectedIndex = index; select.dispatchEvent(new Event('input', { bubbles: true })); select.dispatchEvent(new Event('change', { bubbles: true })); syncValue(); close(); trigger.focus({ preventScroll: true }); });
+        item.addEventListener('keydown', event => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); item.click(); } else if (event.key === 'ArrowDown' || event.key === 'ArrowUp') { event.preventDefault(); moveFocus(event.key === 'ArrowDown' ? 1 : -1, index); } else if (event.key === 'Escape') { event.preventDefault(); close(); trigger.focus({ preventScroll: true }); } });
         list.append(item);
       });
     };
     const enabledItems = () => [...list.querySelectorAll('[role="option"]:not([aria-disabled="true"])')];
     const close = () => { list.hidden = true; trigger.setAttribute('aria-expanded', 'false'); wrapper.classList.remove('is-open'); };
+    const focusItem = item => {
+      if (!item) return;
+      item.focus({ preventScroll: true });
+      const bounds = item.getBoundingClientRect(), container = list.getBoundingClientRect();
+      if (bounds.top < container.top) list.scrollTop -= container.top - bounds.top;
+      else if (bounds.bottom > container.bottom) list.scrollTop += bounds.bottom - container.bottom;
+    };
     const moveFocus = (delta, fromIndex = -1) => {
       const items = enabledItems(); if (!items.length) return;
       const active = Math.max(0, items.findIndex(item => item === document.activeElement));
       const target = fromIndex >= 0 ? Math.max(0, items.indexOf(list.children[fromIndex]) + delta) : (active + delta + items.length) % items.length;
-      items[Math.min(target, items.length - 1)]?.focus();
+      focusItem(items[Math.min(target, items.length - 1)]);
     };
     const open = () => {
       if (trigger.disabled) return;
       syncValue(); list.hidden = false; trigger.setAttribute('aria-expanded', 'true'); wrapper.classList.add('is-open');
+      // Keep the menu within the viewport without moving the page. Focus must not
+      // trigger browser scrolling; only the option list itself is scrollable.
+      const rect = trigger.getBoundingClientRect();
+      const nav = document.querySelector('.bottom-nav, .mobile-nav');
+      const navRect = nav?.getBoundingClientRect();
+      const visibleBottom = navRect && navRect.height && navRect.top > 0 ? Math.min(window.innerHeight, navRect.top) : window.innerHeight;
+      const below = Math.max(0, visibleBottom - rect.bottom - 12);
+      const above = Math.max(0, rect.top - 12);
+      const showAbove = below < 150 && above > below;
+      wrapper.classList.toggle('opens-above', showAbove);
+      list.style.maxHeight = `${Math.max(60, Math.min(280, showAbove ? above : below))}px`;
       const selected = list.querySelector('[aria-selected="true"]:not([aria-disabled="true"])');
-      (selected || enabledItems()[0])?.focus();
-      requestAnimationFrame(() => {
-        const bottomNav = document.querySelector('.bottom-nav, .mobile-nav');
-        const visibleBottom = bottomNav ? bottomNav.getBoundingClientRect().top : window.innerHeight;
-        const overflow = list.getBoundingClientRect().bottom + 12 - visibleBottom;
-        if (overflow > 0) window.scrollBy(0, overflow);
-      });
+      focusItem(selected || enabledItems()[0]);
+
     };
     trigger.addEventListener('click', () => list.hidden ? open() : (close(), trigger.focus()));
     trigger.addEventListener('keydown', event => {
@@ -149,7 +163,7 @@
     document.addEventListener('keydown', event => {
       if (event.key !== 'Escape') return;
       const wrapper = document.querySelector('.ub-select.is-open');
-      if (wrapper) { wrapper.querySelector('.ub-select-trigger')?.focus(); wrapper.classList.remove('is-open'); wrapper.querySelector('[role="listbox"]').hidden = true; wrapper.querySelector('[role="combobox"]').setAttribute('aria-expanded', 'false'); }
+      if (wrapper) { wrapper.querySelector('.ub-select-trigger')?.focus({ preventScroll: true }); wrapper.classList.remove('is-open'); wrapper.querySelector('[role="listbox"]').hidden = true; wrapper.querySelector('[role="combobox"]').setAttribute('aria-expanded', 'false'); }
     });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init, { once: true }); else init();

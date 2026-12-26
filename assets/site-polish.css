@@ -149,3 +149,8 @@ button:disabled, .button[aria-disabled="true"] { opacity: .62; cursor: not-allow
 .faculty-stat { min-width: 0; overflow-wrap: anywhere; }
 input[type="file"] { display: block; width: 100%; min-width: 0; max-width: 100%; box-sizing: border-box; }
 @media (max-width: 380px) { .faculty-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } .faculty-stat:last-child { grid-column: 1 / -1; } .faculty-stat { padding: 12px; } .faculty-stat strong { font-size: 1.35rem; } }
+
+/* The menu overlays content rather than shifting the document or forcing a scroll. */
+.ub-select.is-open { z-index: 30; }
+.ub-select-options { position: absolute; z-index: 31; top: 100%; left: 0; margin-top: 6px; overscroll-behavior: contain; }
+.ub-select.opens-above .ub-select-options { top: auto; bottom: 100%; margin: 0 0 6px; }
