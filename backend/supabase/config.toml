@@ -1,0 +1,25 @@
+project_id = "unibuddy-local"
+
+[api]
+enabled = true
+schemas = ["public", "graphql_public"]
+extra_search_path = ["public", "extensions"]
+max_rows = 1000
+
+[db]
+major_version = 15
+
+[db.seed]
+enabled = true
+sql_paths = ["./seed.sql", "./seed_aiub_catalogue.sql"]
+
+[auth]
+enabled = true
+site_url = "http://localhost:8765"
+additional_redirect_urls = ["http://127.0.0.1:8765", "http://localhost:8765"]
+enable_signup = true
+
+[auth.email]
+enable_signup = true
+double_confirm_changes = true
+enable_confirmations = true

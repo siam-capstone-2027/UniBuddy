@@ -1,48 +1,7 @@
-// Start `python3 -m http.server 8765` first. Requires Playwright + Chromium.
-const { chromium } = require('playwright');
-const fs = require('fs');
-const path = require('path');
-const base = process.env.BASE_URL || 'http://127.0.0.1:8765';
-const executablePath = process.env.CHROMIUM_PATH || '/usr/local/bin/chromium';
-(async () => {
- const browser = await chromium.launch({ headless: true, executablePath, args: ['--no-sandbox'] });
- const routes = [...fs.readdirSync(process.cwd()).filter(f => f.endsWith('.html')), 'demo/index.html'];
- const problems = []; let loads = 0;
- for (const theme of ['light', 'dark']) for (const width of [320, 390, 768, 1024, 1440]) {
-  const context = await browser.newContext({viewport:{width,height:900},reducedMotion:'reduce'});
-  await context.addInitScript(t => localStorage.setItem('ubTheme', t), theme);
-  const page = await context.newPage();
-  page.on('pageerror', e => problems.push(`JS ${theme} ${width}: ${e.message}`));
-  for (const route of routes) {
-   const response = await page.goto(`${base}/${route}`, {waitUntil:'load'}); loads++;
-   if (!response || response.status() !== 200) problems.push(`HTTP ${route}`);
-   const result = await page.evaluate(() => ({
-    overflow: document.documentElement.scrollWidth - innerWidth,
-    unlabelled: [...document.querySelectorAll('button,input,select')].filter(x => !x.disabled && !x.getAttribute('aria-label') && !x.labels?.length && !x.textContent.trim()).map(x => x.outerHTML.slice(0,100)),
-    brokenAnchors: [...document.querySelectorAll('a[href^="#"]')].filter(a => !document.getElementById(a.getAttribute('href').slice(1))).map(a => a.outerHTML.slice(0,100))
-   }));
-   if (result.overflow > 1) problems.push(`Overflow ${theme} ${width} ${route}: ${result.overflow}`);
-   if (result.unlabelled.length) problems.push(`Label ${route}: ${result.unlabelled}`);
-   if (result.brokenAnchors.length) problems.push(`Anchor ${route}: ${result.brokenAnchors}`);
-  }
-  await context.close();
- }
- const context = await browser.newContext({viewport:{width:390,height:844}}), page = await context.newPage();
- await page.goto(`${base}/courses.html`);
- if ((await page.locator('.course-card h2').allTextContents()).some(x=>x==='Untitled course')) problems.push('Untitled initial catalogue card');
- await page.fill('#courseSearch','EEE 4209');
- if (!(await page.locator('.course-card').count())) problems.push('Course search failed');
- await page.locator('.course-card .card-link').first().click();
- if (await page.locator('#courseDetail h1').innerText() === 'Course not found') problems.push('Course detail failed');
- await page.goto(`${base}/courses.html`); await page.click('#nextPage');
- if (!(await page.locator('#pageLabel').innerText()).startsWith('Page 2 ')) problems.push('Pagination failed');
- await page.fill('#courseSearch','no-such-course-987654321');
- if (!(await page.locator('#courseGrid').innerText()).includes('No courses match')) problems.push('Empty search failed');
- await page.click('.menu-toggle'); if (await page.locator('.menu-toggle').getAttribute('aria-expanded') !== 'true') problems.push('Menu open failed');
- await page.keyboard.press('Escape'); if (await page.locator('.menu-toggle').getAttribute('aria-expanded') !== 'false') problems.push('Menu escape failed');
- const before = await page.locator('html').getAttribute('data-theme'); await page.click('.theme-toggle');
- if (before === await page.locator('html').getAttribute('data-theme')) problems.push('Theme toggle failed');
- await context.close(); await browser.close();
- console.log(`Route loads: ${loads}; issues: ${problems.length}`); problems.forEach(x=>console.log(x));
- process.exitCode = problems.length ? 1 : 0;
-})().catch(e=>{console.error(e);process.exitCode=1});
+// Start `npm run dev` first. Requires Playwright + Chromium. Local preview only.
+const {chromium}=require('playwright');const fs=require('node:fs');const path=require('node:path');
+const base=process.env.BASE_URL||'http://127.0.0.1:8765';const routes=fs.readdirSync(path.resolve(__dirname,'../public')).filter(f=>f.endsWith('.html')).concat('demo/index.html');const executablePath=process.env.CHROMIUM_PATH||'/usr/local/bin/chromium';
+(async()=>{const browser=await chromium.launch({headless:true,executablePath,args:['--no-sandbox']});const problems=[];let loads=0;for(const theme of ['light','dark'])for(const width of [320,390,768,1440]){const context=await browser.newContext({viewport:{width,height:900},reducedMotion:'reduce'});await context.addInitScript(t=>localStorage.setItem('ubTheme',t),theme);const page=await context.newPage();page.on('pageerror',e=>problems.push(`JS ${theme}/${width}: ${e.message}`));for(const route of routes){const response=await page.goto(`${base}/${route}`,{waitUntil:'load'});loads++;if(!response||response.status()!==200)problems.push(`HTTP ${route}`);const result=await page.evaluate(()=>({overflow:document.documentElement.scrollWidth-innerWidth,missingImages:[...document.images].filter(i=>i.complete&&i.naturalWidth===0).map(i=>i.getAttribute('src')),missingLabels:[...document.querySelectorAll('button,input,select,textarea')].filter(x=>!x.disabled&&!x.getAttribute('aria-label')&&!x.labels?.length&&!x.textContent.trim()).map(x=>x.outerHTML.slice(0,100)),badAnchors:[...document.querySelectorAll('a[href^="#"]')].filter(a=>a.getAttribute('href').length>1&&!document.getElementById(a.getAttribute('href').slice(1))).map(a=>a.getAttribute('href')),rawArrowText:(()=>{let n=0;const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);while(w.nextNode()){const t=w.currentNode;if(t.parentElement?.closest('svg,.ui-icon,script,style,textarea,input,select,option'))continue;if(/[↗↖↘↙→←↓↑›»↵]/.test(t.nodeValue))n++}return n})()}));if(result.overflow>1)problems.push(`Overflow ${theme}/${width} ${route}: ${result.overflow}px`);if(result.missingImages.length)problems.push(`Missing image ${route}: ${result.missingImages.join(',')}`);if(result.missingLabels.length)problems.push(`Unlabelled control ${route}: ${result.missingLabels.join(' | ')}`);if(result.badAnchors.length)problems.push(`Broken anchor ${route}: ${result.badAnchors.join(',')}`);if(result.rawArrowText)problems.push(`Unstyled arrow glyphs ${route}: ${result.rawArrowText}`)}await context.close()}
+const context=await browser.newContext({viewport:{width:390,height:844}});const page=await context.newPage();page.on('pageerror',e=>problems.push(`Interaction JS: ${e.message}`));await page.goto(`${base}/courses.html`);if((await page.locator('.course-card h2').allTextContents()).some(x=>x==='Untitled course'))problems.push('Untitled initial catalogue card');await page.fill('#courseSearch','EEE 4209');if(!(await page.locator('.course-card').count()))problems.push('Course search failed');await page.locator('.course-card .card-link').first().click();if((await page.locator('#courseDetail h1').innerText())==='Course not found')problems.push('Course detail failed');await page.goto(`${base}/courses.html`);await page.click('#nextPage');if(!(await page.locator('#pageLabel').innerText()).startsWith('Page 2 '))problems.push('Pagination failed');await page.fill('#courseSearch','no-such-course-987654321');if(!(await page.locator('#courseGrid').innerText()).includes('No courses match'))problems.push('Empty search failed');
+await page.goto(`${base}/courses.html`);const select=page.locator('#facultyFilter');if(await select.count()){const trigger=page.locator('.ub-select-trigger').first();await trigger.click();if(await trigger.getAttribute('aria-expanded')!=='true')problems.push('Select did not open');await page.waitForTimeout(400);const layout=await page.locator('.ub-select-options').first().evaluate(el=>({position:getComputedStyle(el).position,hidden:el.hidden,parentPosition:getComputedStyle(el.parentElement).position,bottom:el.getBoundingClientRect().bottom,navTop:document.querySelector('.bottom-nav,.mobile-nav')?.getBoundingClientRect().top??innerHeight}));if(layout.position==='absolute'||layout.position==='fixed')problems.push('Select opened as detached popup');if(layout.hidden)problems.push('Select options stayed hidden');if(layout.bottom>layout.navTop+1)problems.push('Mobile navigation obscures expanded select options');await page.keyboard.press('Escape');if(await trigger.getAttribute('aria-expanded')!=='false')problems.push('Select Escape did not close')}
+await page.goto(`${base}/courses.html`);const menu=page.locator('.menu-toggle');await menu.click();if(await menu.getAttribute('aria-expanded')!=='true')problems.push('Menu open failed');await menu.click();if(await menu.getAttribute('aria-expanded')!=='false')problems.push('Menu second-click close failed');const before=await page.locator('html').getAttribute('data-theme');await page.click('.theme-toggle');if(before===await page.locator('html').getAttribute('data-theme'))problems.push('Theme toggle failed');await context.close();await browser.close();console.log(`Route/theme/viewport loads: ${loads}; interaction and layout issues: ${problems.length}`);problems.forEach(x=>console.log(x));process.exitCode=problems.length?1:0})().catch(e=>{console.error(e);process.exitCode=1});

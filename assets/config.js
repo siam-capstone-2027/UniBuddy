@@ -1,3 +1,3 @@
 // Public values only. Leave empty until the database is independently reviewed.
 // Never put a service-role key, secret key, password, or database connection string here.
-window.UniBuddy_CONFIG = { supabaseUrl: '', supabaseAnonKey: '' };
+window.UniBuddy_CONFIG = { supabaseUrl: '', supabaseAnonKey: '', siteUrl: '' };

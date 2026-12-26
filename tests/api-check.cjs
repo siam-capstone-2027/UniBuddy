@@ -1,3 +1,66 @@
-// Adapter contract test with stubbed fetch. No live credentials, RLS or Supabase involved.
-const fs=require('fs'),vm=require('vm'),assert=require('assert');
-(async()=>{const calls=[];const window={UniBuddy_CONFIG:{supabaseUrl:'https://example.invalid',supabaseAnonKey:'public-placeholder'}};let fail=false;const context={window,URLSearchParams,fetch:async(url,options)=>{calls.push({url,options});if(fail)return {ok:false,status:403,text:async()=>'{"message":"denied"}'};if(url.includes('/auth/v1/token'))return {ok:true,status:200,text:async()=>JSON.stringify({access_token:'test-token',user:{id:'test-user'}})};return {ok:true,status:200,text:async()=>url.includes('rest/v1/ub_courses')?'[]':'{}'}}};vm.runInNewContext(fs.readFileSync('assets/supabase-api.js','utf8'),context);const api=window.UniBuddy_API;assert(api.configured());await api.auth.signIn('test@example.invalid','not-a-real-password');assert.equal(api.auth.currentUser().id,'test-user');await api.courses('tenant-a','degree-a');assert(calls.at(-1).url.includes('university_id=eq.tenant-a'));assert.equal(calls.at(-1).options.headers.Authorization,'Bearer test-token');await api.verification.submit({university_id:'tenant-a',entity_kind:'course',entity_id:'course-a',status:'verified'});assert(!calls.at(-1).options.body.includes('verified'));fail=true;await assert.rejects(()=>api.faculties('tenant-a'),/denied/);fail=false;await api.auth.signOut();assert.equal(api.auth.currentUser(),null);assert.throws(()=>api.verification.submit({}),/Sign in required/);console.log('Adapter mocked contract: PASS (no live backend or RLS tested)')})().catch(e=>{console.error(e);process.exitCode=1});
+// Mocked client contract only. No live Supabase, auth, RLS, or Storage is tested.
+const fs = require('node:fs');
+const vm = require('node:vm');
+const assert = require('node:assert/strict');
+const crypto = require('node:crypto');
+const script = fs.readFileSync('public/assets/backend-client.js', 'utf8');
+const userId = 'a0000000-0000-4000-8000-000000000001';
+const universityId = '10000000-0000-4000-8000-000000000001';
+function boot(configured = true) {
+  const calls = [];
+  const store = new Map();
+  const sessionStorage = { getItem: k => store.get(k) || null, setItem: (k,v) => store.set(k,String(v)), removeItem: k => store.delete(k) };
+  const window = { UniBuddy_CONFIG: configured ? { supabaseUrl:'https://example.supabase.co', supabaseAnonKey:'public-test-placeholder' } : {supabaseUrl:'',supabaseAnonKey:''}, dispatchEvent(){} };
+  const fetch = async (url, options = {}) => {
+    calls.push({url:String(url),options});
+    let body = null;
+    if (String(url).includes('/auth/v1/token')) body = { access_token:'test-access-token', refresh_token:'test-refresh-token', expires_in:3600, user:{id:userId,email:'test@example.invalid'} };
+    else if (String(url).includes('/rest/v1/ub_memberships')) body = [{university_id:universityId,user_id:userId,role:'student',status:'active'}];
+    else if (String(url).includes('/rest/v1/ub_resources')) body = [JSON.parse(options.body)];
+    else if (String(url).includes('/rest/v1/ub_membership_requests')) body = [JSON.parse(options.body)];
+    else if (String(url).includes('/rest/v1/ub_university_directory')) body = [{id:universityId,slug:'aiub',name:'AIUB',verification_status:'verified'}];
+    else if (String(url).includes('/rest/v1/ub_courses')) body = [];
+    else body = {};
+    return {ok:true,status:200,text:async()=>JSON.stringify(body)};
+  };
+  const context = {window,sessionStorage,fetch,URLSearchParams,URL,location:{origin:'http://localhost:8765'},crypto,Blob,FormData,File:globalThis.File,CustomEvent:class CustomEvent{constructor(type,init){this.type=type;this.detail=init?.detail}},setTimeout,clearTimeout};
+  vm.runInNewContext(script, context);
+  return {api:window.UniBuddy_API,calls,store};
+}
+(async()=>{
+  const offline=boot(false);
+  assert.equal(offline.api.configured(),false);
+  await assert.rejects(()=>offline.api.auth.signIn({email:'test@example.invalid',password:'not-real'}),/Backend is not configured/);
+  assert.equal(offline.calls.length,0,'unconfigured client must not send data');
+
+  const {api,calls}=boot(true);
+  assert.equal(api.configured(),true);
+  await api.auth.signIn({email:'TEST@example.invalid',password:'not-real'});
+  assert.equal(api.auth.currentUser().id,userId);
+  assert.equal(calls.at(-1).options.headers.apikey,'public-test-placeholder');
+  assert.equal(calls.at(-1).options.headers.Authorization,undefined);
+
+  const membership=await api.activeMembership();
+  assert.equal(membership.university_id,universityId);
+  assert(calls.at(-1).url.includes(`user_id=eq.${userId}`));
+  await api.catalogue.courses(universityId);
+  assert(calls.at(-1).url.includes(`university_id=eq.${universityId}`));
+  assert(calls.at(-1).url.includes('source_status'));
+  await assert.rejects(()=>api.catalogue.courses('tenant-a'),/Invalid university/);
+
+  await api.memberships.request({universityId,requestedRole:'student',note:'Please review my access.'});
+  const request=JSON.parse(calls.at(-1).options.body);
+  assert.equal(request.user_id,userId); assert.equal(request.requested_role,'student');
+  assert(!Object.hasOwn(request,'status') && !Object.hasOwn(request,'role'),'client cannot approve or elevate membership');
+
+  const link=await api.files.createUpload({universityId,courseId:'b0000000-0000-4000-8000-000000000001',assessment:'Final',resourceType:'Books',title:'Official source',rightsChoice:'link_only',externalUrl:'https://example.edu/resource'});
+  assert.equal(link.status,'pending'); assert.equal(link.external_url,'https://example.edu/resource'); assert.equal(link.storage_path,null);
+  const filePayload=JSON.parse(calls.at(-1).options.body);
+  assert.equal(filePayload.official,false); assert.equal(filePayload.rights_choice,'link_only');
+  const before=calls.length;
+  await assert.rejects(()=>api.files.createUpload({universityId,courseId:'b0000000-0000-4000-8000-000000000001',assessment:'Final',resourceType:'Books',title:'Bad source',rightsChoice:'link_only',externalUrl:'javascript:alert(1)'}),/HTTPS/);
+  assert.equal(calls.length,before,'invalid external URL must not reach the backend');
+
+  await api.auth.signOut(); assert.equal(api.auth.currentUser(),null);
+  console.log('Mocked client contract: PASS (no live Supabase/RLS/Storage test)');
+})().catch(error=>{console.error(error);process.exitCode=1});

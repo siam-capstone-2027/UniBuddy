@@ -1,12 +1,42 @@
-# UniBuddy — partial update / preview
+# UniBuddy
 
-**Not production-ready and not connected to a live backend.** This artifact preserves Build 29's static catalogue, uses the supplied redesign-preview hero, and adds a static academic hierarchy plus a separate Supabase integration prototype. Accounts, live AI, uploads, downloads, moderation and verification review are not operational. Do not submit personal information or deploy for real users.
+A reorganized web preview and Supabase foundation for a university community platform. This repository is **not a live production service**: no project credentials, verified university membership reviewers, file scanning, AI provider, payment provider, or deployed database were supplied. Keep all public configuration empty until the backend has been reviewed and configured. Do not enter real personal information in the preview.
 
-## Preview locally
-From this folder run `python3 -m http.server 8765`, then open `http://localhost:8765/`. JavaScript is required. The static AIUB catalogue and university listing are sample data, not tenant-private records or proof of official status.
+## Run locally
 
-## Backend
-See `backend/README.md` for the precise public configuration fields, migration/seed steps, trusted membership provisioning and blocking security checks. `assets/supabase-api.js` is a prototype adapter, not loaded by the pages. Filling configuration does not connect the UI. The original unsafe SQL and duplicate/unreviewed generated images have been removed; the input archives supplied by the owner remain the source for recovering the original files.
+Requirements: Python 3 and Node.js 20+ (the tested workspace used Node 24), plus Playwright and Chromium for browser tests.
 
-## Verification and changes
-Read `IMPLEMENTATION_REPORT.md` for scope, actual checks and remaining work; `CHANGES.md` lists files changed from the separately supplied Build 29. Tests can be repeated with Playwright and Chromium using `CHROMIUM_PATH=/path/to/chromium node tests/browser-check.cjs` after starting the server; `node tests/api-check.cjs` tests only a mocked adapter contract.
+```sh
+npm run dev
+```
+
+Open `http://localhost:8765`. To run checks, keep the server open in one terminal and run `npm test` in another. Set `CHROMIUM_PATH` if Chromium is installed elsewhere. Tests use local pages and mocked API calls only; they do not validate a live Supabase project, real user accounts, RLS, storage, AI, or payments.
+
+## Project layout
+
+- `public/` — the website and its 50 route pages; static content is served from this folder.
+- `public/assets/` — shared CSS, scripts, brand and illustration assets.
+- `public/data/` — supplied static catalogue and university data.
+- `backend/supabase/migrations/` — canonical fresh-project schema, RLS policies, private storage bucket, and RPCs.
+- `backend/supabase/seed.sql` — sample university directory entries, all unverified.
+- `backend/supabase/seed_aiub_catalogue.sql` — generated AIUB hierarchy/course seed; all records remain unverified.
+- `tools/generate-aiub-seed.cjs` — reproducibly regenerates the AIUB seed from the supplied static source files.
+- `tests/` — local API contract, browser route, and hierarchy checks.
+- `docs/` — implementation notes, launch checklist, and asset inventory.
+- `archive/` — preserved legacy scripts and unreviewed prototypes. Do not load archived scripts in the active site or apply archived SQL.
+
+## What's wired vs. preview-only
+
+- **Static website, responsive layouts, shared navigation, theme, catalogue browsing, course search/pagination, hierarchy navigation, and in-flow select menus:** local preview functionality.
+- **Account, membership request, university directory, university-scoped community feed, and direct messages:** client integration scaffold is present. It activates only after public Supabase URL/key are set and a trusted reviewer has created active membership rows. No live service was provided or tested. Messages require manual refresh; real-time delivery and message attachments are not implemented.
+- **Course resources:** private-storage schema/API foundation exists. Files remain pending/private; there is no scanning, approval console, or public download flow. The upload page remains a preview, so it does not collect files.
+- **AI:** local helper is a deterministic demo, not a generative model. No ChatGPT/Claude-level capability, private-data retrieval, or model integration is claimed.
+- **Payments/earnings, ads, subscription payouts, video/live rooms, notifications, event publishing, moderation and production admin actions:** disabled or preview-only. They require product/legal/security decisions and their respective trusted providers/workflows.
+
+## Backend safety
+
+Read [`backend/README.md`](backend/README.md) before using Supabase. The migration is for a new disposable project and needs independent SQL/RLS review and live tenant-isolation tests. Never place a service-role/secret key, database password, or connection string in browser code or Git. Do not run `backend/legacy/unreviewed/` SQL.
+
+## Asset placement and license status
+
+See [`docs/ASSET_MANIFEST.md`](docs/ASSET_MANIFEST.md) and [`docs/ASSET_LIST.pdf`](docs/ASSET_LIST.pdf). The current-vs-target functionality is mapped in [`docs/FEATURE_MAP.md`](docs/FEATURE_MAP.md), and AI provider/retrieval/evaluation steps are in [`docs/AI_ROADMAP.md`](docs/AI_ROADMAP.md). Artwork was supplied with the source archive; creator and redistribution/license permissions were not documented, so verify those rights before public launch.

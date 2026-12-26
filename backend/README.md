@@ -1,14 +1,35 @@
-# Backend integration: prototype, NOT production-ready
+# UniBuddy backend foundation
 
-The original Build 29 SQL had unsafe cross-tenant policies and has been removed from this deliverable. Do not run SQL from the separately supplied original archives. `migrations/001_isolated_schema.sql` is a fresh, separate `ub_` prototype schema, not an upgrade for an existing populated project. It has not been executed or independently security-reviewed. Never deploy or use with personal data until reviewed and cross-tenant tested in a disposable Supabase project.
+The canonical Supabase setup is under `backend/supabase/`. It is a **schema and client foundation, not a deployed or production-verified service**. No live Supabase project or credentials were supplied. The browser config stays empty by default; the site does not send user data while it is unconfigured.
 
-## Configuration
-1. Open `assets/config.js` and replace the empty `supabaseUrl` with the owner's `https://PROJECT.supabase.co` Project URL, and `supabaseAnonKey` with that project's **public anon/publishable key** from Supabase project settings. No secret/service-role key, database password or connection string belongs in browser code.
-2. The separate `assets/supabase-api.js` adapter uses Supabase Auth, PostgREST, and private Storage; it is NOT wired into the live pages. Merely setting values does not activate UI, sessions, verification, or uploads. It is a starting point, not a completed app.
-3. On a **fresh disposable** Supabase project, in SQL Editor run `migrations/001_isolated_schema.sql`, followed by `migrations/002_seed.sql`. These are one-time scripts, not idempotent. Back up before any database change. Never apply them to a preexisting production project without a reviewed migration plan.
-4. Enable email confirmation and configure appropriate Auth redirect URLs. Create two test accounts with Auth. The seed has no memberships. A trusted database administrator must manually add approved test memberships to `public.ub_memberships` using actual user and university IDs in the Supabase dashboard. Clients have no membership or catalogue write permission. No tenant is granted automatically at signup.
-5. Test each feature and tenancy with users from two separate universities: listing, filters, guessed IDs, writes, role escalation, verification-status changes, and Storage uploads/downloads with forged paths. Verify anonymous access is blocked. A user may be a member of multiple universities only if a trusted administrator explicitly approves that membership. Never infer membership from a user-supplied domain or profile field.
-6. A trusted reviewer must independently confirm official evidence and update verification statuses via a secure administrative workflow. The UI and client cannot approve requests. The prototype does not validate that a request's entity ID belongs to the tenant; reviewers must check before approval. It lacks review screens, audit trails and evidence privacy controls; do not use it for real verification.
-7. Before launch: wire UI and session lifecycle; implement a trusted membership/reviewer workflow, valid target checks, safe file processing, size/type limits, malware scanning, abuse controls, rate limits, backups, audit trails and monitoring; remove stale prototype copy; perform an independent security and accessibility review and full live deployment tests. These are outstanding, not implied by configuration.
+## Layout
 
-The browser adapter holds a session only in memory, so refresh signs the user out, and it does not refresh expired access tokens. All API errors reject promises; consumers must provide loading, empty and error states. Storage upload uses `university_uuid/filename`. No public bucket or client update/delete policy is added. The adapter is not currently loaded by application pages. The static catalogue contains only sample data and is not tenant-private.
+- `supabase/config.toml` — local Supabase CLI configuration and seed list.
+- `supabase/migrations/202612260001_unibuddy_core.sql` — tenant-scoped tables, RLS policies, private storage bucket, membership-gated directory and trusted conversation RPC.
+- `supabase/seed.sql` — 14 directory records, all `unverified`.
+- `supabase/seed_aiub_catalogue.sql` — supplied AIUB hierarchy and course catalogue; every imported row is `unverified`, with original source state/notes retained separately.
+- `../tools/generate-aiub-seed.cjs` — regenerates the catalogue seed from `public/data/catalogue.js` and `public/data/eee-curriculum.js`.
+- `legacy/unreviewed/` — archived prototypes. **Do not apply these files.**
+
+## Safe setup checklist
+
+1. Use a fresh disposable Supabase project/local stack. Do not apply this foundation to an existing production database without backup and a migration review.
+2. Independently review the SQL, function grants, RLS policies, storage rules, and the verified-directory view. Apply the migration only to the disposable project.
+3. Apply both seed files. The university directory and catalogue are not evidence that a university or curriculum is official; all rows remain unverified until a trusted reviewer validates them.
+4. Configure Auth email confirmation, redirect allow-list, rate limits, abuse controls, backups, and required MFA for trusted admins.
+5. Add only the Supabase project URL and public anon/publishable key to `public/assets/config.js`. Never put service-role/secret keys, passwords, or database connection strings in client code.
+6. Create a trusted server-side membership approval process. Signup claims and user-editable metadata do not grant university access, faculty/admin role, or verified-catalogue state. The UI has no membership approval console.
+7. Test with at least two disposable university tenants and multiple test accounts. Verify anonymous, pending, suspended, non-member and cross-university users cannot read each other's catalogue, files, posts, conversations, messages, reports or profiles. Test guessed IDs, role escalation, direct Storage requests, and signed URLs.
+8. Before real uploads, add a malware/content scanning quarantine, audit trail, takedown workflow, rights review, file moderation, quotas/rate limits, retention rules and incident response. The current UI intentionally leaves uploads disabled; the private pending-file foundation has not been live tested.
+9. Add a reviewed human moderation/admin interface before enabling public posting. Configure realtime only after RLS and tenant boundaries are independently tested.
+10. Add AI only through a server-side model gateway with tenant-aware retrieval, source citations, consent and retention controls, content-safety policy, rate limits, evals, monitoring and budget caps. Do not expose provider keys in the browser or claim equivalence to ChatGPT/Claude without measured evaluations.
+11. Earnings/payments require a supported payment provider, Bangladesh legal/tax review, payout KYC, refund/dispute handling, fraud controls and auditable accounting. The current earning flows are disabled.
+
+## Current model and explicit limitations
+
+- Every tenant-owned record includes a university identifier and RLS helper functions consult trusted active membership rows.
+- Membership requests are self-submitted as pending; users cannot create/approve their own membership or elevate roles.
+- Conversation creation uses a server-side RPC that validates every participant's active membership in the same university.
+- Private objects live in the non-public `ub-private` bucket; storage reads require an approved resource or the owner's pending resource. Approval/review and scanning are not implemented.
+- Posts, comments, reactions, messages, events, RSVPs and reports have scoped tables/policies, but there is no complete moderator/admin application, trust/safety operation, realtime feature, or production service integration.
+- Client and static checks are not substitutes for live Postgres/RLS/Storage testing. No claim of “error-free production readiness” is made.

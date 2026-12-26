@@ -1,20 +1,65 @@
-(()=>{'use strict';const menu=document.querySelector('.menu-toggle'),panel=document.getElementById('mobile-menu');let y=0;if(menu&&panel){menu.addEventListener('click',()=>{const open=panel.hidden;if(open){y=scrollY;panel.hidden=false;menu.setAttribute('aria-expanded','true')}else{panel.hidden=true;menu.setAttribute('aria-expanded','false');scrollTo(0,y)}});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!panel.hidden){panel.hidden=true;menu.setAttribute('aria-expanded','false');scrollTo(0,y)}})}
-const bind=(id,msg,text)=>{const f=document.getElementById(id);if(f)f.addEventListener('submit',e=>{e.preventDefault();const m=document.getElementById(msg);if(m)m.textContent=text})};bind('authPreview','authMsg','Preview only: account backend is not connected yet. Nothing was sent.');bind('uploadPreview','uploadMsg','Preview only: upload backend is not connected yet. Nothing was uploaded.');bind('authorityPreview','authorityMsg','Preview only: authority verification backend is not connected yet. Nothing was sent.');bind('reportPreview','reportMsg','Preview only: reporting backend is not connected yet. Nothing was sent.');document.querySelectorAll('.ai-suggest').forEach(b=>b.addEventListener('click',()=>{location.href='courses.html?q='+encodeURIComponent(b.textContent.replace('Find ','').replace('Show ',''))}));
-if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserver' in window){const nodes=[...document.querySelectorAll('.feature-card,.course-card,.panel')];document.documentElement.classList.add('js-reveal');const o=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('revealed');o.unobserve(e.target)}}),{threshold:.05});nodes.forEach(el=>{el.classList.add('reveal-target');o.observe(el)})}})();
+(() => {
+  'use strict';
+  const bindPreview = (id, messageId, message) => {
+    const form = document.getElementById(id);
+    if (!form) return;
+    form.addEventListener('submit', event => {
+      event.preventDefault();
+      const status = document.getElementById(messageId);
+      if (status) status.textContent = message;
+    });
+  };
+  bindPreview('uploadPreview', 'uploadMsg', 'Preview only: uploads are not connected. Nothing was stored or sent.');
+  bindPreview('authorityPreview', 'authorityMsg', 'Preview only: verification requests are not connected. Nothing was sent.');
+  bindPreview('reportPreview', 'reportMsg', 'Preview only: reports are not connected to a moderation queue. Nothing was sent.');
 
-const fs=document.getElementById('facultySearch');if(fs)fs.addEventListener('input',()=>{const q=fs.value.toLowerCase();document.querySelectorAll('#facultyList .course-card').forEach(c=>c.style.display=c.textContent.toLowerCase().includes(q)?'':'none')});
+  document.querySelectorAll('.ai-suggest').forEach(button => button.addEventListener('click', () => {
+    location.href = `courses.html?q=${encodeURIComponent(button.textContent.replace('Find ', '').replace('Show ', '').trim())}`;
+  }));
 
-const aiForm=document.getElementById('aiPreview');
-function buddyAnswer(q){const s=q.toLowerCase();const math=q.match(/(-?\d+(?:\.\d+)?)\s*([+\-*/x])\s*(-?\d+(?:\.\d+)?)/);if(math){let a=+math[1],b=+math[3],op=math[2],r=op==='+'?a+b:op==='-'?a-b:op==='/'?a/b:a*b;return `${a} ${op} ${b} = ${r}`;}
-if(/^(hi|hello|hey|assalamualaikum)/.test(s))return 'Wa alaikum assalam. I can help with basic questions, study explanations, course search, upload rules, faculties, universities and exam preparation.';
-if(s.includes('unibuddy'))return 'UniBuddy is a university social and file-sharing platform. Students verify edu mail, find courses by faculty, department, program and semester, then open Mid or Final resources: Handwritten, Slides, Books, Links and Other.';
-if(s.includes('upload'))return 'Upload from the exact course page. Choose Mid or Final and resource type. Students can prepare up to 20 files, faculty up to 100 files. Only upload material you own or have permission to share.';
-if(s.includes('faculty')||s.includes('faculties'))return 'AIUB pilot includes 5 faculties and 25 programs. Open Faculties page to search faculty or program, then open a program for semester courses.';
-if(s.includes('university')||s.includes('universities'))return 'UniBuddy keeps every university isolated by university_id. AIUB is first. Other universities are added with authority verification after partnership.';
-if(s.includes('ohm'))return 'Ohm’s law: V = I × R. Voltage equals current multiplied by resistance.';
-if(s.includes('photosynthesis'))return 'Photosynthesis is how green plants make glucose from sunlight, water and carbon dioxide, releasing oxygen.';
-if(s.includes('gravity'))return 'Gravity is attraction between masses. Near Earth, objects accelerate downward at about 9.8 m/s².';
-if(s.includes('exam')||s.includes('study'))return 'Study plan: list topics, revise weakest first, solve past questions, write short notes, test yourself, sleep well before exam.';
-const cat=window.UniBuddy_CATALOGUE;if(cat){let hits=[];cat.faculties.forEach(f=>(f.programs||[]).forEach(p=>(p.semesters||[]).forEach(sem=>(sem.courses||[]).forEach(c=>{if((c.code+' '+c.title+' '+p.name).toLowerCase().includes(s)||s.includes(String(c.code).toLowerCase()))hits.push(`${c.code} ${c.title} — ${p.name}, Semester ${sem.number||''}`)}))));if(hits.length)return 'Catalogue match: '+hits.slice(0,5).join('; ')+'. Source: UniBuddy AIUB catalogue record.';}
-return 'I do not have a verified answer for that yet. Try a course code, a basic study topic, or ask about UniBuddy, faculties, universities, uploads or exam preparation.'}
-if(aiForm)aiForm.addEventListener('submit',e=>{e.preventDefault();const input=aiForm.querySelector('input');const q=input.value.trim();if(!q)return;const chat=document.getElementById('aiChat');chat.insertAdjacentHTML('beforeend',`<p class="ai-bubble user"></p><p class="ai-bubble buddy"></p>`);chat.children[chat.children.length-2].textContent=q;chat.children[chat.children.length-1].textContent=buddyAnswer(q);input.value='';chat.lastElementChild.scrollIntoView({block:'nearest'})});
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
+    const nodes = [...document.querySelectorAll('.feature-card,.course-card,.panel')];
+    document.documentElement.classList.add('js-reveal');
+    const observer = new IntersectionObserver(entries => entries.forEach(entry => {
+      if (entry.isIntersecting) { entry.target.classList.add('revealed'); observer.unobserve(entry.target); }
+    }), { threshold: .05 });
+    nodes.forEach(node => { node.classList.add('reveal-target'); observer.observe(node); });
+  }
+
+  const facultySearch = document.getElementById('facultySearch');
+  facultySearch?.addEventListener('input', () => {
+    const query = facultySearch.value.toLocaleLowerCase();
+    document.querySelectorAll('#facultyList .course-card').forEach(card => { card.hidden = !card.textContent.toLocaleLowerCase().includes(query); });
+  });
+
+  const aiForm = document.getElementById('aiPreview');
+  const aiChat = document.getElementById('aiChat');
+  const catalog = window.UniBuddy_CATALOGUE;
+  function localAnswer(question) {
+    const text = question.toLocaleLowerCase();
+    const math = question.match(/(-?\d+(?:\.\d+)?)\s*([+\-*/x])\s*(-?\d+(?:\.\d+)?)/);
+    if (math) {
+      const a = Number(math[1]), b = Number(math[3]), op = math[2];
+      if (op === '/' && b === 0) return 'Division by zero is undefined.';
+      return `${a} ${op} ${b} = ${op === '+' ? a + b : op === '-' ? a - b : op === '/' ? a / b : a * b}. This is a local calculation, not an AI answer.`;
+    }
+    if (/^(hi|hello|hey|assalamualaikum)/.test(text)) return 'Wa alaikum assalam. This is a limited local preview helper, not a connected AI model.';
+    if (catalog) {
+      const matches = [];
+      catalog.faculties.forEach(f => (f.programs || []).forEach(program => (program.semesters || []).forEach(semester => (semester.courses || []).forEach(course => {
+        const searchable = `${course.code || ''} ${course.title || ''} ${program.name || ''}`.toLocaleLowerCase();
+        if (searchable.includes(text) || (course.code && text.includes(course.code.toLocaleLowerCase()))) matches.push(`${course.code || 'Code pending'} ${course.title} — ${program.name}, semester ${semester.number || 'unspecified'}`);
+      }))));
+      if (matches.length) return `Static catalogue matches (not verified as official): ${matches.slice(0, 5).join('; ')}.`;
+    }
+    return 'This preview has no connected AI provider or approved private-document retrieval. Try a course code to search the included sample catalogue.';
+  }
+  aiForm?.addEventListener('submit', event => {
+    event.preventDefault();
+    const input = aiForm.querySelector('input'); const question = input?.value.trim();
+    if (!question || !aiChat) return;
+    const user = document.createElement('p'); user.className = 'ai-bubble user'; user.textContent = question;
+    const answer = document.createElement('p'); answer.className = 'ai-bubble buddy'; answer.textContent = localAnswer(question);
+    aiChat.append(user, answer); input.value = ''; answer.scrollIntoView({ block: 'nearest' });
+  });
+})();
