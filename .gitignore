@@ -9,3 +9,5 @@ test-results/
 coverage/
 *.zip
 public/assets/config.local.js
+public/robots.txt
+public/sitemap.xml

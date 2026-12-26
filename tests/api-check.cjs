@@ -6,6 +6,7 @@ const crypto = require('node:crypto');
 const script = fs.readFileSync('public/assets/backend-client.js', 'utf8');
 const userId = 'a0000000-0000-4000-8000-000000000001';
 const universityId = '10000000-0000-4000-8000-000000000001';
+const secondUniversityId = '10000000-0000-4000-8000-000000000002';
 function boot(configured = true) {
   const calls = [];
   const store = new Map();
@@ -15,7 +16,7 @@ function boot(configured = true) {
     calls.push({url:String(url),options});
     let body = null;
     if (String(url).includes('/auth/v1/token')) body = { access_token:'test-access-token', refresh_token:'test-refresh-token', expires_in:3600, user:{id:userId,email:'test@example.invalid'} };
-    else if (String(url).includes('/rest/v1/ub_memberships')) body = [{university_id:universityId,user_id:userId,role:'student',status:'active'}];
+    else if (String(url).includes('/rest/v1/ub_memberships')) body = [{university_id:universityId,user_id:userId,role:'student',status:'active'},{university_id:secondUniversityId,user_id:userId,role:'alumni',status:'active'}];
     else if (String(url).includes('/rest/v1/ub_resources')) body = [JSON.parse(options.body)];
     else if (String(url).includes('/rest/v1/ub_membership_requests')) body = [JSON.parse(options.body)];
     else if (String(url).includes('/rest/v1/ub_university_directory')) body = [{id:universityId,slug:'aiub',name:'AIUB',verification_status:'verified'}];
@@ -43,6 +44,13 @@ function boot(configured = true) {
   const membership=await api.activeMembership();
   assert.equal(membership.university_id,universityId);
   assert(calls.at(-1).url.includes(`user_id=eq.${userId}`));
+  const activeMemberships=await api.memberships.active();
+  assert.equal(activeMemberships.length,2);
+  await api.selectUniversity(secondUniversityId);
+  assert.equal((await api.activeMembership()).university_id,secondUniversityId,'selected university context must be respected');
+  await assert.rejects(()=>api.selectUniversity('10000000-0000-4000-8000-000000000099'),/not an active membership/);
+  await api.selectUniversity(universityId);
+  assert.equal((await api.activeMembership()).university_id,universityId);
   await api.catalogue.courses(universityId);
   assert(calls.at(-1).url.includes(`university_id=eq.${universityId}`));
   assert(calls.at(-1).url.includes('source_status'));

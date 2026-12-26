@@ -3,19 +3,27 @@
   'use strict';
   const config = window.UniBuddy_CONFIG || {};
   const SESSION_KEY = 'ub.auth.session.v1';
+  const UNIVERSITY_CONTEXT_KEY = 'ub.auth.university.v1';
   const configIsReady = () => /^https:\/\//i.test(config.supabaseUrl || '') && Boolean(config.supabaseAnonKey);
   const readStored = () => {
     try { return JSON.parse(sessionStorage.getItem(SESSION_KEY) || 'null'); } catch { return null; }
   };
   let session = readStored();
   let refreshPromise = null;
+  const readUniversityContext = () => {
+    try { return sessionStorage.getItem(UNIVERSITY_CONTEXT_KEY) || ''; } catch { return ''; }
+  };
 
   class UniBuddyError extends Error {
     constructor(message, status = 0, code = '') { super(message); this.name = 'UniBuddyError'; this.status = status; this.code = code; }
   }
   const saveSession = value => {
+    const priorUserId = session?.user?.id || '';
     session = value || null;
     try { if (session) sessionStorage.setItem(SESSION_KEY, JSON.stringify(session)); else sessionStorage.removeItem(SESSION_KEY); } catch {}
+    if (!session?.user?.id || (priorUserId && priorUserId !== session.user.id)) {
+      try { sessionStorage.removeItem(UNIVERSITY_CONTEXT_KEY); } catch {}
+    }
     window.dispatchEvent(new CustomEvent('ub:auth-change', { detail: { user: session?.user || null } }));
   };
   const projectUrl = () => {
@@ -82,9 +90,16 @@
   const validUuid = value => /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(String(value || ''));
   const valueIn = values => `in.(${values.filter(validUuid).join(',')})`;
   const safeSegment = value => String(value || '').normalize('NFKC').replace(/[\\/\u0000-\u001f]/g, '_').replace(/\.\./g, '_').slice(0, 120) || 'file';
-  const selectedMembership = async () => {
-    const memberships = await api.memberships.mine();
-    return memberships.find(m => m.status === 'active') || null;
+  const activeMemberships = async () => (await api.memberships.mine()).filter(m => m.status === 'active');
+  const selectedMembership = async (knownMemberships = null) => {
+    const memberships = knownMemberships || await activeMemberships();
+    const preferredUniversityId = readUniversityContext();
+    const selected = memberships.find(m => m.university_id === preferredUniversityId);
+    if (selected) return selected;
+    if (preferredUniversityId) {
+      try { sessionStorage.removeItem(UNIVERSITY_CONTEXT_KEY); } catch {}
+    }
+    return memberships[0] || null;
   };
 
   const api = {
@@ -125,6 +140,7 @@
     },
     memberships: {
       async mine() { return restList('ub_memberships', { select: 'university_id,user_id,role,status,approved_at', user_id: `eq.${api.auth.currentUser()?.id || ''}`, order: 'approved_at.desc' }); },
+      async active() { return activeMemberships(); },
       async requests() { return restList('ub_membership_requests', { select: 'id,university_id,requested_role,note,status,created_at', user_id: `eq.${api.auth.currentUser()?.id || ''}`, order: 'created_at.desc' }); },
       async request({ universityId, requestedRole = 'student', note = '' }) {
         if (!validUuid(universityId)) throw new UniBuddyError('Choose a valid participating university.');
@@ -257,7 +273,15 @@
         return result?.signedURL ? new URL(result.signedURL, projectUrl()).toString() : '';
       }
     },
-    async activeMembership() { return selectedMembership(); }
+    async activeMembership(memberships = null) { return selectedMembership(memberships); },
+    async selectUniversity(universityId) {
+      if (!validUuid(universityId)) throw new UniBuddyError('Choose a valid university membership.');
+      const memberships = await activeMemberships();
+      if (!memberships.some(m => m.university_id === universityId)) throw new UniBuddyError('That university is not an active membership for this account.', 403, 'membership_required');
+      try { sessionStorage.setItem(UNIVERSITY_CONTEXT_KEY, universityId); } catch {}
+      window.dispatchEvent(new CustomEvent('ub:tenant-change', { detail: { universityId } }));
+      return selectedMembership();
+    }
   };
   window.UniBuddy_API = Object.freeze(api);
 })();

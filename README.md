@@ -12,6 +12,10 @@ npm run dev
 
 Open `http://localhost:8765`. To run checks, keep the server open in one terminal and run `npm test` in another. Set `CHROMIUM_PATH` if Chromium is installed elsewhere. Tests use local pages and mocked API calls only; they do not validate a live Supabase project, real user accounts, RLS, storage, AI, or payments.
 
+## Custom domain deployment
+
+See [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md). Set `SITE_URL` to the final HTTPS origin and run `npm run build` before deploying `public/`. This generates the domain-specific sitemap/robots files and host route/header configuration. Page canonical metadata follows the serving host at runtime, but changing a domain still requires a new static build/deploy and manual Search Console verification/submission.
+
 ## Project layout
 
 - `public/` — the website and its 50 route pages; static content is served from this folder.
@@ -28,7 +32,7 @@ Open `http://localhost:8765`. To run checks, keep the server open in one termina
 ## What's wired vs. preview-only
 
 - **Static website, responsive layouts, shared navigation, theme, catalogue browsing, course search/pagination, hierarchy navigation, and in-flow select menus:** local preview functionality.
-- **Account, membership request, university directory, university-scoped community feed, and direct messages:** client integration scaffold is present. It activates only after public Supabase URL/key are set and a trusted reviewer has created active membership rows. No live service was provided or tested. Messages require manual refresh; real-time delivery and message attachments are not implemented.
+- **Account, membership request, university directory, university-scoped community feed, and direct messages:** client integration scaffold is present. It activates only after public Supabase URL/key are set and a trusted reviewer has created active membership rows. Community and messages support explicit switching among active university memberships in the current tab. No live service was provided or tested. Messages require manual refresh; real-time delivery and message attachments are not implemented.
 - **Course resources:** private-storage schema/API foundation exists. Files remain pending/private; there is no scanning, approval console, or public download flow. The upload page remains a preview, so it does not collect files.
 - **AI:** local helper is a deterministic demo, not a generative model. No ChatGPT/Claude-level capability, private-data retrieval, or model integration is claimed.
 - **Payments/earnings, ads, subscription payouts, video/live rooms, notifications, event publishing, moderation and production admin actions:** disabled or preview-only. They require product/legal/security decisions and their respective trusted providers/workflows.

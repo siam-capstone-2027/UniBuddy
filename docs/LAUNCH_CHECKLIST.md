@@ -31,6 +31,8 @@ Do not treat this list as completed merely because local code checks pass.
 
 ## Before public launch
 - [ ] Verify every university, faculty, department, program, curriculum, logo and image right with current official sources and maintain evidence/last-checked dates.
+- [ ] Set the final HTTPS `SITE_URL`, attach the domain, configure DNS/TLS and allowed Auth redirects, run `npm run build`, and verify canonical URLs/clean routes/robots/sitemap on the deployed host.
+- [ ] Complete Google Search Console domain verification and submit the deployed sitemap; confirm no account/admin routes are indexed.
 - [ ] Review accessibility, keyboard operation, screen readers, contrast, responsive behavior and supported browsers with real users.
-- [ ] Add deployment CSP/security headers, dependency scanning, secrets handling, logs/alerts, backups/restore drills, disaster recovery and a named on-call owner.
+- [ ] Tighten and enforce a tested Content Security Policy after removing inline scripts/styles and listing exact service origins; keep deployment security headers, dependency scanning, secrets handling, logs/alerts, backups/restore drills, disaster recovery and a named on-call owner.
 - [ ] Run a final end-to-end test on staging with realistic but synthetic data and get sign-off from product, security and university stakeholders.

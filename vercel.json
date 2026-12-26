@@ -1,0 +1,477 @@
+{
+  "buildCommand": "npm run build",
+  "outputDirectory": "public",
+  "framework": null,
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "DENY"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(), microphone=(), geolocation=()"
+        },
+        {
+          "key": "Strict-Transport-Security",
+          "value": "max-age=31536000"
+        }
+      ]
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/index.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/academic.html",
+      "destination": "/academic",
+      "permanent": true
+    },
+    {
+      "source": "/admin.html",
+      "destination": "/admin",
+      "permanent": true
+    },
+    {
+      "source": "/admin-money.html",
+      "destination": "/admin-money",
+      "permanent": true
+    },
+    {
+      "source": "/admin-reports.html",
+      "destination": "/admin-reports",
+      "permanent": true
+    },
+    {
+      "source": "/admin-review.html",
+      "destination": "/admin-review",
+      "permanent": true
+    },
+    {
+      "source": "/admin-security.html",
+      "destination": "/admin-security",
+      "permanent": true
+    },
+    {
+      "source": "/admin-universities.html",
+      "destination": "/admin-universities",
+      "permanent": true
+    },
+    {
+      "source": "/admin-users.html",
+      "destination": "/admin-users",
+      "permanent": true
+    },
+    {
+      "source": "/ai.html",
+      "destination": "/ai",
+      "permanent": true
+    },
+    {
+      "source": "/alumni.html",
+      "destination": "/alumni",
+      "permanent": true
+    },
+    {
+      "source": "/ambassadors.html",
+      "destination": "/ambassadors",
+      "permanent": true
+    },
+    {
+      "source": "/brand.html",
+      "destination": "/brand",
+      "permanent": true
+    },
+    {
+      "source": "/community.html",
+      "destination": "/community",
+      "permanent": true
+    },
+    {
+      "source": "/course.html",
+      "destination": "/course",
+      "permanent": true
+    },
+    {
+      "source": "/courses.html",
+      "destination": "/courses",
+      "permanent": true
+    },
+    {
+      "source": "/dashboard.html",
+      "destination": "/dashboard",
+      "permanent": true
+    },
+    {
+      "source": "/earn.html",
+      "destination": "/earn",
+      "permanent": true
+    },
+    {
+      "source": "/events.html",
+      "destination": "/events",
+      "permanent": true
+    },
+    {
+      "source": "/exam-mode.html",
+      "destination": "/exam-mode",
+      "permanent": true
+    },
+    {
+      "source": "/faculties.html",
+      "destination": "/faculties",
+      "permanent": true
+    },
+    {
+      "source": "/file-viewer.html",
+      "destination": "/file-viewer",
+      "permanent": true
+    },
+    {
+      "source": "/help.html",
+      "destination": "/help",
+      "permanent": true
+    },
+    {
+      "source": "/login.html",
+      "destination": "/login",
+      "permanent": true
+    },
+    {
+      "source": "/low-data.html",
+      "destination": "/low-data",
+      "permanent": true
+    },
+    {
+      "source": "/messages.html",
+      "destination": "/messages",
+      "permanent": true
+    },
+    {
+      "source": "/notifications.html",
+      "destination": "/notifications",
+      "permanent": true
+    },
+    {
+      "source": "/onboarding.html",
+      "destination": "/onboarding",
+      "permanent": true
+    },
+    {
+      "source": "/post.html",
+      "destination": "/post",
+      "permanent": true
+    },
+    {
+      "source": "/prelaunch.html",
+      "destination": "/prelaunch",
+      "permanent": true
+    },
+    {
+      "source": "/profile.html",
+      "destination": "/profile",
+      "permanent": true
+    },
+    {
+      "source": "/program.html",
+      "destination": "/program",
+      "permanent": true
+    },
+    {
+      "source": "/report.html",
+      "destination": "/report",
+      "permanent": true
+    },
+    {
+      "source": "/reputation.html",
+      "destination": "/reputation",
+      "permanent": true
+    },
+    {
+      "source": "/request-board.html",
+      "destination": "/request-board",
+      "permanent": true
+    },
+    {
+      "source": "/reset-password.html",
+      "destination": "/reset-password",
+      "permanent": true
+    },
+    {
+      "source": "/saved.html",
+      "destination": "/saved",
+      "permanent": true
+    },
+    {
+      "source": "/search.html",
+      "destination": "/search",
+      "permanent": true
+    },
+    {
+      "source": "/security.html",
+      "destination": "/security",
+      "permanent": true
+    },
+    {
+      "source": "/settings.html",
+      "destination": "/settings",
+      "permanent": true
+    },
+    {
+      "source": "/shortcuts.html",
+      "destination": "/shortcuts",
+      "permanent": true
+    },
+    {
+      "source": "/signup.html",
+      "destination": "/signup",
+      "permanent": true
+    },
+    {
+      "source": "/terms.html",
+      "destination": "/terms",
+      "permanent": true
+    },
+    {
+      "source": "/universities.html",
+      "destination": "/universities",
+      "permanent": true
+    },
+    {
+      "source": "/upload.html",
+      "destination": "/upload",
+      "permanent": true
+    },
+    {
+      "source": "/verify-email.html",
+      "destination": "/verify-email",
+      "permanent": true
+    },
+    {
+      "source": "/video-player.html",
+      "destination": "/video-player",
+      "permanent": true
+    },
+    {
+      "source": "/videos.html",
+      "destination": "/videos",
+      "permanent": true
+    },
+    {
+      "source": "/welcome.html",
+      "destination": "/welcome",
+      "permanent": true
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/academic",
+      "destination": "/academic.html"
+    },
+    {
+      "source": "/admin",
+      "destination": "/admin.html"
+    },
+    {
+      "source": "/admin-money",
+      "destination": "/admin-money.html"
+    },
+    {
+      "source": "/admin-reports",
+      "destination": "/admin-reports.html"
+    },
+    {
+      "source": "/admin-review",
+      "destination": "/admin-review.html"
+    },
+    {
+      "source": "/admin-security",
+      "destination": "/admin-security.html"
+    },
+    {
+      "source": "/admin-universities",
+      "destination": "/admin-universities.html"
+    },
+    {
+      "source": "/admin-users",
+      "destination": "/admin-users.html"
+    },
+    {
+      "source": "/ai",
+      "destination": "/ai.html"
+    },
+    {
+      "source": "/alumni",
+      "destination": "/alumni.html"
+    },
+    {
+      "source": "/ambassadors",
+      "destination": "/ambassadors.html"
+    },
+    {
+      "source": "/brand",
+      "destination": "/brand.html"
+    },
+    {
+      "source": "/community",
+      "destination": "/community.html"
+    },
+    {
+      "source": "/course",
+      "destination": "/course.html"
+    },
+    {
+      "source": "/courses",
+      "destination": "/courses.html"
+    },
+    {
+      "source": "/dashboard",
+      "destination": "/dashboard.html"
+    },
+    {
+      "source": "/earn",
+      "destination": "/earn.html"
+    },
+    {
+      "source": "/events",
+      "destination": "/events.html"
+    },
+    {
+      "source": "/exam-mode",
+      "destination": "/exam-mode.html"
+    },
+    {
+      "source": "/faculties",
+      "destination": "/faculties.html"
+    },
+    {
+      "source": "/file-viewer",
+      "destination": "/file-viewer.html"
+    },
+    {
+      "source": "/help",
+      "destination": "/help.html"
+    },
+    {
+      "source": "/login",
+      "destination": "/login.html"
+    },
+    {
+      "source": "/low-data",
+      "destination": "/low-data.html"
+    },
+    {
+      "source": "/messages",
+      "destination": "/messages.html"
+    },
+    {
+      "source": "/notifications",
+      "destination": "/notifications.html"
+    },
+    {
+      "source": "/onboarding",
+      "destination": "/onboarding.html"
+    },
+    {
+      "source": "/post",
+      "destination": "/post.html"
+    },
+    {
+      "source": "/prelaunch",
+      "destination": "/prelaunch.html"
+    },
+    {
+      "source": "/profile",
+      "destination": "/profile.html"
+    },
+    {
+      "source": "/program",
+      "destination": "/program.html"
+    },
+    {
+      "source": "/report",
+      "destination": "/report.html"
+    },
+    {
+      "source": "/reputation",
+      "destination": "/reputation.html"
+    },
+    {
+      "source": "/request-board",
+      "destination": "/request-board.html"
+    },
+    {
+      "source": "/reset-password",
+      "destination": "/reset-password.html"
+    },
+    {
+      "source": "/saved",
+      "destination": "/saved.html"
+    },
+    {
+      "source": "/search",
+      "destination": "/search.html"
+    },
+    {
+      "source": "/security",
+      "destination": "/security.html"
+    },
+    {
+      "source": "/settings",
+      "destination": "/settings.html"
+    },
+    {
+      "source": "/shortcuts",
+      "destination": "/shortcuts.html"
+    },
+    {
+      "source": "/signup",
+      "destination": "/signup.html"
+    },
+    {
+      "source": "/terms",
+      "destination": "/terms.html"
+    },
+    {
+      "source": "/universities",
+      "destination": "/universities.html"
+    },
+    {
+      "source": "/upload",
+      "destination": "/upload.html"
+    },
+    {
+      "source": "/verify-email",
+      "destination": "/verify-email.html"
+    },
+    {
+      "source": "/video-player",
+      "destination": "/video-player.html"
+    },
+    {
+      "source": "/videos",
+      "destination": "/videos.html"
+    },
+    {
+      "source": "/welcome",
+      "destination": "/welcome.html"
+    }
+  ]
+}

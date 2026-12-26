@@ -17,12 +17,47 @@
   const escText = value => String(value ?? '');
   const dateLabel = value => { const date = new Date(value); return Number.isNaN(date.valueOf()) ? '' : date.toLocaleString(); };
 
+  async function addUniversitySwitcher(statusId, memberships, selected) {
+    if (memberships.length < 2) return;
+    const status = $(statusId);
+    if (!status) return;
+    let universities = [];
+    try { universities = await api.universities.verified(); } catch {}
+    const names = new Map(universities.map(row => [row.id, row.name]));
+    const label = document.createElement('label');
+    label.className = 'tenant-context';
+    label.append(document.createTextNode('University context'));
+    const select = document.createElement('select');
+    select.setAttribute('aria-label', 'Choose the active university context');
+    memberships.forEach(membership => {
+      const option = document.createElement('option');
+      option.value = membership.university_id;
+      option.textContent = names.get(membership.university_id) || `University · ${membership.university_id.slice(0, 8)}`;
+      if (membership.university_id === selected.university_id) option.selected = true;
+      select.append(option);
+    });
+    select.addEventListener('change', async () => {
+      select.disabled = true;
+      try {
+        await api.selectUniversity(select.value);
+        location.reload();
+      } catch (error) {
+        setStatus(statusId, `University context was not changed: ${error.message}`, 'error');
+        select.disabled = false;
+      }
+    });
+    label.append(select);
+    status.after(label);
+  }
+
   async function resolveMembership(statusId) {
     if (!api?.configured()) { setStatus(statusId, 'Backend is not configured. No posts or messages are saved or sent from this preview.', 'warning'); addLink($(statusId), 'login.html', 'Account setup'); return null; }
     if (!api.auth.currentUser()) { setStatus(statusId, 'Sign in with an approved university account to continue.'); addLink($(statusId), 'login.html', 'Sign in'); return null; }
     try {
-      const membership = await api.activeMembership();
+      const memberships = await api.memberships.active();
+      const membership = await api.activeMembership(memberships);
       if (!membership) { setStatus(statusId, 'Your account has no approved university membership. Submit an access request and wait for a trusted reviewer.'); addLink($(statusId), 'login.html', 'Request university access'); return null; }
+      await addUniversitySwitcher(statusId, memberships, membership);
       return membership;
     } catch (error) { setStatus(statusId, `Could not verify university access: ${error.message}`, 'error'); return null; }
   }
